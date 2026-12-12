@@ -1,7 +1,7 @@
 # Rätselbuch – Das Geheimnis der drei Nüsse
 
-Version 0.1 | 12.12.2026
-Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I ist als implementierbarer Entwurf ausgearbeitet; Kapitel II, III und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
+Version 0.2 | 12.12.2026
+Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sind als implementierbare Entwürfe ausgearbeitet; Kapitel III und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
 
 ## Allgemeine Regeln
 Kein Zeitlimit, keine Punktwertung, kein Verlust bereits gelöster Rätsel. Je Station drei freiwillige Hinweise (Denkanstoß, konkreter Tipp, Lösung). Falsche Versuche freundlich quittieren, ohne sofort die richtige Lösung zu verraten. Jede Station speichert Abschluss und relevante Fundstücke. Interaktionen per Touch und alternativ Antippen. Nach Erfolg keine erneute Lösung nötig. Die Laterne öffnet Hinweise, das Notizbuch bewahrt bereits gefundene Informationen. Alle Texte und Rätselparameter von der Darstellung trennen.
@@ -87,7 +87,82 @@ Die Hinweise ersetzen im Notfall auch verlorene Umschlagkarten (Gastgebermodus z
 **Assets:** Tresor (Tür und Korpus bzw. Zustandsbilder), Symbolwalzen und Griff als separate interaktive Elemente, vier SVG-Symbole, goldenes Siegel I.
 
 ## Kapitel II – Die Kammer der drei Nüsse
-Noch auszuarbeiten: II1 Verwandlungen, II2 Meisterschützin, II3 Maskenball mit eindeutiger Beweisführung, II4 Kreativitätsprüfung, II5 Märchentruhe.
+Zielzeit 12–18 Minuten (Entwurf). Zweite Nuss öffnet das Schlossportal; Schlossaußenansicht führt in Kleiderkammer. Abfolge: Verwandlungen → Waldlichtung → Einladung → Maskenball → Kreativität → Märchentruhe → Siegel II. Die Geschichte ist eine eigenständige Märchenvariation, kein Nacherzählen des Films.
+
+### II1 – Die drei Verwandlungen
+**Spieltext:** „Drei Nüsse, drei Gewänder. Doch die Kleider der geheimnisvollen Reiterin sind durcheinandergeraten. Findet für jede Verwandlung das passende Gewand.“
+Drei aufeinanderfolgende Ankleideszenen mit identischer neutraler Grundfigur, gleicher Pose und Perspektive. Je Szene drei Slots: Kopfbedeckung/Haarschmuck, Gewand, Schuhwerk. Kleidungsoptionen bleiben auswählbar; keine sofortige Richtig/Falsch-Anzeige, Prüfung erst bei „Verwandlung vollenden“.
+- Jagd: gefiederte Jagdkappe, braungrünes Jagdgewand mit Hose, hohe Lederstiefel.
+- Ball: silberner Haarschmuck, festliches rosé-silbernes Ballkleid, verzierte Ballschuhe.
+- Hochzeit: Brautschleier, weißes Brautgewand, helle Brautschuhe.
+Die Zuordnungen sind illustrative Spielentscheidungen, keine Prüfung exakter Filmkostüme. Drei kleine gereimte bzw. bildliche Hinweise im Raum machen die Lösung auch ohne Filmwissen möglich:
+1. „Durch Schnee und Wald führt mich mein Pferd; ein warmes Kleid ist Goldes wert.“
+2. „Im Kerzenschein der Tanz beginnt, wo seidne Stoffe kostbar sind.“
+3. „Wenn zwei sich endlich wiederfinden, soll heller Schleier sie verbinden.“
+Passende Gewänder werden auf der Figur sichtbar (SVG/PNG-Schichten, alternativ vollständige Zustandsbilder plus Auswahlvorschau). Jede abgeschlossene Verwandlung erhält ein Nusssymbol. Falsche Kombination: „Dieses Gewand passt noch nicht ganz zum Anlass.“ Hinweise: Anlass beachten → unpassende Schuhart ausschließen → vollständige Kombination zeigen.
+**Erfolg:** Schatulle öffnet sich und enthüllt ein kleines märchenhaftes Armbrustsymbol; dieses führt zur Waldlichtung.
+**Assets:** Eine Grundfigur, neun zusammenpassende Kleidungs-/Accessoire-Elemente oder drei vollständige Kostümzustände; Schatulle; Symbol. Keine exakten Filmstills oder Schauspielerporträts.
+
+### II2 – Die Meisterschützin
+**Spieltext:** „Die Einladung zum Ball liegt hinter einem alten Zauber. Trefft die drei Ziele, damit er sich löst.“
+Stilisiertes digitales Zielspiel auf winterlicher Waldlichtung, ausschließlich unbelebte Holz-Zielscheiben. Kein realistischer Waffensimulator. Ein sichtbarer Zielmarker wird per Finger verschoben; separate Taste „Schießen“ oder Loslassen nach aktivem Ziehen löst eine kurze dekorative Fluganimation aus. Trefferprüfung allein über Überlappung Zielmarker/Zielzone zum Auslösezeitpunkt. Keine Ballistik, kein Wind, keine realistischen Waffendaten.
+Runde 1: großes festes Ziel. Runde 2: langsam horizontal pendelndes Ziel. Runde 3: drei feste Ziele nacheinander in beliebiger Reihenfolge. Unbegrenzte Versuche; getroffene Ziele bleiben markiert; keine Zeitwertung. Große Zielbereiche (mindestens ca. 64 CSS px auf iPad), Trefferzonen großzügig. Nach mehreren Fehlschüssen Option, Bewegung zu verlangsamen oder anzuhalten. Alternative Tap-Steuerung.
+**Erfolg:** Eine Schriftrolle fällt vom letzten Ziel und entfaltet sich: „Einladung zum königlichen Maskenball – heute Abend im großen Saal.“ Einladung ins Inventar, Ballsaal zugänglich.
+**Assets:** Waldlichtung, stilisierte Zielscheibe (intakt/getroffen), Einladung, dekoratives Armbrustmotiv optional.
+
+### II3 – Das Geheimnis des Maskenballs
+**Rahmen:** Sechs Gäste tragen Masken. Einer von ihnen ist Aschenbrödel, die Hüterin der zweiten Nuss. Sie möchte erkannt werden, ohne ihre Verkleidung offen preiszugeben. Niemand ist Täter; alle Aussagen über die Beobachtungen sind wahr. Die Aufgabe lautet, die unbekannte Person anhand zweier voneinander unabhängiger Merkmale eindeutig zu bestimmen. Das Rätsel ist eine eigenständige Geschichte, nicht Filmtrivia.
+
+**Einführung (Ballmeister):**
+> Willkommen zum königlichen Maskenball! Unter unseren sechs Gästen befindet sich die Hüterin der zweiten Nuss. Sie hat zwei Spuren hinterlassen. Findet heraus, was in der Garderobe und auf der winterlichen Terrasse geschah. Erst wenn ihr beide Spuren zusammenführt, könnt ihr ihre Identität beweisen.
+
+**Gäste und Figurenbriefing:**
+| ID | Name | Maske | Kleidung | Garderobenmarke | Terrasse |
+|---|---|---|---|---|---|
+| A | Baronin von Winterfeld | Fuchs | bordeauxrotes Samtkleid | Eiskristall | vor Glockenschlag |
+| B | Graf von Tannberg | Hirsch | dunkelgrüner Rock | Tannenzweig | nach Glockenschlag |
+| C | Madame Rosalie | Schwan | cremefarbenes Kleid | Eiskristall | nicht draußen |
+| D | Fräulein Silbermond | Eule | silbrig-roséfarbenes Kleid | Eiskristall | nach Glockenschlag |
+| E | Herr von Morgenstern | Rabe | nachtblauer Rock | Tannenzweig | vor Glockenschlag |
+| F | Gräfin Goldhain | Schmetterling | goldockerfarbenes Kleid | Tannenzweig | nach Glockenschlag |
+
+Alle tragen gut unterscheidbare Masken; Farben sind nur visuelle Orientierung, keine alleinige Informationsquelle. D ist Aschenbrödel. Weibliche oder männliche Rollen dürfen nicht als Ausschlusskriterium nötig sein; in diesem Spiel ist die Verkleidung frei gewählt.
+
+**Gespräche:** Jede Figur hat zwei Fragen: „Was wisst ihr über die Garderobe?“ und „Was geschah auf der Terrasse?“. Die Aussagen werden wortgetreu mit Sprecher und Themenregister gespeichert. Kein automatischer Lösungshinweis.
+| Gast | Garderobe | Terrasse |
+|---|---|---|
+| A | „Die Dame mit der Schwanenmaske und ich bekamen beide eine Marke mit Eiskristall.“ | „Der Rabe und ich kehrten noch vor dem Glockenschlag von der Terrasse zurück.“ |
+| B | „Meine Marke zeigt einen Tannenzweig. Die des Raben übrigens auch.“ | „Nach dem Glockenschlag ging ich hinaus. Die Eule und der Schmetterling waren ebenfalls dort.“ |
+| C | „Als ich meinen Mantel abgab, bekam die Eule dieselbe Marke wie ich.“ | „Ich blieb den ganzen Abend im Saal. Der Fuchs kam kurz vor dem Glockenschlag herein.“ |
+| D | „Ich habe meine Garderobenmarke sicher verwahrt. Madame Rosalie hat sie gesehen.“ | „Ich erinnere mich an den Glockenschlag. Danach war die Luft draußen herrlich klar.“ |
+| E | „Die Gräfin Goldhain erhielt eine Tannenzweigmarke, genau wie ich.“ | „Der Hirsch behauptete beim Abendessen, er sei vor dem Glockenschlag draußen gewesen. Das kann nicht stimmen: Bis zum Glockenschlag saß er neben mir im Saal.“ |
+| F | „Der Fuchs zeigte mir stolz seinen Eiskristall. Meine eigene Marke trägt einen Tannenzweig.“ | „Als die Glocke verstummte, ging ich gemeinsam mit dem Hirsch auf die Terrasse. Dort begegnete uns die Eule.“ |
+
+**Zwei zusätzliche untersuchbare Spuren:**
+- Garderobenbuch (Hotspot am Rand des Saals): „Die Hüterin der zweiten Nuss hinterlegte einen Mantel unter einer Marke mit Eiskristall.“ Keine Namen.
+- Terrassenbrief (Hotspot nahe Fenster/Terrassenzugang): „Die Hüterin trat erst nach dem Glockenschlag auf die Terrasse.“ Keine Namen.
+
+**Widerspruch:** E berichtet eine frühere unzutreffende Behauptung des Hirsches. B bestätigt in seiner aktuellen Aussage ausdrücklich den späteren Besuch; dies ist eine harmlose Verwechslung und keine zweite geheime Identität. Die zeitliche Einordnung wird durch F unabhängig bestätigt. Die Spieler sollen Aussagen und Fundstücke abgleichen, nicht einfach den Gast wählen, dem ein Widerspruch zugeschrieben wird.
+
+**Logik:** Eiskristall = A,C,D. Nach Glockenschlag = B,D,F. Schnittmenge = D. Beide Merkmale sind für die Lösung nötig. Die Beweise dürfen in beliebiger Reihenfolge ausgewählt werden.
+**Beweisführung:** Gast wählen; zwei Beweiskarten einsetzen, je eine aus Kategorie Garderobe und Terrasse. Akzeptierte Kombinationen: Garderobenbuch + Terrassenbrief als Grundspuren, zusätzlich Zuordnung über mindestens je eine relevante Zeugenaussage (C Garderobe, B oder F Terrasse). Benutzeroberfläche zeigt je Kategorie die Grundspur und lässt eine Zeugenaussage auswählen; vier Informationsstücke insgesamt. Erst dann „Vermutung vortragen“. Bei falscher Person: „Prüft, ob beide Spuren wirklich zu derselben Person führen.“ Bei falschem Beleg gezielt auf betreffende Kategorie hinweisen, keine Antwort verraten.
+**Hinweise:** 1. Sucht erst die beiden Spuren im Raum. 2. Wer besitzt einen Eiskristall? Wer war nach dem Glockenschlag draußen? 3. Eiskristall: Fuchs, Schwan, Eule. Terrasse: Hirsch, Eule, Schmetterling. Nur Eule passt zu beidem.
+**Erfolg:** Fräulein Silbermond legt die Maske ab. „Ihr habt mich gefunden. Doch die zweite Nuss öffnet sich nicht allein durch kluges Kombinieren. Jetzt ist eure Fantasie gefragt.“ Freischaltung II4.
+**Assets:** Sechs freigestellte Figuren, ein zusätzliches unmaskiertes Gesicht/Zustandsbild für D, Garderobenbuch, Terrassenbrief, sechs Masken-Icons, Ballmeister optional nur als Textdialog.
+
+### II4 – Die Prüfung der Kreativität
+**Spieltext:**
+> Nicht jedes Schloss braucht einen Schlüssel. Manche öffnen sich nur durch Fantasie. Sucht in eurem Zuhause drei Gegenstände, die auf den ersten Blick überhaupt nichts miteinander zu tun haben. Erfindet daraus gemeinsam eine Weihnachtsgeschichte, in der alle drei eine entscheidende Rolle spielen. Erzählt sie dem Hüter dieses Abenteuers.
+
+Drei digitale Würfel mit je sechs möglichen Vorgaben:
+- Genre: Krimi, Märchen, Liebesgeschichte, Abenteuer, Komödie, Geistergeschichte.
+- Hauptfigur: Weihnachtsmann, Königin, Hausmeister, sprechendes Rentier, vergesslicher Zauberer, übermotivierter Engel.
+- Wendung: verschwundenes Geschenk, Verwechslung, Missverständnis, unerwarteter Besuch, geheimnisvoller Brief, plötzliches Weihnachtswunder.
+Je Kategorie genau ein zufälliges Ergebnis; einmaliges freiwilliges Neuwürfeln pro Kategorie, gespeicherte Ergebnisse bleiben bei Neuladen erhalten. Keine Uhr. Beide sollen etwas zur Geschichte beitragen; Gastgeber entscheidet ohne formale Bewertung. Keine Aufnahmen, keine KI.
+**Erfolg in der realen Welt:** Gastgeber überreicht zweiten Umschlag. Drucktext: „Die Fantasie hat ihren Zauber bewiesen. Euer Schlüssel zur Märchentruhe lautet 2412.“ Code als lokaler Standard, im Gastgebermodus konfigurierbar.
+
+### II5 – Die Märchentruhe
+Vierstelliger Code per Walzen oder großen Zifferntasten. Standard 2412; bei falscher Eingabe keine Sperre. Hinweise: Umschlag beim Gastgeber erhalten → Code auf Karte lesen → Gastgeberfreigabe. Öffnungsanimation mit warmem Licht, Siegel II aufnehmen, Rückkehr zur Weihnachtshalle. Dritte Nuss leuchtet.
 
 ## Kapitel III – Die Nacht der Geheimnisse
 Noch auszuarbeiten: III1 Papierwerkstatt, III2 Weihnachtsorgel und Glockenspiel, III3 Sequencer, III4 vier asymmetrische Maschinenmodule mit synchronisiertem Handbuch.
