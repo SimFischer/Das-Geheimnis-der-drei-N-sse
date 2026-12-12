@@ -1,7 +1,7 @@
 # Rätselbuch – Das Geheimnis der drei Nüsse
 
-Version 0.4 | 12.12.2026
-Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sowie III1–III3 sind als implementierbare Entwürfe ausgearbeitet; die Melodientranskription, das Kooperationsrätsel und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
+Version 0.5 | 12.12.2026
+Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Alle Kapitel und das Finale sind als implementierbare Entwürfe ausgearbeitet; Melodientranskription, grafische Prüfung, Druckhandbuch und Gerätetests stehen noch aus. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
 
 ## Allgemeine Regeln
 Kein Zeitlimit, keine Punktwertung, kein Verlust bereits gelöster Rätsel. Je Station drei freiwillige Hinweise (Denkanstoß, konkreter Tipp, Lösung). Falsche Versuche freundlich quittieren, ohne sofort die richtige Lösung zu verraten. Jede Station speichert Abschluss und relevante Fundstücke. Interaktionen per Touch und alternativ Antippen. Nach Erfolg keine erneute Lösung nötig. Die Laterne öffnet Hinweise, das Notizbuch bewahrt bereits gefundene Informationen. Alle Texte und Rätselparameter von der Darstellung trennen.
@@ -305,7 +305,53 @@ Startmatrix enthält ausschließlich die fest aktiven Schalter. Diese sind optis
 **Tests:** Zielmatrix korrekt, jeder einzelne falsche Schalter verhindert Erfolg; Solo und Referenz verändern Nutzermatrix nicht; Audio-Stop, Pause, Reload, Stummmodus, einmalige Freischaltung.
 
 ### III4 – Die Mensch-Maschine
-Noch auszuarbeiten: vier asymmetrische Maschinenmodule mit synchronisiertem Handbuch.
+Regelversion MM-1.0. Vier Module, festgelegte Startkonfigurationen, ohne Countdown oder Strafe. Eine Person bedient das iPad, die andere liest ausschließlich das ausgedruckte Handbuch. Nach Modul 2 Rollenwechsel. Die App zeigt nur Maschinenzustand, Eingaben und Feedback, das Handbuch nur allgemeine Regeln. Keine Musterlösung im Spielerhandbuch. Gastgeber hat separate Lösungen. Bei Fehler bleibt das Modul unverändert oder die Eingabefolge wird geleert; bereits gelöste Module bleiben gelöst. Kein zufälliges Neuwürfeln. Jedes Modul einzeln speichern. Hinweise auf Wunsch, zunächst nur auf den passenden Handbuchabschnitt verweisen.
 
-## Finale
-Choreografie und Abnahmekriterien folgen; Grundablauf im GAME-DESIGN.md.
+**Einführung:** „Die Musikmaschine ist wieder erwacht. Doch ihre vier Sicherungen lassen sich nur gemeinsam entriegeln. Eine Person übernimmt die Steuerung, die andere das Handbuch. Beschreibt euch, was ihr seht. Nach zwei Sicherungen tauscht ihr die Rollen.“
+
+#### III4a – Kabelsalat (virtuelles Spielpult)
+Sechs horizontale grafische Verbindungen, von oben nach unten nummeriert. Farben zusätzlich als Text und Muster kennzeichnen. Statuszeichen sichtbar: Stern. Startfarben: Rot, Blau, Gelb, Rot, Weiß, Blau.
+Handbuchregeln, in dieser Priorität (erste zutreffende Regel anwenden):
+1. Wenn die Anzeige eine Kerze zeigt und ein weißes Kabel vorhanden ist: erstes weißes Kabel.
+2. Wenn genau zwei rote Kabel vorhanden sind und das Statuszeichen ein Stern ist: zweites rotes Kabel.
+3. Wenn kein gelbes Kabel vorhanden ist: letztes blaues Kabel, falls vorhanden.
+4. Sonst: letztes Kabel.
+Lösung: Kabel 4. Spieler tippt Kabel an, bestätigt „Verbindung trennen“. Bei korrekter Auswahl ziehen sich grafische Enden zurück, Kontrolllampe grün. Falsche Auswahl verändert keine Verbindung. Hinweis 1: Reihenfolge der Regeln beachten. Hinweis 2: Statuszeichen und Anzahl roter Kabel melden. Hinweis 3: Kabel 4.
+Keine Darstellung realer Elektrik oder realer Geräte; rein fiktionale Schaltgrafik.
+
+#### III4b – Geheime Zeichen
+Vier Tasten in 2×2-Anordnung. Start: oben links Vogel (seitliches stilisiertes Profil), oben rechts Spirale (einfacher eingerollter Strich), unten links Mond mit Punkt (Sichel und ein Punkt innen), unten rechts Gabelstern (dreizackiges Zeichen mit kleinem Kreis am mittleren Zackenende). Die Formen werden als eigenständige SVG-Pfade definiert und identisch im Handbuch abgebildet. Keine sichtbaren Namen auf den Tasten; barrierearme Beschreibungen über Hilfe verfügbar.
+Handbuch zeigt fünf Reihen mit je sechs Zeichen. Reihenfolge links nach rechts ist Eingabereihenfolge; nur Zeichen drücken, die tatsächlich auf dem Pult erscheinen. Genau eine Reihe enthält alle vier.
+- Reihe A: Spirale – Anker – Vogel – Mond mit Punkt – Sanduhr – Welle
+- Reihe B: Gabelstern – Welle – Mond mit Punkt – Vogel – Anker – Spirale
+- Reihe C: Mond mit Punkt – Gabelstern – Sanduhr – Spirale – Schlüssel – Welle
+- Reihe D: Vogel – Anker – Gabelstern – Spirale – Sanduhr – Schlüssel
+- Reihe E: Schlüssel – Mond mit Punkt – Welle – Vogel – Sanduhr – Anker
+Lösung: Reihe B → Gabelstern, Mond mit Punkt, Vogel, Spirale (unten rechts, unten links, oben links, oben rechts). Vier Tasten in Folge drücken, dann prüfen; falsche Folge leeren, keine Teilkorrektheit verraten. Hinweise: alle vier Formen beschreiben → nur eine Reihe enthält alle vier → konkrete Reihenfolge. Nach Erfolg Rollenwechsel mit expliziter Bestätigung, Handbuch übergeben.
+
+#### III4c – Stempelcode
+Pult zeigt drei asymmetrische Motive auf drei Karten, jeweils mit Nordpfeil oben als Orientierung. Jedes Motiv hat ein festes Grundsymbol (SVG): Wimpel (senkrechter Stiel links, Dreieck nach rechts oben), Zweig (diagonaler Stiel von links unten nach rechts oben, zwei kurze Äste ausschließlich links oben), Schlüssel (runder Kopf links, Schaft rechts, ein Zahn nach unten). Spiegelung immer zuerst horizontal im lokalen Koordinatensystem, danach Drehung im Uhrzeigersinn um Kartenmitte. Keine sichtbare Angabe zu Spiegelung/Drehung auf dem Pult. Handbuch zeigt je Motiv die Grundform und alle acht Zustände (vier Drehungen, jeweils normal/gespiegelt) mit Ziffern. Dieselbe SVG-Definition und Transformationslogik für App und Druck verwenden. Formen vor Druck visuell auf Unterscheidbarkeit prüfen.
+Handbuch-Zifferntabelle (Spalten: 0°, 90°, 180°, 270°):
+- Wimpel normal 2,7,4,9; gespiegelt 6,1,8,3.
+- Zweig normal 5,0,9,2; gespiegelt 3,8,1,7.
+- Schlüssel normal 4,6,0,8; gespiegelt 9,2,5,1.
+Startkarten links nach rechts: Wimpel gespiegelt 90°, Zweig normal 270°, Schlüssel gespiegelt 180°. Spieler am Pult beschreibt jeweilige Ausrichtung, Handbuchperson vergleicht mit Abbildungen. Handbuchregel: Ziffern von links nach rechts eingeben. Lösung **125**. Eingabe per drei Ziffernwalzen, keine Sperre. Hinweise: Nordpfeil beachten → erst Spiegelung, dann Drehung anhand Abbildungen bestimmen → Code. Alle acht Zustände pro Motiv müssen grafisch eindeutig sein; falls Zweig symmetrisch erscheint, asymmetrische zusätzliche Knospe ergänzen und gemeinsam im Druck und Pult aktualisieren.
+
+#### III4d – Elektronisches Gedächtnis
+Pult zeigt eine Statusanzeige „MOND“, vier Tasten mit eindeutig beschrifteten Farben und Symbolen: Rot/Kreis, Grün/Dreieck, Blau/Quadrat, Gold/Stern. Eine vierteilige audiovisuelle Folge kann wiederholt abgespielt werden. Startfolge: Blau/Quadrat – Rot/Kreis – Gold/Stern – Grün/Dreieck. Jede Taste hat einen eigenen synthetischen Ton; Farbe und Symbol leuchten synchron. Handbuchperson sieht die Folge nicht.
+Handbuch enthält drei Übersetzungstabellen, je nach Statuszeichen:
+| Gezeigtes Zeichen | STERN | MOND | KERZE |
+| Kreis | Quadrat | Stern | Dreieck |
+| Dreieck | Kreis | Quadrat | Stern |
+| Quadrat | Stern | Dreieck | Kreis |
+| Stern | Dreieck | Kreis | Quadrat |
+Regel: Folge in der gehörten/gesehenen Reihenfolge übersetzen, nicht umkehren. Spieler beschreibt Status und Zeichenfolge; Handbuchperson übersetzt. Lösung: Dreieck – Stern – Kreis – Quadrat (Grün, Gold, Rot, Blau). Während Wiedergabe keine Eingabe. Eingabe von vier Symbolen, danach prüfen; Fehler leert nur Eingabefolge. Unbegrenzte Wiederholungen, langsame Wiedergabe als Hilfe. Visuell vollständig ohne Audio lösbar. Hinweise: richtige Statusspalte → Zeichen einzeln übersetzen → konkrete Folge.
+
+#### III4e – Gemeinsame Aktivierung
+Nach vier grünen Kontrolllampen erscheint „ZWEI MENSCHEN ERFORDERLICH“. Zwei große Handflächen links und rechts. Beide gleichzeitig 3 Sekunden berühren; unterschiedliche Pointer-IDs zählen, pointercancel/Loslassen setzt den kurzen Fortschritt zurück. Keine biometrischen Daten oder Kamera. Alternative „Gemeinsam bestätigen“ mit zwei nacheinander antippbaren Bestätigungen nach Hinweis, falls Multi-Touch nicht funktioniert. Danach gemeinsame Startanimation: goldene Lichtlinien verbinden die Flächen, Anzeigen pulsieren im Takt der Sequenz aus III3, Modellzug fährt, Schublade öffnet sich. Drittes Siegel einmalig vergeben; Rückkehr zur Weihnachtshalle und Finale freischalten. Speicher vor Animation aktualisieren; erneutes Laden ermöglicht Abholung bzw. bereits erfolgte Vergabe ohne Duplikat.
+
+**Handbuch:** Druckfassung mit Deckblatt und vier Modulseiten, Regelversion MM-1.0 deutlich sichtbar; Symbolreihen, Transformationsbilder und Tabellen aus denselben zentralen Daten wie App erzeugen. Gastgeber-Lösung separat. Keine festen Startkonfigurationen oder Lösungen im Spielerhandbuch. App und Handbuch bei Änderungen gemeinsam versionieren. Druckbarkeit in Graustufen sicherstellen; Form- und Farbnamen als redundante Information. Keine externen Fonts oder Ressourcen.
+**Abnahme:** Kabelregeln in Prioritätsreihenfolge auswerten, feste Konfiguration ergibt 4; Symbolreihen auf eindeutige Enthaltenseinsprüfung testen; Stempelcode aus Tabellen ergibt 125 und Transformationen visuell prüfen; Übersetzung ergibt Grün–Gold–Rot–Blau. Falsche Eingaben dürfen keine Freigabe auslösen. Rollenwechsel, Neuladen zwischen Modulen, Multi-Touch-Abbruch und Alternative testen. Einen echten Probedurchlauf mit zwei Personen und gedrucktem Handbuch durchführen; insbesondere prüfen, ob Beschreibungen der Zeichen ausreichen und keine Lösung direkt im Handbuch sichtbar ist.
+
+## Finale – Drei Nüsse. Drei Siegel. Drei Bilder.
+Alle drei Siegel müssen verdient sein. Rückkehr zur Halle; jedes Siegel separat aus Inventar in eine passende Vertiefung einsetzen (Drag oder Tap). Kein erneutes Verdienen. Nach dem dritten Einsatz erscheint „Kiste öffnen“; erst bewusstes Antippen startet Finale. Animationsentwurf: 0–2 s Siegel leuchten nacheinander, 2–4 s goldene Linien und Verriegelungen, 4–6 s Licht fokussiert auf Kiste und Deckel öffnet sich, 6–9 s drei verhüllte Rahmen erscheinen, 9–12 s Tücher gleiten herunter, 12–15 s drei Textzeilen nacheinander: „Drei Nüsse.“ „Drei Siegel.“ „Drei Bilder.“ Anschließend persönliche Nachricht und Gutschein gemäß GAME-DESIGN.md, dauerhaft abrufbar. Zeiten sind Richtwerte, keine Wartepflicht; Überspringen jederzeit möglich. Keine fremde Musik, nur optional eigene kurze festliche Klangfolge. Reduzierte Bewegung: statische Zustände mit sanften Übergängen. Abschluss vor visueller Sequenz speichern; nach Reload Gutschein und Wiederholung anbieten. Kein Budget oder konkretes Bildmotiv vorgeben. Asset-Layer mit Codex abstimmen: Korpus/Deckel, Siegel, Rahmen, Tücher, Licht. Finale auf tatsächlichem iPad testen.
