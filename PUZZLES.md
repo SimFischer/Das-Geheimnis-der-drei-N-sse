@@ -1,7 +1,7 @@
 # Rätselbuch – Das Geheimnis der drei Nüsse
 
-Version 0.3 | 12.12.2026
-Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sowie die Papierwerkstatt (III1) sind als implementierbare Entwürfe ausgearbeitet; weitere Stationen aus Kapitel III und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
+Version 0.4 | 12.12.2026
+Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sowie III1–III3 sind als implementierbare Entwürfe ausgearbeitet; die Melodientranskription, das Kooperationsrätsel und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
 
 ## Allgemeine Regeln
 Kein Zeitlimit, keine Punktwertung, kein Verlust bereits gelöster Rätsel. Je Station drei freiwillige Hinweise (Denkanstoß, konkreter Tipp, Lösung). Falsche Versuche freundlich quittieren, ohne sofort die richtige Lösung zu verraten. Jede Station speichert Abschluss und relevante Fundstücke. Interaktionen per Touch und alternativ Antippen. Nach Erfolg keine erneute Lösung nötig. Die Laterne öffnet Hinweise, das Notizbuch bewahrt bereits gefundene Informationen. Alle Texte und Rätselparameter von der Darstellung trennen.
@@ -256,11 +256,53 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 - Test: freie Karte akzeptiert beliebige kreative Gestaltung mit den drei Mindestbedingungen; Löschen eines erforderlichen Elements deaktiviert Abschluss wieder.
 - Test: Touch ohne Drag möglich; Rückgängig, Neuladen und Hinweisfunktion funktionieren in jeder Teilaufgabe; Wiederaufnahme verliert keine Karte. Schlüssel nur einmal vergeben; Rückkehr zur Werkstatt erlaubt Betrachten der Karte.
 
-### III2 – Weihnachtsorgel und Glockenspiel
-Noch auszuarbeiten.
+### III2 – Die verstummte Kirche
+Zielzeit 5–8 Minuten, vorläufig. Papierschlüssel öffnet die Kirche. Auf der Orgel liegt ein Brief:
+> Seit vielen Jahren erklingen in dieser Kirche am Weihnachtsabend vertraute Melodien. Doch in dieser Nacht sind die Noten durcheinandergeraten und selbst die Glocken haben ihre Melodie vergessen. Gebt der Kirche ihre Musik zurück. Dann wird sich euch der weitere Weg offenbaren.
 
-### III3 – Elektronischer Musiksequencer
-Noch auszuarbeiten.
+#### III2a – Die vergessenen Melodien
+Fünf Notenblätter liegen ungeordnet auf der Orgel. Jedes hat ein dauerhaft sichtbares illustriertes Erkennungszeichen und eine zunächst verdeckte Ziffer. Per Antippen spielt die Orgel die erste klar erkennbare Phrase des jeweiligen Liedes instrumental ab. Keine Liedtexte, keine eingeblendeten Titel vor Zuordnung. Wiederholen unbegrenzt; nur ein Lied gleichzeitig abspielen. Titel aus einer gemeinsamen Auswahl zuordnen, einmal pro Titel. Alle fünf Zuordnungen gemeinsam prüfen, bei Fehler Anzahl korrekter Zuordnungen nennen. Zwei zusätzliche Titel als Ablenkung: Alle Jahre wieder, Leise rieselt der Schnee.
+
+| Blatt | Lied | Ziffer |
+|---|---|---|
+| Mond | Stille Nacht, heilige Nacht | 4 |
+| Glocke | O du fröhliche | 7 |
+| Krone | Tochter Zion | 2 |
+| Rose | Es ist ein Ros entsprungen | 9 |
+| Tor | Macht hoch die Tür | 5 |
+
+Nach erfolgreicher Zuordnung decken sich die fünf Ziffern auf; Notizbuch speichert Titel, Symbol, Ziffer. Die Reihenfolge ist nicht aus der Reihenfolge der Karten ableitbar. Eine separat untersuchbare, geschnitzte Leiste über der Orgel zeigt von links nach rechts Tor – Krone – Rose – Mond – Glocke. Daneben ein kurzer Text: „Vom offenen Tor über die Krone und die Rose bis zur stillen Nacht und zum freudigen Glockenklang.“ Kein Anspruch auf liturgisch verbindliche Liedreihenfolge; die Leiste ist der eindeutige Rätselschlüssel. Lösung des fünfstelligen Turmschlosses: **52947**. Bei falschem Code keine Sperre. Hinweise: Symbole auf Notenblättern beachten → geschnitzte Leiste untersuchen → Code nennen.
+Melodiehilfen: nach Bedarf längere Passage und schließlich Titel des ausgewählten Liedes anbieten; bei stummem Gerät alternative Zuordnung anhand textlicher Hinweise (Nacht der Geburt / freudiger Weihnachtstag / König zieht ein / Rose als Bild / Tore öffnen), keine Sackgasse.
+
+**Audioquellen und Abnahme:** Die fünf traditionellen Melodien sind im Gotteslob als GL 249, 238, 228, 243, 218 dokumentiert. Quellen zur Transkription: https://commons.wikimedia.org/wiki/Melodies_from_%22Gotteslob%22_(2013) und https://www.ekhn.de/themen/advent/advent/die-schoensten-weihnachtslieder-zum-mitsingen-und-mitspielen . Diese Quellen sind identifiziert, einzelne Tonhöhen und Notenlängen wurden noch nicht transkribiert oder hörgeprüft. Vor Freigabe die gemeinfreie Melodie jeder ersten Phrase anhand einer zugänglichen Notenvorlage korrekt als MIDI-Notennummern und relative Dauern erfassen, genaue Fundstelle je Lied in den Audiodaten dokumentieren und hörend gegen Vorlage prüfen. Keine moderne Bearbeitung oder fremde Aufnahme ungeprüft kopieren. Web Audio erzeugt eigenen Orgelklang, z.B. Grundton und leise Obertöne mit weicher Hüllkurve. Erst nach Nutzerinteraktion AudioContext freigeben. Keine Musik im Hintergrund des Rätsels. Noch nicht geprüfte Melodien ausdrücklich als Platzhalter kennzeichnen, nicht als fertiges Lied ausgeben.
+
+#### III2b – Die vergessenen Glocken
+Fünf unterschiedlich große Glocken, sichtbar geordnet von tief nach hoch (links nach rechts): C4 Stern, D4 Tanne, E4 Herz, G4 Schneeflocke, A4 Kerze. Jeweils eindeutiges Symbol; Glocken schwingen und leuchten beim Anschlagen.
+- Runde 1: C4 E4 G4.
+- Runde 2: G4 E4 C4 D4 G4.
+- Runde 3: E4 G4 A4 G4 E4 D4 C4.
+Vorspielen per Taste, ca. 650 ms Abstand je Ton; Glocke gleichzeitig hervorheben. Während Vorspielen keine Eingabe. Danach Töne durch Antippen nachspielen. Bei Abweichung freundlich Runde neu anbieten, keine bereits abgeschlossene Runde verlieren. Wiederholen unbegrenzt. Hilfen: langsamere Wiedergabe (1000 ms Abstand) → sichtbare Symbolfolge → geführtes Nachspielen. Stummmodus vollständig visuell möglich. Aktuelle Runde und abgeschlossene Runden speichern, keine laufenden Timer. Echo-Logik aus bonus-echo.js nach REUSE.md adaptieren, explizite Folgen statt alter Präfixlogik.
+**Erfolg:** Alle Glocken schwingen; dezenter Lichtschein auf Kirchenfenstern; kurze selbst erzeugte festliche Tonfolge. Schlüssel zum Maschinenhaus erscheint, beim Aufnehmen wird dessen Eingang im Dorf erleuchtet. Keine zusätzliche Türprüfung. Audio stoppen beim Verlassen, bei Tab-Wechsel und bei Neustart.
+**Assets:** Kirchenhintergrund, Orgel-Nahansicht optional (programmatische Notenblätter genügen), Pergament, fünf Symbol-Icons als SVG, fünf Glocken aus einem skalierbaren Motiv, geschnitzte Leiste mit programmatisch gesetzten Symbolen, Schlüssel. Keine fest eingebrannten Codes.
+**Tests:** Alle Zuordnungen eindeutig, 52947 einzige akzeptierte Reihenfolge; Wiedergabe und Eingaben unabhängig von Lautstärke; alle drei Glockenfolgen einschließlich Wiederholungen korrekt; Fehler und Reload verlieren keine abgeschlossenen Runden; tatsächlicher Safari-Audiotest noch erforderlich.
+
+### III3 – Elektronischer Musiksequencer: Die Mensch-Maschine erwacht
+Im Maschinenhaus liegt ein Zettel:
+> Die Glocken haben ihren Klang wiedergefunden. Doch meine Maschine hat ihren Rhythmus verloren. Hört euch die alte Aufnahme an und bringt die vier Stimmen wieder in Einklang.
+
+Originale elektronische Mini-Komposition, keine Kraftwerk-Melodie nachbilden. Retro-Pult mit acht Schritten, vier Spuren und leuchtender Laufanzeige. Ein Durchlauf dauert vier Sekunden (500 ms je Schritt), zwei Durchläufe pro Hörprobe. Spuren: Bass (C2, kurzer weicher Sägezahn/Tiefpass), Schlagzeug (synthetische kurze Kick), Synth (E4, kurzer heller Puls), Glockenspiel (G5, kurzer metallischer Klang). Klänge deutlich unterscheidbar, keine Fremdaufnahmen. Start/Stop, Referenz anhören, eigenen Rhythmus anhören, Spur solo abhören. Referenz zeigt nur laufenden Schritt und aktuell gewählte Spur, nicht die Zielschalter. Bei visueller Hilfe darf der aktive Referenzschritt der Solo-Spur aufleuchten.
+
+| Spur | Zielschritte (1–8) | Bereits fest aktiv | Fehlende Schalter |
+|---|---|---|---|
+| Bass | 1, 5 | 1 | 5 |
+| Schlagzeug | 3, 7 | 7 | 3 |
+| Synth | 1, 4, 6 | 1 | 4, 6 |
+| Glockenspiel | 2, 8 | 2 | 8 |
+
+Startmatrix enthält ausschließlich die fest aktiven Schalter. Diese sind optisch als reparierte Kontakte markiert und nicht veränderbar. Alle übrigen Felder schaltbar. Eigene Wiedergabe basiert tatsächlich auf aktueller Matrix. Zielprüfung vergleicht alle 32 Felder exakt; keine zusätzlichen Schalter zulässig. Keine Zeitwertung, kein Limit. Bei falscher Abgabe Anzahl korrekter Spuren anzeigen, keine Lösung automatisch einblenden. Hinweise: jede Spur solo vergleichen → Schrittanzeigen mitzählen / visuelle Referenzhilfe → fehlende Schalter der Reihe nach anzeigen. Bedienung bei stummem Gerät über visuelle Referenzhilfe möglich. Schalterstand speichern; Audio und Cursor nicht persistieren. Scheduling über gemeinsamen Audio-Dienst; Wiedergabe bei Szenenwechsel/Tab-Verlust stoppen, niemals mehrere Loops parallel laufen lassen.
+**Erfolg:** Pult spielt die vollständige selbst komponierte Sequenz, ein kleiner Modellzug fährt dekorativ an, vier rote Kontrolllampen leuchten auf. Ein Schild erscheint: „BEDIENUNG NUR ZU ZWEIT“. Das große Kooperationsrätsel III4 wird zugänglich. Kein Siegel vor Abschluss von III4.
+**Assets:** vorhandener Maschinenhaus-Hintergrund, optional freigestellter Modellzug, Pult und Schalter als SVG/CSS, vier klar beschriftete Spuren. Kraftwerk-Anspielungen über Gestaltung und Namen der Module, keine Logos/Albumcover/Originalaufnahmen.
+**Tests:** Zielmatrix korrekt, jeder einzelne falsche Schalter verhindert Erfolg; Solo und Referenz verändern Nutzermatrix nicht; Audio-Stop, Pause, Reload, Stummmodus, einmalige Freischaltung.
 
 ### III4 – Die Mensch-Maschine
 Noch auszuarbeiten: vier asymmetrische Maschinenmodule mit synchronisiertem Handbuch.
