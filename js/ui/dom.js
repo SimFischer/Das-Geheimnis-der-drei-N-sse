@@ -1,0 +1,27 @@
+export const $=(s,root=document)=>root.querySelector(s);
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function button(text,fn,root,cls=''){const b=document.createElement('button');b.textContent=text;b.className=cls;b.type='button';b.onclick=fn;root.append(b);return b;}
+// Dialog focus return adapted from Spurenleser js/app.js openDialog/closeDialog.
+let origin=null,cleanup=()=>{};
+export function closeDialog(){const d=$('#dialog');if(d.open)d.close();}
+export function openDialog(title,build){
+ const d=$('#dialog');cleanup();cleanup=()=>{};
+ if(!d.open)origin=document.activeElement;
+ $('#dialog-title').onclick=null;$('#dialog-title').textContent=title;const body=$('#dialog-body');body.replaceChildren();
+ cleanup=build(body)||(()=>{});
+ if(!d.open)d.showModal();
+ $('#close-dialog').focus();
+}
+export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}
+let toastTimer;
+export function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4500);}
+export function symbol(id){
+ const paths={
+ key:'<circle cx="18" cy="21" r="9"/><path d="M25 28L46 49M36 39l7-7M41 44l7-7"/>',
+ star:'<path d="M32 6l6 15 15-6-6 15 13 6-16 5 4 16-16-9-13 9 2-17-16-6 16-6-5-16 15 9Z"/>',
+ compass:'<path d="M15 54L32 10l17 44M22 37h20M32 8v14"/><circle cx="32" cy="13" r="4"/>',
+ square:'<path d="M13 10v43h40V41H25V10Z"/>',
+ seal:'<circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="19"/><path d="M32 17l4 10 11 1-8 7 3 12-10-6-10 6 3-12-8-7 11-1Z"/>'
+ };
+ return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(paths[id]||paths.key)+'</svg>';
+}
