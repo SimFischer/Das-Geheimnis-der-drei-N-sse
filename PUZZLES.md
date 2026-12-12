@@ -1,7 +1,7 @@
 # Rätselbuch – Das Geheimnis der drei Nüsse
 
-Version 0.2 | 12.12.2026
-Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sind als implementierbare Entwürfe ausgearbeitet; Kapitel III und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
+Version 0.3 | 12.12.2026
+Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Kapitel I und II sowie die Papierwerkstatt (III1) sind als implementierbare Entwürfe ausgearbeitet; weitere Stationen aus Kapitel III und Finale folgen. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
 
 ## Allgemeine Regeln
 Kein Zeitlimit, keine Punktwertung, kein Verlust bereits gelöster Rätsel. Je Station drei freiwillige Hinweise (Denkanstoß, konkreter Tipp, Lösung). Falsche Versuche freundlich quittieren, ohne sofort die richtige Lösung zu verraten. Jede Station speichert Abschluss und relevante Fundstücke. Interaktionen per Touch und alternativ Antippen. Nach Erfolg keine erneute Lösung nötig. Die Laterne öffnet Hinweise, das Notizbuch bewahrt bereits gefundene Informationen. Alle Texte und Rätselparameter von der Darstellung trennen.
@@ -165,7 +165,105 @@ Je Kategorie genau ein zufälliges Ergebnis; einmaliges freiwilliges Neuwürfeln
 Vierstelliger Code per Walzen oder großen Zifferntasten. Standard 2412; bei falscher Eingabe keine Sperre. Hinweise: Umschlag beim Gastgeber erhalten → Code auf Karte lesen → Gastgeberfreigabe. Öffnungsanimation mit warmem Licht, Siegel II aufnehmen, Rückkehr zur Weihnachtshalle. Dritte Nuss leuchtet.
 
 ## Kapitel III – Die Nacht der Geheimnisse
-Noch auszuarbeiten: III1 Papierwerkstatt, III2 Weihnachtsorgel und Glockenspiel, III3 Sequencer, III4 vier asymmetrische Maschinenmodule mit synchronisiertem Handbuch.
+
+Die dritte Nuss öffnet das Winterdorf. Die Figuren bewegen sich per Antippen entlang begehbarer Wege. Papierwerkstatt zuerst zugänglich, Kirche nach Erhalt des Papierschlüssels, Maschinenhaus nach Abschluss der Kirche. Optional kurze Weganimation statt freier Bewegung, falls die technische Bestandsaufnahme dies empfiehlt. Keine zusätzlichen Pflichtaufgaben auf dem Dorfplatz.
+
+### III1 – Die verzauberte Papierwerkstatt
+
+**Ziel:** Ein tatsächlich interaktives digitales Stempel- und Papieratelier, inspiriert vom Kartenbasteln. Keine realen Bastelmaterialien, keine Vorbereitung im Haus. Zielzeit für alle drei Teilaufgaben zusammen ca. 7–10 Minuten, im Test zu überprüfen. Der freie Arbeitstisch der vorhandenen Illustration bleibt sichtbar; bei Bedarf öffnet sich eine große Nahansicht der Arbeitsfläche.
+
+**Einführung:** Auf dem Tisch liegt ein Musterbuch neben einer verschlossenen Schatulle.
+> Willkommen in meiner Papierwerkstatt! Ein wenig Farbe, ein paar ausgeschnittene Formen und eine gute Idee – mehr braucht es manchmal nicht, um etwas Besonderes zu erschaffen. Vollendet die drei Arbeiten in meinem Musterbuch. Dann soll euch der Schlüssel zur Kirche gehören.
+
+**Gemeinsame Bedienung:**
+- Stempel auswählen → auf ein Stempelkissen tippen → auf Papier positionieren → Stempelabdruck durch Antippen bestätigen; kurze Press-Animation, dezente Tintentextur. Ein Abdruck verbraucht keine Tinte.
+- Drehung in 45-Grad-Schritten über zwei klar beschriftete Schaltflächen; platzierte Elemente können erneut ausgewählt, verschoben, gedreht und entfernt werden. Bei Tap-Steuerung: Element auswählen, Zielposition antippen.
+- Rückgängig und Wiederholen; „Neu beginnen“ mit Bestätigung betrifft nur aktuelle Teilaufgabe.
+- Motivfarben aus gemeinsamer SVG-Palette: Tannengrün #294D3D, Bordeaux #8C3945, Honiggold #D9AC63, Winterblau #557C9A; Creme #F4E6CB für Karton. Farbfelder mit Namen, nicht nur Farben.
+- Arbeitsfläche und Musterbuch responsiv nebeneinander; kein physisches Bastelzubehör nötig. Vorlagen immer erneut sichtbar. Werkzeuge nicht per Hover verstecken.
+- Alle Motivgeometrien als programmierbare Vektoren oder transparente Masken; Oberfläche darf gemalte Holzstempel zeigen, die tatsächlichen Abdrücke und Prüflogik bleiben datengetrieben.
+
+#### III1a – Die Kunst des Stempelns: Der Weihnachtskranz
+
+**Aufgabenstellung:**
+> Der Kranz im Musterbuch ist aus einzelnen Abdrücken entstanden. Stempelt ihn nach. Achtet darauf, wie sich die Zweige, Beeren und der goldene Stern ergänzen.
+
+**Material:** Vier Stempeltypen: gerichteter Tannenzweig, Dreiergruppe Beeren, achtzackiger Stern, Schneeflocke (Ablenkung / später freie Gestaltung). Vier Stempelkissen. Cremefarbener quadratischer Karton.
+
+**Konkrete Vorlage:** Ein kleiner grüner Kranz mit vier Zweigabdrücken, vier roten Beerenabdrücken und einem goldenen Stern in der Mitte. Die Zielpositionen beziehen sich auf eine quadratische Arbeitsfläche mit Koordinaten 0–100; x nach rechts, y nach unten. Rotation im Uhrzeigersinn; Zweig-Grundmotiv horizontal mit Spitze nach rechts. Beerenmotiv drehsymmetrisch oder Rotation bei Prüfung ignorieren.
+
+| Abdruck | x | y | Rotation | Farbe |
+|---|---:|---:|---:|---|
+| Zweig oben | 50 | 25 | 0° | Tannengrün |
+| Zweig rechts | 75 | 50 | 90° | Tannengrün |
+| Zweig unten | 50 | 75 | 180° | Tannengrün |
+| Zweig links | 25 | 50 | 270° | Tannengrün |
+| Beeren oben rechts | 68 | 32 | beliebig | Bordeaux |
+| Beeren unten rechts | 68 | 68 | beliebig | Bordeaux |
+| Beeren unten links | 32 | 68 | beliebig | Bordeaux |
+| Beeren oben links | 32 | 32 | beliebig | Bordeaux |
+| Stern | 50 | 50 | beliebig | Honiggold |
+
+Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20. Vorlage mit exakt denselben Vektoren wie Arbeitsfläche rendern; bei grafischer Überarbeitung Größen konsistent ändern. Vier Zweige überlappen sich leicht mit den Beeren. Reihenfolge frei; bei überlagernden Abdrücken Zweige unter Beeren darstellen (automatische Ebenen, keine versteckte Reihenfolgenprüfung). Keine millimetergenaue Kopie erforderlich.
+
+**Prüfung:** Für jedes Sollmotiv genau einen passenden tatsächlichen Abdruck gleichen Typs und gleicher Farbe innerhalb Distanz 8 (euklidisch) finden; gerichtete Zweige maximal 15° Abweichung zur Sollrotation. Beeren und Stern ohne Rotationsprüfung. Alle neun müssen zugeordnet sein, kein zusätzlicher Abdruck. Eindeutige Zuordnung per Matching, nicht derselbe Ist-Abdruck für zwei Sollpositionen. Beim Platzieren optional sanftes Einrasten nahe einem neutralen 5er-Raster, nicht direkt auf die richtige Lösung. Bei Abgabe Anzahl korrekt zugeordneter Abdrücke nennen; Motiv, Farbe oder Ausrichtung erst im zweiten Hinweis erläutern.
+
+**Hinweise:**
+1. „Beginnt mit den vier grünen Zweigen. Sie bilden den Rahmen für alles Weitere.“
+2. „Die Zweige verlaufen im Uhrzeigersinn; die roten Beeren liegen an den vier Übergängen, der goldene Stern in der Mitte.“ Optional transparente Platzierungshilfe zuschalten.
+3. Vorlage als schwach sichtbare Schablone auf Arbeitsfläche legen und korrektes Einrasten ermöglichen.
+
+**Erfolg:** Tinte trocknet sichtbar; Kranz leuchtet einmal sanft auf. Erste Seite im Musterbuch erhält ein goldfarbenes Stempelsiegel. Zweite Aufgabe öffnet sich. Dieses Stempelsiegel ist nur ein Kapitel-Fortschrittszeichen, nicht eines der drei Hauptsiegel.
+
+#### III1b – Die Kunst des Stanzens: Das Geheimnis der Papierlagen
+
+**Aufgabenstellung:**
+> Zwei gestanzte Papierlagen verbergen gemeinsam ein Zeichen. Legt sie so aufeinander, dass das verborgene Motiv zum Vorschein kommt.
+
+**Konzept:** Kein gewöhnliches Tangram. Zwei echte digitale Papierschablonen mit Fenstern werden über einen goldfarbenen Grundkarton gelegt. Nur dort, wo beide Aussparungen übereinstimmen, ist Gold sichtbar. Die Spieler können beide Papierlagen jederzeit anheben, drehen und über die andere legen.
+
+**Konkrete Geometrie:** Ein quadratisches 5×5-Raster, Zeilen/Spalten je 1–5. Raster ist eine dezente Orientierungshilfe im Bastelbuch, keine sichtbare Zahlenmatrix auf der fertigen Karte. Beide Schablonen haben identische quadratische Außenmaße; sie werden durch Antippen oder Ziehen auf die Arbeitsfläche gelegt und rasten zentriert ein. Drehung hier in 90°-Schritten. Jede Rasterzelle ist entweder eine Aussparung (1) oder Papier (0). Kanten der Aussparungen leicht abrunden; geometrische Masken exakt aus den Daten erzeugen.
+- Goldener Grundkarton bleibt fest.
+- Rote Schablone A, Ausgangsrotation 0°: 01110 / 11011 / 01110 / 00100 / 00111
+- Grüne Schablone B, Ausgangsrotation 0°: 10100 / 11111 / 10111 / 11110 / 10101
+- Gesuchtes Goldmotiv (Schlüssel mit rundlichem Kopf, Schaft und Bart): 01110 / 01010 / 01110 / 00100 / 00110.
+- Sollzustand: A bei 0°, B bei 90° im Uhrzeigersinn. A wird im Musterbuch bereits ausgerichtet gezeigt und nach dem Auflegen fixiert; nur B muss gedreht werden. Spieler können A anheben/zurücklegen, aber nicht drehen. In dieser Aufgabe keine freien Translationen nach Einrasten.
+- Sollmotiv als kleine goldene Zeichnung neben dem Arbeitsplatz zeigen (keine Lösungsausrichtung anzeigen). Beide Masken müssen tatsächlich aufgelegt sein. Prüfe sichtbar gewordene Goldzellen durch logisches AND, nicht bloß eine gespeicherte Drehzahl. Nur Sollmotiv vollständig korrekt.
+
+**Interaktion:** Spieler legen zuerst rote und grüne Papierlage auf. Beim Drehen der oberen Lage verändert sich die sichtbare Goldform unmittelbar. „Muster prüfen“ erst bei beiden aufgelegten Lagen. Papierkante und Schatten erzeugen glaubwürdige Schichtung; Aussparungen müssen transparent sein. Gold leuchtet durch die Öffnungen, nicht durch undurchsichtige Flächen.
+**Hinweise:** 1. „Gold kann nur dort durchscheinen, wo beide Papierlagen eine Öffnung haben.“ 2. „Die rote Lage ist bereits richtig ausgerichtet. Dreht die grüne Lage.“ 3. „Dreht die grüne Lage aus ihrer Ausgangsposition einmal im Uhrzeigersinn.“
+**Erfolg:** Der goldene Schlüssel glitzert kurz, zweite Buchseite wird versiegelt. Dies ist ein Motiv, noch kein Inventarschlüssel. Dritte Aufgabe öffnet sich.
+
+#### III1c – Die Kunst der Gestaltung: Eure Weihnachtskarte
+
+**Aufgabenstellung:**
+> Nun seid ihr selbst die Künstler. Gestaltet gemeinsam eine Weihnachtskarte, die euch beiden gefällt. Verwendet mindestens drei verschiedene Stempelmotive, zwei Stempelfarben und ein ausgestanztes Papiermotiv. Alles Weitere entscheidet ihr selbst.
+
+**Freie Gestaltung:** Kein Muster und keine Bewertung der Schönheit. Gemeinsame Stempelwerkzeuge wiederverwenden. Zusätzliche Motive: Tannenbaum, Herz, kleines Rentier, Geschenk. Papier-Stanzmotive: Stern, Tannenbaum, Herz, Schneeflocke, Rahmen. Drei Kartonfarben (Creme, Bordeaux, Grün), zwei Schleifen (rot/gold) und optional drei kurze auswählbare Schriftzüge („Frohe Weihnachten“, „Ein Fest für zwei“, „Weihnachtszauber“), als gerenderter Text, keine Rastergrafik. Elemente lassen sich verschieben, drehen, löschen, nach vorne/hinten setzen; Größenänderung über drei feste Größen. Keine zusätzliche freie Texteingabe nötig.
+
+**Prüfung:** Anzahl unterschiedlicher vorhandener Stempeltypen ≥3, Anzahl unterschiedlicher tatsächlich verwendeter Stempelfarben ≥2, mindestens ein vorhandenes Stanzmotiv. Nur Elemente innerhalb des Kartenbereichs zählen; gelöschte Elemente zählen nicht. Kartonfarbe und Schleifen zählen nicht als Stempelfarbe. Überlappungen zulässig. Keine Motivposition oder Farbwahl vorgeschrieben. Dezente Aufgabencheckliste aktualisiert sich live, kein Punktestand. „Karte vollenden“ wird erst aktiv, wenn Bedingungen erfüllt; vorher verständlicher Hinweis auf fehlende Elemente.
+**Kooperation:** Textimpuls „Eine Person beginnt mit dem Hintergrund und den ersten Motiven. Die andere ergänzt die Karte. Entscheidet zusammen, wann sie fertig ist.“ Kein erzwungener Rollenwechsel oder starre Zugfolge.
+**Hinweise:** 1. „Ihr dürft alles frei gestalten – drei verschiedene Stempel sind bereits genug.“ 2. „Denkt an zwei Tintenfarben und ein ausgestanztes Motiv.“ 3. Fehlende Mindestbedingungen konkret anzeigen; Gastgeber kann bei technischen Problemen freigeben.
+
+**Abschlussanimation:** Nach „Karte vollenden“ Bedienelemente ausblenden; Karte hebt sich leicht vom Tisch, goldene Partikel folgen der Kante, Karte faltet sich über eine stilisierte CSS-Animation, ein Wachssiegel erscheint. Schatulle öffnet sich und enthüllt einen separaten Papierschlüssel mit Messingglanz. Schlüssel aufnehmen → Kirche im Dorf zugänglich. Karte als lokales JSON speichern und im Notizbuch wieder betrachtbar machen. PNG-Export nur optional nach Fertigstellung des Kernspiels; keine Uploads oder externen Dienste.
+
+#### III1 – Asset- und Abnahmeliste
+- Vorhandener Hintergrund referenz-papierwerkstatt: wiederverwenden, große freie Arbeitsfläche; kein Neurender erforderlich.
+- Wiederverwendbare transparente Werkzeuge: Holzstempel-Griff, geöffnetes Stempelkissen, Papierbogen, Schere/Stanze als Dekoration, Musterbuch, Schatulle, Wachssiegel, Papierschlüssel. Stempel-/Stanzmotive als SVG aus zentralem Katalog. Keine fertig eingebrannten Lösungsbilder generieren.
+- Vordergrundperspektive der Geräte an vorhandene Werkstatt anpassen. Masken der zweiten Aufgabe ausschließlich programmatisch erzeugen; keine generierten Rasterbilder für logische Aussparungen verwenden.
+- Test: korrekt gestempelter Kranz löst aus; falsche Farbe, falscher Zweigwinkel, fehlender oder zusätzlicher Abdruck werden erkannt. Bei großzügiger Toleranz ist eine korrekte Lösung auf iPad möglich.
+- Test: alle vier B-Rotationen prüfen; exakt eine ergibt das Sollmotiv. Nach Anheben einer Lage darf keine Lösung freigegeben werden.
+- Test: freie Karte akzeptiert beliebige kreative Gestaltung mit den drei Mindestbedingungen; Löschen eines erforderlichen Elements deaktiviert Abschluss wieder.
+- Test: Touch ohne Drag möglich; Rückgängig, Neuladen und Hinweisfunktion funktionieren in jeder Teilaufgabe; Wiederaufnahme verliert keine Karte. Schlüssel nur einmal vergeben; Rückkehr zur Werkstatt erlaubt Betrachten der Karte.
+
+### III2 – Weihnachtsorgel und Glockenspiel
+Noch auszuarbeiten.
+
+### III3 – Elektronischer Musiksequencer
+Noch auszuarbeiten.
+
+### III4 – Die Mensch-Maschine
+Noch auszuarbeiten: vier asymmetrische Maschinenmodule mit synchronisiertem Handbuch.
 
 ## Finale
 Choreografie und Abnahmekriterien folgen; Grundablauf im GAME-DESIGN.md.
