@@ -8,23 +8,23 @@ Phase 3B+ ist vorgezogen und wird vor Phase 3C abgenommen. Die historischen Tabe
 
 Alle zehn WebP-Hintergründe unter assets/scenes/ bleiben erhalten. Aktiv verwendet werden:
 
-| Szene | Exakter Bildpfad | Interaktive Positionen in Prozent (x, y, Breite, Höhe) |
+| Szene | Exakter Bildpfad | Montage- und Interaktionsanker (gemalte Hotspots in %, zusätzliche Objekte siehe Raumvertrag unten) |
 |---|---|---|
 | Eingang | assets/scenes/herrenhaus.webp | Gemalte Eingangstür: 35,50,14,24 |
-| Halle | assets/scenes/weihnachtshalle.webp | Tisch: Brief 24,64,12,10; Nüsse 39/49/59,64,7,9; Kiste 67,57,24,16 |
-| Arbeitszimmer | assets/scenes/schatzmeister.webp | Gemalte Waage 46,33,9,11; mittlere Schublade 45,78,21,10; Rahmen/Fotospur 33,35,12,9; zusätzlicher Alphabetrahmen 65,16,15,19; zusätzlicher Tresor 74,35,16,22 |
+| Halle | assets/scenes/weihnachtshalle.webp | Tisch: Brief und Nüsse mit sichtbaren Alpha-Grenzen und Auflagepunkten in data/staging.js; Kiste 65,48,22,20 |
+| Arbeitszimmer | assets/scenes/schatzmeister.webp | Gemalte Waage 46,33,9,11; mittlere Schublade 45,78,21,10; Rahmen/Fotospur 33,35,12,9; zusätzlicher Alphabetrahmen 65,16,15,19; Tresorfuß bei (1187,598), sichtbare Höhe 196 im 1448×1086-Raum |
 | Schloss | assets/scenes/maerchenschloss.webp | Gemaltes Tor 83,44,7,11 |
-| Kleiderkammer | assets/scenes/kleiderkammer.webp | Gemalter Schrank 3,8,24,58; Vorschaufigur 42,29,17,50 |
+| Kleiderkammer | assets/scenes/kleiderkammer.webp | Gemalter Schrank 3,8,24,58; Figurenfuß (720,880), Montagehöhe 485; gemeinsamer Körper-/Kostümcanvas |
 | Lichtung | assets/scenes/waldlichtung.webp | Einstieg Zielspiel 38,35,24,35; Minispiel verwendet dieselbe Illustration |
-| Ballsaal | assets/scenes/ballsaal.webp | Gäste bei x=8/22/36/50/64/78, abwechselnd y=39/44, w=14, h=45; Garderobenbuch 2,69,9,9; Terrassenbrief 49,47,7,7; Beweisformular 88,65,10,9; Truhe 81,79,16,14 |
-| Kirche | assets/scenes/kirche.webp | Gemalte Orgel mit Brief 58,23,18,37; Memory-Musterbuch auf Bank 13,74,14,9; zusätzliche programmatische Glockengruppe an rechter Wand 83,27,15,20 |
+| Ballsaal | assets/scenes/ballsaal.webp | Sechs individuelle Fuß-/Höhenanker und Alpha-Konturen in data/staging.js, keine gleichmäßige Reihe; Buch auf Kaminsims, Brief auf Fenstersims, Truhe separat vorn auf Parkett |
+| Kirche | assets/scenes/kirche.webp | Gemalte Orgel mit Brief 58,23,18,37; Memory-Buch flach auf Banksitz bei (280,875), 90×30 Montagepixel; zusätzliche programmatische Glockengruppe an rechter Wand 83,27,15,20 |
 | Maschinenhaus | assets/scenes/maschinenhaus.webp | Gemaltes linkes Pult 24,37,23,14; mittleres Kooperationspult 47,33,22,17. Nach Erfolg vier programmatische Lampen bei 49,33 mit 18% Breite. |
 
 papierwerkstatt.webp ist seit Phase 3A aktiv. Arbeitstisch 29,49,47,30; gemalte Musterkarte 76,59,15,12; Schatullenplatz 82,9,13,12 (jeweils Prozent x,y,w,h). Kirche und Maschinenhaus sind seit Phase 3B aktive Innenräume. Die zusätzliche winterdorf.webp ist die Dorfkarte; alle zehn ursprünglichen Hintergründe bleiben unverändert aktiv.
 
 Die drei unveränderten Referenzen referenz-herrenhaus.png, referenz-weihnachtshalle.png und referenz-papierwerkstatt.png unter assets/references/ definieren Material, Pinselstruktur, Perspektive und Licht. Keine weiteren endgültigen Illustrationen wurden erzeugt.
 
-Die aktiven Hintergründe haben eine gemeinsame 4:3-Bildfläche. Der Renderer verwendet contain innerhalb genau desselben 4:3-Containers: keine Beschneidung, keine von Hotspots abweichenden Ränder. Die Prozentwerte oben gelten unabhängig von der Viewportgröße. Navigation liegt außerhalb der Bilder. „Objekte zeigen“ aktiviert bei Bedarf Beschriftungen; Fokus bleibt sichtbar.
+Die aktiven Hintergründe haben eine gemeinsame 4:3-Bildfläche. Der Renderer verwendet contain innerhalb genau desselben 4:3-Containers: keine Beschneidung, keine von Hotspots abweichenden Ränder. Die Prozentwerte oben gelten unabhängig von der Viewportgröße. Primäre Navigation liegt als Tür oder beschrifteter Weg in den Bildern. „Objekte zeigen“ aktiviert bei Bedarf Beschriftungen; Fokus bleibt sichtbar.
 
 ## Bereits eingetroffene Figuren und Gegenstände
 
@@ -71,7 +71,7 @@ Für den finalen Storybook-Look werden diese Materialobjekte als Rasterillustrat
 | assets/costumes/hochzeit-kopf.png | 1024×1536 | Alpha; gleiche Pose | Brautschleier | Kopf-Slot Hochzeit; Schleier über oder hinter Körper getrennt planen, feste Ebenenreihenfolge. |
 | assets/costumes/hochzeit-gewand.png | 1024×1536 | Alpha; gleiche Pose | weißes Brautgewand | Gewand-Slot Hochzeit. |
 | assets/costumes/hochzeit-schuhe.png | 1024×1536 | Alpha; gleiche Pose | helle Brautschuhe | Fuß-Slot Hochzeit. |
-| assets/objects/maerchentruhe.png | 900×650 | Alpha; erhöhte Frontalansicht, warmes Holz | geschlossene Truhe ohne Ziffern | Ballsaal 79,75,18,16. Seit Phase 3B+ eigener Raster-Layeraufbau mit Korpus und Deckel. |
+| assets/objects/maerchentruhe.png | 900×650 | Alpha; erhöhte Frontalansicht, warmes Holz | geschlossene Truhe ohne Ziffern | Seit Raumkorrektur: Fuß (1035,1000), sichtbare Höhe 90 im 1448×1086-Ballsaal, eigener Korpus-/Deckelaufbau. |
 | assets/objects/maerchentruhe-korpus.png | 900×650 | Alpha; gleiche Kamera/Leinwand | Korpus mit Innenraum ohne Deckel | Nahdialog II5, Licht und Siegel separat. |
 | assets/objects/maerchentruhe-deckel.png | 900×650 | Alpha; gleiche Kamera/Leinwand | beweglicher Deckel, Scharnier hinten | Nahdialog II5; seit Phase 3B+ aktiver PNG-Deckel auf gemeinsamer Leinwand. |
 
@@ -290,7 +290,7 @@ Maßgeblich ist dieser Status gegenüber den historischen Zeilen oben. Keine Ori
 | Menü | inventar-tasche.png, notizbuch-geschlossen.png, laterne.png; beschriftete Taster mindestens 48×48 CSS px | praktischer Fingerlauf |
 | Halle | weihnachtskiste-korpus/-deckel.png auf gemeinsamer 1200×800-Leinwand, Verhältnis 3:2; x65%, y48%, w22%, h20%. Material steht am unteren Rand der Touchfläche. Nüsse x40/48/56%, y61/60/59%, w6%, h8%; Brief x23%, y59%, w16%, h11%, flach/leicht gedreht. Schatten separat in CSS. | persönliche visuelle Abnahme am iPad; Finale bleibt gesperrt |
 | Tresor | Korpus/Tür 800×1000, Griff 256×256; Türscharnier bei 20%/50% des unveränderten Gesamtcanvas, Griff bei 40%/51%, w24%, h8%. Tür öffnet 105°; Siegel liegt zwischen Korpus und Tür. | Geräteanimation prüfen |
-| Märchentruhe | Gesamtbild/Korpus/Deckel 900×650; Ballsaal x79%, y75%, w18%, h16%; Öffnung mit angehobenem Deckel. | persönliche visuelle Abnahme |
+| Märchentruhe | Gesamtbild/Korpus/Deckel 900×650; Ballsaal-Fuß (1035,1000), sichtbare Höhe 90; Grundraster 1448×1086; Öffnung mit angehobenem Deckel. | persönliche visuelle Abnahme |
 | Ankleide | Grundfigur plus alle neun PNGs mit exakt 1024×1536 aktiv. Keine Einzelteile beschnitten; Kopf zuletzt, Schuhe bei langen Kleidern hinter dem Saum. | persönliche visuelle Abnahme, keine 27 Ganzfiguren bestellen |
 | Waage | alle sechs assets/objects/waage/*.png mit exakt den Vertragsmaßen aktiv. Montage 1600×1000, P=(800,260), H=(240,24), d=520; unabhängig aufrechte Schalen. Geprüfte Geometrie −8°…+8°. | realer Finger-Drag/Safari |
 | Dorf/Zug | winterdorf.webp 1600×1200 und dorf-figur.png 384×512 aktiv; Fußanker und Weggeometrie erhalten. modellzug.png weiterhin aktive dekorative Belohnung. | tatsächliche iPad-Leistung |
@@ -306,3 +306,45 @@ Maßgeblich ist dieser Status gegenüber den historischen Zeilen oben. Keine Ori
 Die Schalenmünzen werden mittig in perspektivisch flachen Reihen auf der Innenfläche angeordnet (128×82 Montagepixel), mit separatem Kontaktschatten und lesbarer, unverzerrter Nummer. Vorne liegende Lippen überdecken die Münzränder. Die Nahansicht verwendet die vorhandene Arbeitszimmerillustration als reine CSS-Hintergrundvergrößerung; keine Datei wird geändert. Nach der Ergebnispose fahren die bereits entleerten Schalen sanft in die Neutralstellung zurück. Die Sternmünze zeigt nach bestätigter Auswahl ein programmatisches Polygon mit genau acht äußeren und acht inneren Eckpunkten.
 
 Nachgeliefert in Commit 103ada0 und integriert: notenblatt-leer.png (600×800), orgelleiste-leer.png (1400×280), kirchenglocke.png und kirchenglocke-kloeppel.png (je 512×640), sequencer-rahmen.png (1800×900). Unveränderte Originale, keine eingebrannten Lösungszeichen. Klöppel hinter dem Glockenkörper, dynamisches Symbol davor. Orgelsymbole liegen in den fünf Vertiefungen bei etwa 18/34/50/66/82 Prozent; Sequencer-Fläche bleibt im proportionalen 2:1-Rahmen mit mindestens 48 px Schaltern.
+
+
+<a id="raeumliche-montage"></a>
+
+## Raumkorrektur Phase 3B+ · Größen, Konturen und Oberflächen
+
+Maßgeblich für zusätzliche Objekte sind **data/staging.js** und **js/ui/staged-object.js**, dargestellt mit css/spatial.css. Alle PNGs bleiben unverändert und behalten ihren vollständigen Canvas. Sichtbare Alpha-Grenzen (Schwelle 32/255) bestimmen die Montage, nicht die transparenten Außenränder. Bilder und mindestens 48×48 CSS px große Touchflächen sind getrennt. Es wird keine Grafikdatei beschnitten; der vollständige Canvas wird innerhalb des bemessenen Rahmens registriert.
+
+### Ballsaal · physische Bezugspunkte
+
+Grundbild 1448×1086, Positionen x/y in dessen Pixelkoordinaten, y jeweils Fußpunkt auf dem Parkett. H ist die Höhe der sichtbaren Kontur; die Browserdarstellung skaliert proportional. Gegenprüfung an Tür, Fenstersimsen, Kamin und perspektivisch zurückweichendem Parkett.
+
+| Gast | Fußpunkt x/y | H | Raumbezug |
+|---|---|---|---|
+| Fuchs A | 195 / 875 | 450 | vorn beim Kamin, frei unterhalb des Buchs |
+| Hirsch B | 475 / 755 | 390 | weiter hinten beim linken Fenster |
+| Schwan C | 675 / 930 | 455 | vordere Mitte, größere perspektivische Erscheinung |
+| Eule D | 930 / 810 | 405 | mittlere Tiefe beim zentralen Fenster |
+| Rabe E | 1125 / 750 | 400 | weiter hinten beim rechten Fenster |
+| Schmetterling F | 1290 / 940 | 460 | vorn rechts, Tür bleibt erkennbar |
+
+Die tatsächlichen Figuren sind bei 1024×768 etwa 227–267 CSS px hoch statt zuvor etwa 150–160. Vorder- und Hintergrundgrößen sind bewusst unterschiedlich. Eule und enttarnte Eule verwenden deckungsgleiche Konturen und denselben Fußpunkt, ohne Größensprung. Z-Reihenfolge folgt der Bodentiefe. Weiche braune Kontaktschatten unter Sohlen/Saum, zurückhaltende Laufzeitkorrektur sepia(.07), saturate(.94), brightness(1.02). Keine Änderung am Originalbild.
+
+Trefferflächen der Gäste folgen einer aus 16 Alpha-Bändern abgeleiteten Silhouette mit kleiner Toleranz; transparente Bereiche fangen dadurch keine Nachbarfigur ab. Nur die Trefferfläche wird begrenzt, die Illustration bleibt unbeschnitten. Geprüft: Kopfhöhe, Oberkörper und unterer Körper jedes Gastes treffen jeweils den eigenen Hotspot.
+
+Garderobenbuch: vorhandenes notizbuch-geschlossen.png, Auflage bei (225,420) auf dem Kaminsims, sichtbare Höhe 70. Terrassenbrief: brief-versiegelt.png flach auf dem freien rechten Teil des mittleren Fenstersimses, Auflage (815,570), 76×29, −5° Drehung. Märchentruhe: vorhandene gemeinsame 900×650-Layer auf eigener freier Parkettfläche bei (1035,1000), sichtbare Höhe 90, Breite etwa 184; weicher Bodenschatten. Ihr Rahmen überschneidet keine Gastfigur.
+
+### Übertragung auf die anderen Räume
+
+| Raum | Sichtprüfung / Anpassung |
+|---|---|
+| Herrenhaus / Schloss | Gemalte Tür-/Torhotspots an Architektur geprüft, keine zusätzlichen schwebenden Körper |
+| Halle | Brief Auflage (445,736), 168×63, −7°; Nussfüße (625,740), (770,731), (910,725), jeweils Höhe 32. Geöffnete Schalen werden auf denselben Auflagepunkt registriert. Kleine tatsächliche Nüsse mit unabhängigen 48px-Treffern; Prolog weiterhin normal spielbar. Kiste weiterhin auf Tischfläche. |
+| Arbeitszimmer | Tresor-Basis aus sichtbaren PNG-Grenzen bei (1187,598), Höhe 196, Schatten auf freiem Boden hinter dem Schreibtisch. Waage, Rahmen und Schublade an vorhandener Architektur geprüft. |
+| Kleiderkammer | Körper und alle neun Kostümlayer als gemeinsame Vereinigung vermessen: (147,14,723,1441) innerhalb 1024×1536. Fuß (720,880), Montagehöhe 485. Ausreichende Körpergröße gegenüber Schrank und Spiegel, alle Kostüme gleicher Bodenanker. |
+| Waldlichtung | Vorhandene zielscheibe-holz.png, PNG 1024×1024 mit Alpha, aktiv: Materialkörper statt glattem Farbkreis. Standfüße/Schatten setzen auf Schnee auf. Ringe, Zielzone, Bewegung und Trefferlogik bleiben Code. Keine Änderung der Treffergeometrie. |
+| Papierwerkstatt | Werkzeuge, Musterkarte und Schatullenhotspot liegen auf den gemalten Tisch-/Regalflächen; kein frei hinzugefügtes schwebendes Rasterobjekt. |
+| Kirche | notizbuch-offen.png flach auf der Sitzfläche der vorderen linken Bank bei (280,875), 90×30, −3°. Glockengruppe mit sichtbarer Holzaufhängung statt frei schwebender Einzelglocken; Eingabe und Tonfolgen unverändert. |
+| Maschinenhaus | Pulte, Zug und Regale gehören bereits zur Illustration; Lampen an der Front des mittleren Geräts geprüft. Keine neue Kooperationsmechanik. |
+| Winterdorf | Eigenständiger Kartenmaßstab, Fußanker der Spielfigur und Gebäudezugänge geprüft; Wegfindung und Kollision unverändert. |
+
+Alle Räume tatsächlich bei 1024×768 im Browser gesichtet; Ballsaal maskiert/enttarnt geprüft, Quellenbilder nicht bearbeitet. Screenshots und Grenzen in TESTPLAN.md. Bei neuen PNGs mit anderen transparenten Rändern Metadaten neu ermitteln und erneut am Bild abnehmen. Reproduzierbare Alpha-Prüfung ohne Bildänderung: node scripts/inspect-sprites.mjs assets/characters/gast-fuchs.png. Das Werkzeug unterstützt RGBA8-PNGs ohne Interlacing; aktuelle Dateien entsprechen diesem Vertrag.

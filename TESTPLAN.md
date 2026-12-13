@@ -245,3 +245,20 @@ Nachlieferung 103ada0: alle fünf Musikmaterialien mit exakten Vertragsmaßen ge
 ### Öffentliche Prüfung des Bedienkomfort-Nachtrags
 
 Deployment 08d465fb4b619951264095159cd395f65ae0dc11 erfolgreich. 115 öffentliche HTTP-Adressen liefern 200, einschließlich 43 JavaScript-Modulen. Alle 50 geprüften Textdateien entsprechen per Git-Blob-SHA dem Release; keine Import- oder MIME-Fehler. Direkt auf GitHub Pages bei 1024×768: erhaltener Spielstand in der Halle, neue Reset-Abfrage mit exaktem Text, Abbrechen ohne Verlust des Schlüssels, kein Quellen-Menü. Vollbild über den neuen Knopf erfolgreich betreten und wieder verlassen; 4:3-Szene mit object-fit:contain, Menü erreichbar. Reload erhielt Halle und Inventar, keine JavaScript-Fehler. Die irreversible Bestätigung wurde ausschließlich am getrennten lokalen Testspielstand ausgeführt. Öffentlichen Fortschritt nicht zurückgesetzt. Viewport zurückgenommen; Screenshot settings-public-fullscreen.jpg und settings-public-confirmation.jpg lokal unter test-results/.
+
+
+## Raumkorrektur / Maskenball · 13.12.2026
+
+**57/57 Tests bestanden**, alle bisherigen 55 erhalten. Ergänzend: Bild-/Fußpunktregistrierung bei verschiedenen Skalierungen; tatsächliche RGBA-Pixel der sechs Gäste gegen Montagegrenzen und 16 Alpha-Bänder geprüft; Eule/Enthüllung deckungsgleich; Truhe außerhalb aller Gastkörper. Diese Rechnungen ergänzen die nachfolgende Sichtprüfung, ersetzen sie nicht.
+
+Tatsächliche Browserprüfung bei **1024×768**:
+
+- Maskierter und enttarnter Ballsaal in räumlicher Gesamtansicht geprüft: erwachsene Körpergröße gegenüber Tür/Kamin/Fenstern, unterschiedliche Parkett-Fußpunkte, weich auslaufende Schatten, freie Gesichter/Säume, separate Truhe. Screenshots spatial-ballroom-masked.jpg und spatial-ballroom-revealed.jpg lokal in test-results/.
+- Alle sechs Gäste normal über ihre neuen Trefferflächen geöffnet und jeweils beide Originalaussagen abgerufen; Garderobenbuch und Terrassenbrief angeklickt. Eule mit C/Garderobe und B/Terrasse normal bewiesen. Bestehende automatische Tests prüfen weiterhin alle sechs Kandidaten und erlaubten Belege. Einladungs-Kontrollpunkt für diesen Grafiklauf über Gastgeber hergestellt, keine komplette Neuerarbeitung von Kapitel I behauptet.
+- Direkte DOM-Trefferprüfung an Kopf-/Oberkörper-/unterer Körperhöhe: 18/18 Punkte treffen den jeweils richtigen Gast. Kein Nachbargast fängt diese Taps ab. Alle zusätzlichen Trefferflächen mindestens 48×48, auch für kleinere Bücher und Nüsse.
+- Eulenrahmen vor/nach Enthüllung exakt identisch: x567.3021, y346.0313, Breite128.5938, Höhe235.1875 CSS px. Kein sichtbarer Positions-/Größensprung.
+- Herrenhaus, Halle, Arbeitszimmer, Schloss, Kleiderkammer, Waldlichtung, Ballsaal, Winterdorf, Papierwerkstatt, Kirche und Maschinenhaus gesichtet; Screenshots spatial-*.jpg lokal. Unterlagen/Tischkanten, Architekturmaßstab, Standfüße und Schatten beurteilt. Bemängelte Kleinfigur in Kleiderkammer und senkrecht wirkendes Kirchenbuch korrigiert. Kartenmaßstab im Dorf separat beurteilt.
+- Frischer Prolog auf eigener lokaler Herkunft normal durchgespielt: Eingang, Brief, kleine erste Nuss, Schlüssel in Tasche, Anwendung am Arbeitszimmerweg und Tresordialog. Geöffnete Nuss/Schlüssel nach Reload erhalten. Neuer Kirchenbuch-Hotspot öffnet Memory. Keine JavaScript-Fehler im normalen Prüflauf.
+- Vorhandene Holz-Zielscheibe unverändert integriert; Ringe bleiben programmatisch, Größen/Hitboxen/Bewegung des Zielspiels unverändert. Bekleidungslayer bleiben vollständig auf gemeinsamer Leinwand.
+
+Keine Originalbilder/Audio, Dialogtexte, Lösungen, Freischaltbedingungen oder Speicherstruktur geändert. Reale iPad/Safari-Fingerabnahme und persönliche gestalterische Abnahme bleiben offen. Öffentliche Prüfung folgt nach Veröffentlichung. Phase 3C nicht begonnen.

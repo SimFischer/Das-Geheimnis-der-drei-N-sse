@@ -8,6 +8,7 @@ import {button,$} from '../ui/dom.js';
 import {objectArt,figureArt} from '../ui/objects.js';
 import {materialArt} from '../ui/materials.js';
 import {outfit} from '../mechanics/wardrobe.js';
+import {stagedObject} from '../ui/staged-object.js';
 import {ROUTES,guidance} from '../../data/presentation.js';
 const objectFiles={chest:'assets/objects/weihnachtskiste.png',safe:'assets/objects/tresor.png',letter:'assets/objects/brief-versiegelt.png',book:'assets/objects/notizbuch-offen.png'};
 export function guestPath(guest,revealed=false){return 'assets/characters/gast-'+(guest.id==='D'&&revealed?'eule-enttarnt':guest.slug)+'.png';}
@@ -20,6 +21,17 @@ export function renderScene(root,state,activate,selected=null){
  const help=button('Objekte zeigen',()=>{stage.classList.toggle('show-hotspots');help.setAttribute('aria-pressed',stage.classList.contains('show-hotspots'));},nav);
  help.setAttribute('aria-pressed','false');
  for(const spot of scene.spots){
+ if(spot.staging){
+  let path,artHTML,definition=spot;
+  if(spot.id==='costumeFigure')artHTML=outfit(state.chapter2.wardrobe.selected);
+  else if(spot.staging.actor){const guest=GUESTS.find(g=>'guest-'+g.id===spot.id);path=guestPath(guest,state.solved.includes('investigation'));}
+  if(spot.id==='fairytale')artHTML=materialArt('fairytale',{open:state.solved.includes('fairytale')});
+  if(spot.id==='safe')artHTML=materialArt('safe',{open:state.solved.includes('safe')});
+  if(spot.id.startsWith('nut')){const index=Number(spot.id.at(-1))-1,opened=state.nuts[index]==='open';definition={...spot,label:spot.label+(opened?' – geöffnet':''),staging:{...spot.staging,sprite:opened?'nutOpen':'nut'}};}
+  const placed=stagedObject(stage,definition,{activate,path,artHTML});
+  if(spot.id.startsWith('nut')){const i=Number(spot.id.at(-1))-1;placed.classList.add('placed-nut');placed.classList.toggle('available',i===0?state.flags.includes('letterRead')&&state.nuts[0]==='closed':state.nuts[i]==='available');}
+  continue;
+ }
  const b=button('',()=>activate(spot.action),stage,'hotspot world-object'+(spot.art?' with-art':''));
  b.style.cssText='left:'+spot.x+'%;top:'+spot.y+'%;width:'+spot.w+'%;height:'+spot.h+'%';
  b.dataset.hotspot=spot.id;b.setAttribute('aria-label',spot.label);
@@ -50,7 +62,7 @@ export function renderScene(root,state,activate,selected=null){
   b.querySelector('span').textContent=route.label;
  }
  const cue=guidance(state,selected);$('.scene-instruction',root).textContent=cue.text;
- if(cue.spot)root.querySelector('[data-hotspot="'+cue.spot+'"]')?.classList.add('story-cue');
+ if(cue.spot){const target=root.querySelector('[data-hotspot="'+cue.spot+'"]');target?.classList.add('story-cue');target?.closest('.placed-object')?.classList.add('has-cue');}
  document.querySelectorAll('header .story-tool').forEach(b=>b.classList.toggle('story-cue',b.id===cue.tool));
  for(const id of ['entrance','castleDoor'])root.querySelector('[data-hotspot="'+id+'"]')?.classList.add('world-door');
  root.querySelector('[data-hotspot="case"]')?.classList.add('world-action');

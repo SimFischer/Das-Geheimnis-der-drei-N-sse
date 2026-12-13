@@ -1,4 +1,5 @@
 export const AVAILABLE_ASSETS = [
+  "assets/objects/zielscheibe-holz.png",
   "assets/objects/notenblatt-leer.png",
   "assets/objects/orgelleiste-leer.png",
   "assets/objects/kirchenglocke.png",

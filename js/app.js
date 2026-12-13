@@ -118,7 +118,7 @@ function activate(id){
   context='prologue';
   if(state.nuts[0]==='open')return notify('Die erste Nuss ist offen. Der Schlüssel gehört euch.');
   if(!dispatch({type:'nut'}).ok)return;
-  const nut=$('[data-hotspot="nut1"]');const c=new AbortController();
+  const target=$('[data-hotspot="nut1"]'),nut=target.closest('.placed-object')?.querySelector('.placed-visual')||target;const c=new AbortController();
   services.animate(nut,[{transform:'rotate(-5deg)'},{transform:'rotate(8deg) scale(1.15)'},{transform:'scale(1)'}],{signal:c.signal}).then(()=>{if(state.scene==='hall')render();});
   notify('Die Nuss öffnet sich. Ein Arbeitszimmerschlüssel liegt jetzt in eurer Tasche.');services.tone();return;
  }

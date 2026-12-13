@@ -78,7 +78,7 @@ export function createChapter2(api){
   activate(id){
    if(id==='nut2'){
     if(getState().nuts[1]==='open'){scene('castle');return true;}
-    if(dispatch({type:'nut2'}).ok){render();reward('Die zweite Nuss öffnet sich','Ein winterliches Schlossportal erscheint.',objectArt('nut'),()=>scene('castle'));}return true;
+    if(dispatch({type:'nut2'}).ok){render();reward('Die zweite Nuss öffnet sich','Ein winterliches Schlossportal erscheint.',assetOr('assets/objects/haselnuss-offen.png',objectArt('nut')),()=>scene('castle'));}return true;
    }
    if(id==='castleDoor'){scene('wardrobe');return true;}
    if(['castle','wardrobe','clearing','ballroom'].includes(id)){scene(id);return true;}

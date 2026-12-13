@@ -119,7 +119,7 @@ Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REU
 
 ## Validierung
 
-55 automatisierte Tests bestanden. Alle bisherigen 47 bleiben erhalten; ergänzend sind Vollbildwechsel, Browser-Fallback, bestätigter Neustart mit erhaltenen Einstellungen/Gastgeberangaben sowie Abbruch laufender Animationen und Dialoge geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
+57 automatisierte Tests bestanden. Alle bisherigen 55 bleiben erhalten; ergänzend sind Vollbildwechsel, Browser-Fallback, bestätigter Neustart mit erhaltenen Einstellungen/Gastgeberangaben sowie Abbruch laufender Animationen und Dialoge geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
 
 Im Browser bei 1024×768: Kirche vom Phase-3A-Spielstand bis zur Kooperationsfreigabe durchgespielt, einschließlich falschem Memory-Paar und Reload, allen fünf Paaren, Glocken-Checkpoint, Bearbeitung/Speicherung der Matrix, Solo/Referenz und Zurückweisen eines zusätzlichen Schalters. Audiodienst zusätzlich mit kontrollierter Uhr und simulierten Tab-/Fokuswechseln geprüft. Reale Safari-Hör-/Gerätetests bleiben erforderlich.
 
@@ -149,3 +149,10 @@ Alle bisherigen Spielstände bleiben kompatibel (unverändertes Schema 4 / Inhal
 - Der Menüpunkt Quellen und Mitwirkende ist entfernt. [REUSE.md](REUSE.md), [AUDIO-SOURCES.md](AUDIO-SOURCES.md), [Schriftquellen und Lizenzen](assets/fonts/README.md) und beide OFL-Dateien bleiben vollständig erhalten. Der bestehende HymnKey-Hinweis im Musikabschluss bleibt erhalten.
 
 55 Tests bestehen. Vollbildeintritt und Rückkehr per Knopf/native Escape-Taste in aktivem Chrome-Tab sowie Reset/Abbrechen/Wiederaufnahme auf separater lokaler Testadresse geprüft. Keine Rätsel- oder Speicherformatänderung, kein Beginn von Phase 3C.
+
+
+## Räumliche Integration der Figuren und Gegenstände
+
+Der Maskenball verwendet größere erwachsene Gäste mit unterschiedlichen Bodentiefen statt einer gleichmäßigen Reihe. Montage anhand der tatsächlich sichtbaren PNG-Konturen; transparente Ränder bestimmen weder Körpergröße noch Bodenkontakt. Kleine Requisiten haben unabhängige große Touchflächen. Buch und Brief ruhen auf Kamin-/Fenstersims, die kleinere Märchentruhe steht frei auf dem Parkett. Eule und enttarnte Eule bleiben gleich groß am selben Fußpunkt.
+
+Die Prüfung wurde auf alle bisherigen Räume übertragen, insbesondere Nüsse/Brief in der Halle, Ankleidefigur, Tresorschatten, Kirchenbuch und Zielscheibenmaterial. Details und reproduzierbare Alpha-Prüfung unter [ASSETS.md](ASSETS.md#raeumliche-montage). Echte Browserbilder bei 1024×768 und Prüfumfang in TESTPLAN.md. 57 Tests erfolgreich; Originaldateien, Dialoge, Rätsellösungen und Speicherformat unverändert.

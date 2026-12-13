@@ -1,0 +1,22 @@
+/* Pixel anchors are converted within the uncropped illustration coordinate space. */
+.placed-object{position:absolute;pointer-events:none;isolation:isolate}
+.placed-visual,.sprite-canvas{position:absolute;display:block;pointer-events:none}
+.placed-visual{inset:0;transform:rotate(var(--prop-tilt));transform-origin:var(--foot-x) var(--foot-y)}
+.sprite-canvas>img,.sprite-canvas>.material{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;max-height:none;pointer-events:none}
+.placed-actor .sprite-canvas>img{filter:sepia(.07) saturate(.94) brightness(1.02)}
+.contact-shadow{position:absolute;left:var(--foot-x);top:var(--foot-y);width:var(--shadow-width);height:3%;min-height:4px;transform:translate(-50%,-40%);border-radius:50%;background:radial-gradient(ellipse,#32180e66 0,#32180e2b 40%,transparent 73%);filter:blur(1.4px);pointer-events:none}
+.placed-prop .contact-shadow{height:8%;min-height:3px;filter:blur(1px)}
+.stage .placed-object .placed-hit{inset:0;width:100%;height:100%;min-width:48px;min-height:48px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:transparent;border:0;padding:0;box-shadow:none}
+.stage .placed-object .placed-hit:hover{background:#ffdf8a07}
+.placed-object .hotspot-label{top:0;bottom:auto;left:50%;transform:translate(-50%,-110%);max-width:180px;text-align:center;line-height:1.3;font-size:13px}
+.placed-object:hover .hotspot-label,.placed-object:focus-within .hotspot-label,.show-hotspots .placed-object .hotspot-label{opacity:1}
+.placed-object:focus-within .placed-visual{filter:drop-shadow(0 0 3px #f4d18c)}
+.show-hotspots .placed-object .placed-hit{background:#f7d68c14;outline:1px dashed #e6ca82aa}
+.placed-prop[data-object=wardrobeBook] .placed-visual{filter:drop-shadow(1px 1px 1px #351d0d77)}
+.placed-prop[data-object=terraceLetter] .placed-visual{filter:brightness(.96) sepia(.06) drop-shadow(1px 1px 1px #351d0d77)}
+.sprite-canvas>.raster-outfit{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.placed-object.has-cue .placed-visual,.placed-nut.available .placed-visual{filter:drop-shadow(0 0 5px #f4d18c);animation:placed-glimmer 3s ease-in-out 3}
+@keyframes placed-glimmer{50%{filter:drop-shadow(0 0 9px #f4d18c)}}
+body[data-reduced=true] .placed-visual{animation:none}@media(prefers-reduced-motion:reduce){.placed-visual{animation:none!important}}
+.world-bells{position:relative;align-items:flex-start;padding-top:6px}.world-bells>svg{height:auto;aspect-ratio:100/110;flex:1;min-width:0}.world-bells::before{content:'';position:absolute;left:1%;right:1%;top:3px;height:5px;border-radius:2px;background:linear-gradient(#b2884d,#73502c);box-shadow:0 2px 2px #32180e66}
+.aim-target{background:radial-gradient(circle,#8f453a 0 18%,transparent 19% 34%,#d7c299 35% 39%,transparent 40%),url('../assets/objects/zielscheibe-holz.png') center/111% 111%;box-shadow:0 5px 9px #13211b66}

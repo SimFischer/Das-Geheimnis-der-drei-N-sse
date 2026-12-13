@@ -130,3 +130,8 @@ PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bil
 ## Nachtrag · Bedienkomfort und Einstellungen
 
 Vollbildknopf mit browserabhängigem Rückweg und Safari-/Home-Bildschirm-Hinweis; dynamische, weiterhin unbeschnittene Bildfläche. Sichtbarer bestätigter Neustart in den Einstellungen, gemeinsamer Reset auch für Gastgeber. Nur Spielfortschritt neu, persönliche Angaben und allgemeine Einstellungen bleiben. Quellen-Menü entfernt, Dokumentation/Lizenzen und HymnKey-Musikabschluss erhalten. 55 Tests bestehen; tatsächlicher Chrome-Vollbildwechsel, Abbrechen/Neustart und erhaltende Speicherung geprüft. Reale iPad-Safari-Abnahme weiterhin offen. Phase 3C beginnt weiterhin erst nach gestalterischer Abnahme.
+
+
+## Phase 3B+ · Raumkorrektur nach Maskenball-Spieltest
+
+Sechs Gäste anhand sichtbarer Alpha-Konturen neu montiert, etwa 227–267 CSS px Körperhöhe bei 1024×768 statt Miniaturmaßstab. Unterschiedliche Abstände, Tiefen und Bodenschatten, körpernahe Trefferflächen. Kleineres handgemaltes Buch auf Kaminsims, flacher Terrassenbrief auf Fenstersims, Truhe auf eigener freier Parkettfläche. Enthüllung ohne Fuß-/Größensprung. Raumprüfung auf alle bisherigen Schauplätze übertragen; Ankleidefigur, Nussgrößen, Tresor-Bodenkontakt, Kirchenbuch und Zielscheibenmaterial korrigiert. 57 Tests erfolgreich; Browserprüfung aller sechs Dialoge, beider Fundstücke und normaler Beweisabgabe. Originalassets und Regeln unverändert. Persönliche gestalterische Abnahme und reale Safari-Prüfung weiter offen; Phase 3C bleibt zurückgestellt.
