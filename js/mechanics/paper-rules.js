@@ -1,18 +1,14 @@
-import {WREATH,MASK_A,MASK_B,KEY_MASK,MOTIFS,PUNCHES,TEXTS,INKS} from '../../data/workshop.js';
+import {WREATH_GOAL,MASK_A,MASK_B,KEY_MASK,MOTIFS,PUNCHES,TEXTS,INKS} from '../../data/workshop.js';
 export const rotateMask=m=>m[0].split('').map((_,x)=>m.map(row=>row[x]).reverse().join(''));
 export function turned(m,n){for(let i=0;i<n;i++)m=rotateMask(m);return m;}
 export function overlap(rotation){const b=turned(MASK_B,rotation);return MASK_A.map((row,y)=>[...row].map((v,x)=>v==='1'&&b[y][x]==='1'?'1':'0').join(''));}
 export const layersCorrect=d=>d.a&&d.b&&overlap(d.rotation).join('')===KEY_MASK.join('');
-const angle=(a,b)=>Math.abs(((a-b+540)%360)-180);
+// The wreath is a playful introduction to the tools: only the required motifs
+// in their colors count. Position, rotation and additional decoration are free.
 export function wreathMatch(elements){
- // Maximum bipartite matching: repeated motifs cannot satisfy two target slots.
- const owner=new Map();
- function claim(t,seen){for(let i=0;i<elements.length;i++){
-  const e=elements[i];if(seen.has(i)||e.kind!=='stamp'||e.motif!==t.motif||e.color!==t.color||e.size!==1||Math.hypot(e.x-t.x,e.y-t.y)>8||(t.motif==='branch'&&angle(e.rotation,t.rotation)>15))continue;
-  seen.add(i);if(!owner.has(i)||claim(owner.get(i),seen)){owner.set(i,t);return true;}
- }return false;}
- let matched=0;for(const t of WREATH)if(claim(t,new Set()))matched++;
- return {matched,ok:elements.length===9&&matched===9};
+ const count=(motif,color)=>elements.filter(e=>e.kind==='stamp'&&e.motif===motif&&e.color===color).length;
+ const parts=WREATH_GOAL.map(g=>({...g,have:Math.min(g.count,count(g.motif,g.color))}));
+ return {parts,matched:parts.reduce((n,p)=>n+p.have,0),ok:parts.every(p=>p.have>=p.count)};
 }
 export function dimensions(e){return e.kind==='text'?[64,12]:e.kind==='ribbon'?[36,16]:e.motif==='branch'?[32,15]:e.motif==='berries'?[10,10]:[20,20];}
 export function inside(e){const [w,h]=dimensions(e).map(n=>n*e.size/2),r=e.rotation*Math.PI/180,dx=Math.abs(w*Math.cos(r))+Math.abs(h*Math.sin(r)),dy=Math.abs(w*Math.sin(r))+Math.abs(h*Math.cos(r));return e.x-dx>=0&&e.x+dx<=100&&e.y-dy>=0&&e.y+dy<=100;}

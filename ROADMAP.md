@@ -24,7 +24,7 @@ Gestaltungsziel: Zwei Erwachsene sollen auf dem iPad im Querformat ein liebevoll
 - .nojekyll und relative Pfade für GitHub Pages; manuelle Aktivierung beschrieben in README.md.
 - ASSETS.md und TESTPLAN.md mit aktuellem Inventar, Austauschverträgen und konkreter Abnahme.
 - III-Einstieg: dritte Nuss mit Öffnungsanimation, begehbares Dorf, gespeicherte Position, Gebäude-/Hinderniskollision und direkte Ortsauswahl. Verbindliche Layoutvorlage und Bildvertrag unter docs/.
-- III1a: neun toleranzgeprüfte Kranzabdrücke mit eindeutiger Zuordnung, Tap/Drag, Drehung und Hinweis-Schablone.
+- III1a: neun toleranzgeprüfte Kranzabdrücke mit eindeutiger Zuordnung, Tap/Drag, Drehung und Hinweis-Schablone. *(Abgelöst durch die Basteltisch-Überarbeitung: nur noch Motivzählung.)*
 - III1b: originale 5×5-Masken, transparente Löcher, echte geometrische Überlagerung, genau eine passende B-Drehung.
 - III1c: frei gestaltete Karte mit Stempeln, Stanzmotiven, Schleifen, Schriftzügen, drei Größen, Ebenen und rein formaler Mindestprüfung.
 - Dokumenthistorie pro Arbeit, bestätigter Teilreset, lokale Karte im Journal, Schatullenanimation und einmaliger Papierschlüssel. Kirche nach Aufnahme zugänglich; dort endet Phase 3A.
@@ -137,3 +137,17 @@ Vollbildknopf mit browserabhängigem Rückweg und Safari-/Home-Bildschirm-Hinwei
 Sechs Gäste anhand sichtbarer Alpha-Konturen neu montiert, etwa 227–267 CSS px Körperhöhe bei 1024×768 statt Miniaturmaßstab. Unterschiedliche Abstände, Tiefen und Bodenschatten, körpernahe Trefferflächen. Kleineres handgemaltes Buch auf Kaminsims, flacher Terrassenbrief auf Fenstersims, Truhe auf eigener freier Parkettfläche. Enthüllung ohne Fuß-/Größensprung. Raumprüfung auf alle bisherigen Schauplätze übertragen; Ankleidefigur, Nussgrößen, Tresor-Bodenkontakt, Kirchenbuch und Zielscheibenmaterial korrigiert. 57 Tests erfolgreich; Browserprüfung aller sechs Dialoge, beider Fundstücke und normaler Beweisabgabe. Originalassets und Regeln unverändert. Persönliche gestalterische Abnahme und reale Safari-Prüfung weiter offen; Phase 3C bleibt zurückgestellt.
 
 Veröffentlicht mit dfced4b; GitHub-Pages-Start, Interaktionen und Wiederaufnahme geprüft, 120 öffentliche Dateiprüfungen ohne Fehler. Gestalterische und reale Safari-Abnahme stehen weiterhin aus.
+
+## Überarbeitung · Papierwerkstatt als Basteltisch
+
+Anlass: Praktischer Spieltest. Die Werkstatt wirkte trotz funktionierender Mechanik wie ein Grafikprogramm (Textschaltflächen, verschachtelte Scrollbereiche, Richtungstasten, strenge Toleranzen).
+
+- **Basteltisch:** Ein einziger Arbeitsplatz auf der Arbeitstisch-Nahansicht. Stempelkiste mit gemalten Holzstempeln (Motivetikett je Stempel), vier Stempelkissen in echter Tintenfarbe, Papier in der Mitte, aufgeschlagenes Musterbuch rechts. Im iPad-Querformat alles gleichzeitig sichtbar, kein Scrollen. Hochformat gestapelt.
+- **Stempeln:** Stempel → Kissen → Papier, kurze Andruckanimation, Abdruck sofort sichtbar. Werkzeug und Farbe bleiben aktiv; beliebig viele Abdrücke. Abdrücke direkt auswählen, mit dem Finger verschieben, am goldenen Griff drehen, über ✕ entfernen, auf der Karte über den Größengriff skalieren. Bisherige Tasten nur noch im optionalen Untermenü „Weitere Bedienung“.
+- **Kranz vereinfacht:** Erfolg bei mindestens vier grünen Zweigen, vier roten Beerengruppen und einem goldenen Stern; Lage, Drehung und Zusatzschmuck frei. Automatische Erkennung und Meldung „Wunderschön! Euer Weihnachtskranz ist vollendet.“ Bestehende Spielstände mit vollendetem Kranz bleiben gültig.
+- **Papierlagen:** Ausgeschnittene Bögen mit Rand und Fasertextur neben einer Goldfolie; antippen legt auf bzw. hebt ab, goldener Drehgriff an der grünen Lage. Maskenprüfung unverändert, automatische Erkennung.
+- **Freie Karte:** gleiche Werkzeuge plus Wortstempel, sichtbare Kartonbögen, Schale mit gestanzten Goldmotiven und Schleifen. Checkliste im Musterbuch, „Karte gemeinsam vollenden“ darunter. Keine ästhetische Bewertung.
+- **Materialien:** ASSETS.md enthält den [Basteltisch-Materialvertrag](ASSETS.md#basteltisch-materialvertrag) für optionale Stempelkiste, Wortstempel, Motivstanzer, Motivschale, Kartonbögen, Papierstruktur, Schleifen und Goldfolie. Sie greifen automatisch, sobald sie im Asset-Manifest stehen.
+- Unverändert: Speicherformat (Schema 4), Rückgängig/Wiederholen/Teilreset, Gastgeberfreigaben, Belohnung, Papierschlüssel, Kirchenfreigabe, übrige Rätsel. 56 Tests bestehen.
+- Persönlicher Spieltest der neuen Werkstatt bestanden (Rückmeldung: „ist super so“); in main übernommen, gemeinsam mit der Raumkorrektur 58 Tests erfolgreich.
+- **Offen:** realer iPad-Safari-Lauf (Finger-Drag, Drehgriff). **Phase 3C beginnt weiterhin erst nach der Gesamtabnahme.**

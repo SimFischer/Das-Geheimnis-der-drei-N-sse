@@ -75,7 +75,7 @@ Der historische Phase-3A-Abnahmeweg endete an der Kirchentür. Phase 3B ergänzt
 | Prüfbereich | Automatisch überprüft |
 |---|---|
 | Zusammenhängender Spielweg | Frischer Prolog → tatsächliche Münzwägungen → Chiffre → Tresor → alle Verwandlungen/Zielrunden/Beweise/Vorgaben/Code → dritte Nuss → Werkstatt a/b/c → einmaliger Schlüssel → Dorf. Keine Gastgeberfreigabe in diesem Test. |
-| Kranz | Richtige Anordnung; Positionsgrenze 8 inklusive / 8,01 falsch; Zweigrotation 15° inklusive / 16° falsch; 359° um Null; falsche Farbe, fehlender/zusätzlicher Abdruck und doppelte Zuordnung werden abgewiesen. Beeren-/Sternrotation ohne Bedeutung. |
+| Kranz | *Abgelöst durch die Basteltisch-Überarbeitung (siehe unten):* Nur noch Mindestanzahl je Motiv und Farbe (4 grüne Zweige, 4 rote Beeren, 1 goldener Stern). Position, Drehung und Zusatzabdrücke ohne Bedeutung. Fehlendes Pflichtmotiv oder falsche Farbe wird abgewiesen und benannt. |
 | Papierlagen | Alle vier B-Drehstellungen bei A=0. Genau B=90° ergibt das originale Ziel-AND. Fehlende Lage ungültig. SVGs besitzen tatsächliche evenodd-Aussparungen. |
 | Freie Karte | Drei verschiedene vorhandene Stempelmotive, zwei tatsächliche Stempelfarben, ein Stanzmotiv. Gelöschtes/außerhalb liegendes Motiv zählt nicht; Schleifen-/Papierfarbe ersetzt keine Tinte; Überlagerung erlaubt. |
 | Dokumente | Rückgängig/Wiederholen, isolierter Teilreset, abgeschlossene andere Arbeit unverändert, Reload/Roundtrip in b und c sowie vor Schlüsselaufnahme. |
@@ -101,7 +101,7 @@ Der Browserlauf benutzt Maus-Pointer für die Tap-Alternative. Touch-Pointer-Abb
 
 ### Noch abzunehmen
 
-- [ ] Auf echtem iPad/Safari Kranz und freie Karte per Finger ziehen, zweiten Finger aufsetzen, Fläche verlassen, Scrollen der Werkzeugpalette, Capture-Abbruch und Tabwechsel prüfen.
+- [ ] Auf echtem iPad/Safari Kranz und freie Karte per Finger ziehen und am goldenen Griff drehen, zweiten Finger aufsetzen, Fläche verlassen, Capture-Abbruch und Tabwechsel prüfen (Basteltisch ohne Werkzeugpalettenscroll).
 - [ ] Dorfposition nach Sperren, Browserkill und Wiederaufnahme prüfen. Figur auf freiem Grund, keine weiterlaufende Route im Hintergrund.
 - [ ] Browserleisten/Querformat/Split View: Papier, scrollbare Werkzeuge und Musterbuch erreichbar; kein unbeabsichtigtes Seitenscrollen beim Bearbeiten. `dvh`, `:has()` und SVG-evenodd auf Ziel-Safari bestätigen.
 - [ ] Reduzierte Bewegung: Erfolg verständlich ohne Faltung/Partikel; Schlüsselaufnahme unabhängig von Animationsdauer und bei übersprungener/geschlossener Animation.
@@ -267,3 +267,27 @@ Keine Originalbilder/Audio, Dialogtexte, Lösungen, Freischaltbedingungen oder S
 ### Öffentliche Prüfung der Raumkorrektur
 
 Deployment dfced4b8d544ec49d423792b83365dea9fb55693 erfolgreich. 120 öffentliche HTTP-Adressen liefern 200, einschließlich 46 JavaScript-Dateien und sieben Stylesheets. Alle 54 geprüften Textdateien entsprechen per Git-Blob-SHA dem Release; keine Import- oder MIME-Abweichungen. Direkt auf GitHub Pages bei 1024×768: erhaltener Spielstand in der neu montierten Halle, Brief geöffnet, Arbeitszimmer betreten, Tresordialog geöffnet, Rückkehr und Reload mit erhaltenem Schlüssel. Keine JavaScript-Fehler; Screenshot spatial-public-hall.jpg lokal. Öffentlichen Fortschritt weder zurückgesetzt noch per Gastgeber freigeschaltet. Der vollständige Maskenball-Grafik- und Dialoglauf erfolgte auf der getrennten lokalen Testadresse mit identischem veröffentlichtem Code. Viewport zurückgenommen. Reale iPad/Safari-Prüfung bleibt offen.
+
+## Papierwerkstatt · Basteltisch-Überarbeitung · 13.12.2026
+
+Anlass: Der praktische Spieltest zeigte, dass die Werkstatt trotz funktionierender Mechanik wie ein Grafikprogramm wirkte. Die Werkstatt ist jetzt ein einziger Basteltisch mit sichtbaren Werkzeugen (Details in PUZZLES.md III1, Materialvertrag in ASSETS.md). Speicherformat Schema 4, Inhaltskennung, Belohnung, Papierschlüssel, Kirchenfreigabe und übrige Rätsel sind unverändert. Phase 3C nicht begonnen.
+
+**56/56 Tests bestanden** (bisher 55). Der Kranztest prüft jetzt die neue Regel: beliebige Lage und Drehung, Zusatzabdrücke und mehr als die Mindestanzahl werden akzeptiert. Fehlender Zweig, fehlende Beere, fehlender oder falsch gefärbter Stern sowie grüne statt roter Beeren werden abgewiesen. Neuer Test: frei angeordneter Kranz über den normalen Zustandsweg (w.edit → w.check), unvollständiger Kranz nennt das fehlende Motiv, das Verweilen auf der fertigen Seite (w.task) bleibt ein gültiger Spielstand. Papierlagen- und Kartenprüfung sowie der Gesamtweg unverändert grün. `npm run check:publish`: 43 Module, Manifest vollständig.
+
+### Tatsächliche Browserprüfung (lokal, 1024×768 Querformat)
+
+Lokaler Testserver mit separatem Spielstand; Zustand über die regulären Zustandsaktionen bzw. Gastgeberfreigaben vorbereitet. Klicks mit dem Maus-Pointer als Tap-Ersatz; keine Behauptung eines realen Finger-/Safari-Tests.
+
+- **Ohne Scrollen:** Dialoghöhe = sichtbare Höhe (735 px) auf allen drei Seiten; Stempelkiste, vier Kissen, Papier, Musterbuch und Bedienleiste gleichzeitig sichtbar. Das Zusatzmenü öffnet sich als Überlagerung, ohne die Seite zu verlängern.
+- **Kranz:** Papier ohne Werkzeug angetippt → Hinweis und kurzes Aufleuchten der Stempelkiste. Zweigstempel gewählt, Papier ohne Kissen → Hinweis auf Stempelkissen. Grünes Kissen → Etikett grün, zwei Abdrücke ohne erneute Auswahl. Abdruck angetippt → Auswahlrahmen mit Drehgriff und ✕. Griff gezogen → 90° gedreht, Abdruck mit dem Finger verschoben. Freies Papier → Auswahl aufgehoben. Danach weitere Zweige, Beeren rot ×4 und Stern gold frei verteilt → automatische Meldung „Wunderschön! Euer Weihnachtskranz ist vollendet.“, Seitenhaken, „Nächste Seite →“.
+- **Papierlagen:** Rote und grüne Lage als ausgeschnittene Bögen mit Rand neben der Goldfolie. Antippen legte beide passgenau auf, die zuletzt aufgelegte oben. Ein Tippen auf den goldenen Drehgriff drehte die grüne Lage animiert um 90° → Schlüsselmotiv sichtbar, automatische Erfolgsmeldung, leuchtende Folie. (Ein erster Testklick in ein Loch des ruhenden Papiers traf nur den Tisch; ruhende Papiere reagieren daraufhin auf ihrer ganzen Fläche.)
+- **Freie Karte:** Baum (grün), Herz (rot), Zweig, gestanzter Stern, rote Schleife, Wortstempel „Frohe Weihnachten“ (gold) gesetzt und Karton auf Tannengrün gewechselt. Checkliste im Musterbuch live 3/3 · 2/2 · 1 → „Karte gemeinsam vollenden“ aktiv. Herz ausgewählt: Dreh-, Entfernen- und Größengriff sichtbar. Zusatzmenü listet alle Elemente und alle bisherigen Tastenfunktionen.
+- **Hochformat 768×1024:** gestapelte Ansicht (Papier oben, Werkzeuge darunter), der Dialog scrollt als Ganzes, kein seitlicher Überstand. Querformat bleibt die Zielansicht.
+- Screenshots wurden im Browserbereich der Arbeitssitzung erstellt und nicht ins Repository übernommen.
+
+### Noch abzunehmen
+
+- [x] Persönlicher Spieltest der neuen Werkstatt bestanden. Nach Zusammenführung mit der Raumkorrektur in main: 58/58 Tests, check:publish 45 Module.
+- [ ] Reales iPad/Safari: Fingerziehen von Abdrücken, Drehgriff mit dem Finger, versehentliches Seitenscrollen, `color-mix()` der Kissenfarben (Safari ≥ 16.2), `:has()`.
+- [ ] Reduzierte Bewegung: Stempelanimation entfällt, Abdruck erscheint sofort; Folienleuchten statisch.
+- [ ] Optionale Basteltisch-Materialien nach Lieferung sichten und ins Manifest aufnehmen.

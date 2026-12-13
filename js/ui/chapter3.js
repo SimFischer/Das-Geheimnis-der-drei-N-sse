@@ -37,7 +37,7 @@ export function createChapter3({getState,dispatch,scene,render,mechanic,services
    if(getState().flags.includes('churchOpen'))paragraph(section,'Der Papierschlüssel öffnet die Kirche.');root.append(section);
   },
   host(root){
-   paragraph(root,'Werkstatt: Kranz im Musterbuch · Papierlagen A gerade, B 90° rechts · Karte mit drei Motiven, zwei Stempelfarben und einem Stanzmotiv.');
+   paragraph(root,'Werkstatt: Kranz aus vier grünen Zweigen, vier roten Beeren und einem goldenen Stern (Lage frei) · Papierlagen A gerade, B 90° rechts · Karte mit drei Motiven, zwei Stempelfarben und einem Stanzmotiv.');
    for(const [id,[label]] of Object.entries(TASKS))button(label+' freigeben',()=>{
     if(getState().nuts[2]!=='open')return notify('Zuerst Kapitel II abschließen und die dritte Haselnuss öffnen.');
     if(dispatch({type:'w.host',task:id}).ok){render();notify('Arbeit im Musterbuch bewahrt.');}

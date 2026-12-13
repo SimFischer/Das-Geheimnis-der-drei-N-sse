@@ -111,7 +111,7 @@ Parallel eingetroffen und unverändert erhalten: Weihnachtskiste (Gesamtbild, Ko
 
 Geliefert und im vollständigen Git-Baum geprüft: ankleidefigur.png, alle neun Dateien unter assets/costumes/ sowie maerchentruhe.png samt Korpus/Deckel. Grundfigur und Kleidung sind in Phase 3B+ unverändert auf gemeinsamer Leinwand montiert. AUDIO-SOURCES.md bleibt als Herkunfts-/Genehmigungsdokument unverändert erhalten; alle zehn dort genannten Audiodateien sind seit Phase 3B eingebunden.
 
-Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch werden unverändert als Werkzeugillustrationen im Musterbuch verwendet. Sie sind Dekoration zu den beschrifteten Touchwerkzeugen; logische Abdrücke sind ausschließlich SVG.
+Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch sind seit der Basteltisch-Überarbeitung selbst die Touchwerkzeuge der Papierwerkstatt (siehe [Basteltisch-Materialvertrag](#basteltisch-materialvertrag)); logische Abdrücke bleiben ausschließlich SVG.
 
 ### Noch benötigte Rasterillustrationen
 
@@ -272,7 +272,7 @@ Dies ist die Prüfliste für die spätere Überarbeitungsphase, keine Behauptung
 | II3 Maskenball | Vorhandene sieben Figuren erhalten; Fundstücke, Dialograhmen und Notizbuch als zusammengehörige Papier-/Spielweltansichten gestalten. | Aussagen, Sprecher, Belege und logische Beweisprüfung. |
 | II4 Kreativitätsvorgaben | Die drei Generatoren auf passende Gehäuse-/Papiermaterialien prüfen; keine fremdartigen Formularkästen. Neue Rahmen erst nach gestalterischer Abnahme spezifizieren. | Zufallsvorgaben, Text, einmaliges Neuwürfeln und reale Kreativität ohne Bewertung. |
 | II5 Märchentruhe | Bereits gelieferte Gesamtgrafik sowie Korpus/Deckel ausrichten und den generischen Kistenplatzhalter ersetzen. | Codewalzen, lokaler Code, Freischaltung und zweites Siegel. |
-| III1 Werkstatt | Vorhandene Werkzeuge/Musterbuch nutzen; leere Papiertextur und geplante Schatulle/Wachssiegel/Papierschlüssel nach bestehenden Verträgen prüfen. | Gemeinsame Stempelgeometrie, Farben, tatsächliche transparente Papiermasken, Kartenelemente, Undo und Mindestprüfung. Keine fertigen Lösungsbilder. |
+| III1 Werkstatt | **Basteltisch umgesetzt** mit vorhandenen Werkzeugen, Kissen, Musterbuch und Arbeitstisch-Nahansicht; weitere Materialien nach dem [Basteltisch-Materialvertrag](#basteltisch-materialvertrag). Schatulle/Wachssiegel/Papierschlüssel nach bestehenden Verträgen. | Gemeinsame Stempelgeometrie, Farben, tatsächliche transparente Papiermasken, Kartenelemente, Undo und Mindestprüfung. Keine fertigen Lösungsbilder. |
 | III2 Kirche | Optionale Papier-, Holzleisten- und Glockenkörper aus dem bestehenden Phase-3B-Vertrag prüfen. Memory-Karten und Orgel als zusammenhängende Gegenstandsansichten gestalten. | Titelzuordnung, Symbole/Ziffern, Kartenordnung, Tonfolgen und synchrone Hervorhebung. |
 | III3 Sequencer | Malerische Materialwirkung des Retro-Pults verbessern; vorhandenen Modellzug und optionalen leeren Gehäuserahmen verwenden. | 32 echte Schalter, feste Kontakte, acht Schritte, Solo/Referenz und Klang-/Zielmatrix. Keine Zielschalter einbrennen. |
 | III4 Mensch-Maschine / Finale | **Nach funktionaler Fertigstellung:** Gehäuse, Steckermaterial, Handbuchrahmen, Kisten-/Tuchlayer und Gutscheinpapier gegen das bestehende Konzept prüfen; anschließend fehlende Materialdateien spezifizieren. | Regelzeichen, Codes, Transformationssymbole, Zustandsanzeigen, Handflächenbestätigung, Siegel-/Finalelogik und variable persönliche Texte. |
@@ -280,6 +280,40 @@ Dies ist die Prüfliste für die spätere Überarbeitungsphase, keine Behauptung
 Bei einer Neubearbeitung immer Dateipfad, Format, Leinwand, Alpha, Perspektive, Anker, Ebenen, bewegliche Teile und Varianten vor dem Generierungsauftrag festhalten. Die drei vorhandenen Stilreferenzen bleiben verbindlich. Körper und Materialien vermitteln das Weihnachtsmärchen; die variablen Rätselinformationen bleiben scharf, lesbar und programmatisch korrekt.
 
 
+
+<a id="basteltisch-materialvertrag"></a>
+
+## Papierwerkstatt · Basteltisch-Materialvertrag
+
+Die überarbeitete Werkstatt (siehe PUZZLES.md III1) zeigt alle Werkzeuge als Gegenstände auf einem Tisch. Sie verwendet ausschließlich bereits vorhandene Illustrationen; fehlende Materialien sind vorerst CSS/SVG. Keine Originaldatei wurde verändert, beschnitten oder umgefärbt. Zuschnitt, Färbung und Etiketten geschehen nur zur Laufzeit per CSS.
+
+### Aktive Montage (vorhandene Dateien)
+
+| Datei | Verwendung | Technische Montage |
+|---|---|---|
+| assets/closeups/papierwerkstatt-arbeitstisch.webp (1600×1200) | Tischfläche des gesamten Musterbuch-Dialogs | `background: center/cover`; die Dekoration an den Bildrändern darf von Werkzeugen überdeckt werden. |
+| assets/objects/holzstempel.png (1448×1086, Alpha) | jeder Holzstempel der Stempelkiste (4 beim Kranz, 8 bei der Karte) und Andruckanimation auf dem Papier | Sichtbarer Stempel liegt bei x 21–79 %, y 8–90 % der Leinwand. Darstellung per Laufzeit-Zuschnitt: Bild 172 % × 122 % des Knopfs, Versatz −36 %/−10 %, Knopf-Seitenverhältnis 0,94. Motivetikett (cremefarbenes Feld mit SVG-Motiv) über der Blockvorderseite: links 10 %, oben 62 %, 66 % × 34 % des Knopfs. Etikett in Holzbraun #4A2F1D, nach dem Einfärben in Tintenfarbe. Andruck: 24 % der Papierbreite, Unterkante des Blocks (90 % Bildhöhe) auf dem Tippunkt. |
+| assets/objects/stempelkissen.png (1448×1086, Alpha) | vier Stempelkissen | Zuschnitt: Bild 135 % × 122 %, Versatz −17,6 %/−9,8 %, Seitenverhältnis 1,2. Filzfläche als Polygon in Prozent der Originalleinwand: (18,6 55,1) (69,1 46,5) (83,9 69,2) (32,5 81,2). Darüber liegt eine CSS-Fläche in der Tintenfarbe (radialer Verlauf, Deckkraft 0,93). Farbname unter jedem Kissen. |
+| assets/objects/notizbuch-offen.png (1536×1024, Alpha) | aufgeschlagenes Musterbuch rechts oben | Bild 122 % Breite, Versatz −10,4 %/−9,3 %, Container 1,43:1. Seitenflächen im Container: links x 7 %, rechts x 53 %, je 41–42 % breit, y 8 %, Höhe 76 %. Inhalt (Beispielkranz, Fortschritt, Schlüsselmotiv, Checkliste) bleibt HTML/SVG. |
+
+### Benötigte bzw. empfohlene Materialillustrationen
+
+Alle Dateien: PNG mit echtem Alpha (kein eingebrannter Hintergrund, kein Schachbrett), Draufsicht schräg von vorne oben wie holzstempel.png und stempelkissen.png, warmes Werkstattlicht von links oben, Malstil der drei Referenzen unter assets/references/. Keine Lösungen, Motive, Zahlen oder Schrift einbrennen; Motive und Texte bleiben programmatisch. Aktivierung erst nach Leinwand-/Alpha-Prüfung durch Eintrag in data/asset-manifest.js. Bis dahin bleibt der CSS-Ersatz aktiv.
+
+| Exakter Dateipfad | Format / Auflösung | Inhalt und Zustände | Spielposition / Renderervertrag | Priorität |
+|---|---|---|---|---|
+| assets/objects/werkstatt/stempelkiste-offen.png | PNG, 1200×1100 | geöffnete flache Holzkiste mit **einem** großen, leeren Innenfach (dunkler Filzboden), ohne Stempel; Rand max. 7 % je Seite; aufgeklappter Deckel optional hinter dem Kasten im oberen 12 % | ersetzt das CSS-Tablett `.stamp-box` als Hintergrund (`100% 100%`). Stempel bleiben eigene Touchziele und werden im Innenfach angeordnet (2×2 Kranz, 3 Spalten Karte). Innenfläche x 7–93 %, y 14–93 % | hoch |
+| assets/objects/werkstatt/wortstempel.png | PNG, 1600×360 | langer Holzleistenstempel von vorne/oben, leere glatte Vorderseite für ein Etikett, ohne Schrift | ersetzt die CSS-Holzleiste `.word-stamp`. Etikettfläche x 8–92 %, y 30–80 %; Text wird programmatisch gesetzt | mittel |
+| assets/objects/werkstatt/holzstempel-hell.png | PNG, 1448×1086, **gleiche Kamera, Leinwand und Blockposition wie holzstempel.png** | Variante in hellerem Holz mit flacherem Griff zur Unterscheidung der Karten-Stempel (Rentier, Geschenk, Herz, Baum) | gleiche Zuschnitt- und Etikettwerte wie holzstempel.png, damit beide austauschbar sind | niedrig |
+| assets/objects/werkstatt/motivstanzer.png | PNG, 900×900 | Hebel-Motivstanzer aus Messing/Gusseisen, Hebel oben, Stanzöffnung vorne leer | Dekoration neben der Motivschale der Karte; optionaler Andruck beim Aufkleben eines Stanzmotivs | mittel |
+| assets/objects/werkstatt/motivstanzer-hebel.png | PNG, 900×900, gleiche Leinwand wie motivstanzer.png | nur der Hebel, Drehpunkt bei 50 %/30 % der Leinwand | animiert um max. 18° nach unten; gemeinsam contain-skaliert, nie einzeln beschnitten | niedrig |
+| assets/objects/werkstatt/motivschale.png | PNG, 900×560 | flache Porzellan- oder Holzschale, leer | ersetzt die CSS-Schale `.punch-tray`. Innenfläche x 10–90 %, y 18–82 %; die fünf goldenen Stanzmotive und zwei Schleifen bleiben SVG-Touchziele darin | mittel |
+| assets/objects/werkstatt/karton-creme.png, karton-bordeaux.png, karton-tannengruen.png | PNG, je 600×480 | je ein leicht schräg liegender Kartonbogen mit feiner Büttenkante, Farben genau #F4E6CB / #8C3945 / #294D3D | ersetzt die farbigen Flächen der Kartonbögen (`.paper-sheet`). Die Karte selbst bleibt SVG in derselben Farbe | mittel |
+| assets/objects/werkstatt/papierstruktur.png | PNG, 1024×1024, **nahtlos kachelbar**, Graustufen | Papierfaser-/Büttenstruktur ohne Farbe | optional als `mix-blend-mode: multiply` über Karte und Kranzpapier; darf Abdrücke nicht verfälschen (max. 12 % Abdunklung) | niedrig |
+| assets/objects/werkstatt/schleife-rot.png, schleife-gold.png | PNG, je 512×384 | Satinschleife in Bordeaux bzw. Honiggold, von oben | nur als Werkzeug in der Motivschale; auf der Karte bleibt die Schleife SVG (Größe/Drehung/Speicherung) | niedrig |
+| assets/objects/werkstatt/goldfolie.png | PNG, 1100×1100 | glänzende, leicht geknitterte Goldfolie, deckend, quadratisch, ohne Muster | ersetzt den Verlauf der `.foil-art` (viewBox −5…105). Muss in jeder 20er-Rasterzelle gleich hell genug für das Schlüsselmotiv sein | niedrig |
+
+**Nicht als Raster bestellen:** ausgestanzte Papierlagen A/B (Löcher müssen exakt aus MASK_A/MASK_B entstehen), Stempelabdrücke, Motivetiketten, Beispielkranz, Schlüsselmotiv, Checklisten.
 
 ## Phase 3B+ · aktueller Integrationsstand (13.12.2026)
 
@@ -294,7 +328,7 @@ Maßgeblich ist dieser Status gegenüber den historischen Zeilen oben. Keine Ori
 | Ankleide | Grundfigur plus alle neun PNGs mit exakt 1024×1536 aktiv. Keine Einzelteile beschnitten; Kopf zuletzt, Schuhe bei langen Kleidern hinter dem Saum. | persönliche visuelle Abnahme, keine 27 Ganzfiguren bestellen |
 | Waage | alle sechs assets/objects/waage/*.png mit exakt den Vertragsmaßen aktiv. Montage 1600×1000, P=(800,260), H=(240,24), d=520; unabhängig aufrechte Schalen. Geprüfte Geometrie −8°…+8°. | realer Finger-Drag/Safari |
 | Dorf/Zug | winterdorf.webp 1600×1200 und dorf-figur.png 384×512 aktiv; Fußanker und Weggeometrie erhalten. modellzug.png weiterhin aktive dekorative Belohnung. | tatsächliche iPad-Leistung |
-| Werkstattmaterial | Werkzeuge und Buch vorhanden; eigene Materialadapter für Schatulle, Wachssiegel und Papierschlüssel vorbereitet. | Schatullen-Korpus/-Deckel, wachssiegel.png und papierschluessel.png aus obigem Vertrag fehlen; SVG/CSS bleiben funktional |
+| Werkstattmaterial | Basteltisch: papierwerkstatt-arbeitstisch.webp als Tischfläche, holzstempel.png je Stempel mit Motivetikett, stempelkissen.png mit eingefärbtem Filz, notizbuch-offen.png als Musterbuch. Materialadapter für Schatulle, Wachssiegel und Papierschlüssel vorbereitet. | optionale Basteltisch-Materialien laut [Vertrag](#basteltisch-materialvertrag); Schatullen-Korpus/-Deckel, wachssiegel.png und papierschluessel.png aus obigem Vertrag fehlen; CSS/SVG bleiben funktional | Schatullen-Korpus/-Deckel, wachssiegel.png und papierschluessel.png aus obigem Vertrag fehlen; SVG/CSS bleiben funktional |
 | Musikmaterial | Alle fünf Rasterdateien aus Commit 103ada0 mit Vertragsmaßen geprüft und aktiv. Symbole in den fünf Vertiefungen der Orgelleiste ausgerichtet, Matrix im 2:1-Retrogehäuse. | reale Geräteabnahme; keine Lösung/Titel/Ziffer/Schalter im Raster |
 
 **Waagenlaufzeit:** Der Publikationscheck und Geometrie-/PNG-Test sichern das vollständige Sechser-Set ab; die alte schematische Waage ist vollständig entfernt. Originalbilder bleiben in ihren Canvasmaßen. Ständer → Balken → hintere Schalen → Münzen/Nummern → vordere Lippen → Lagerkappe. Die HTML-Münzen mit 52×52 CSS px dienen zugleich als Tap-/Drag-Alternative, grafische Schalen akzeptieren dieselben Ablageaktionen. Die Ergebnisanimation nutzt den bereits gespeicherten unveränderlichen Wägungsdatensatz und kehrt danach zur tatsächlichen leeren Neutralstellung zurück. Neue Eingabe, Dialogabbruch oder Reload dürfen die gespeicherte Gewichtslogik nicht verändern. Keine dauerhafte Schieflage leerer Schalen.
