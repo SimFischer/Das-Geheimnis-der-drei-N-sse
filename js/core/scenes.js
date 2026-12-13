@@ -45,7 +45,7 @@ export function renderScene(root,state,activate,selected=null){
  }
  for(const route of ROUTES[state.scene]||[]){
   const b=button('',()=>activate(route.action),stage,'world-route');b.dataset.hotspot='route-'+route.action;
-  b.style.cssText='left:'+route.x+'%;top:'+route.y+'%';
+  b.style.cssText='left:'+route.x+'%;top:min('+route.y+'%,calc(100% - 52px))';
   b.innerHTML='<svg viewBox="0 0 48 32" aria-hidden="true"><path d="'+(route.back?'M44 16H5m13-12L5 16l13 12':'M4 16h39M30 4l13 12-13 12')+'"/></svg><span></span>';
   b.querySelector('span').textContent=route.label;
  }

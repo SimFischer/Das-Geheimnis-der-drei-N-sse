@@ -224,3 +224,19 @@ Nachlieferung 103ada0: alle fünf Musikmaterialien mit exakten Vertragsmaßen ge
 - Direkt auf https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/ bei 1024×768 gestartet: vorhandener Spielstand wurde im Arbeitszimmer wieder aufgenommen. Keine öffentlichen Spielstände gelöscht. Den echten Erststart im Herrenhaus separat mit frischer lokaler Herkunft geprüft; kein öffentlicher Erststart durch Zurücksetzen vorgetäuscht.
 - Öffentliche Bedienung: Rückweg innerhalb der Szene zur Halle, Brief, Tasche/Schlüsselauswahl, Arbeitszimmerweg, Rasterwaage mit Münze 1 gegen 8 und normalem Ergebnis. Reload erhielt Wägung 1/2 samt Protokoll. Notizbuch, Laterne und Einstellungen geöffnet/geschlossen. Abschließend wieder in der Halle; data-startup=ready, Schriften geladen, keine Browser-JavaScript-Fehler.
 - Temporäre Viewport-/Touch-Testeinstellungen zurückgenommen. Screenshots 3bplus-public-hall.jpg und 3bplus-public-scale.jpg lokal unter test-results/. Reale Safari-/Hörabnahme und persönliche gestalterische Abnahme bleiben offen.
+
+
+## Bedienkomfort und Einstellungen · 13.12.2026
+
+**55/55 Tests bestanden**, alle bisherigen 47 erhalten. Neue Regressionen: Eintritt/Knopf-Austritt/externes Escape-Ereignis, WebKit-Präfix, fehlende/abgelehnte API, schnelle Mehrfachtipps; vollständiger Neustart mit unveränderten Einstellungen und separaten Gastgeber-/Fremdschlüsseln; explizite Erholung eines blockierten Spielstands und atomarer Schreibfehler ohne Löschen; Stoppen noch laufender Animationen; synchroner Mechanik-Abbruch ohne Abbruch eines inzwischen neu geöffneten Dialogs. Bestehende Audio-Abbruch-, Migrations- und Gesamtwegtests bleiben erfolgreich. Schema 4 / Inhaltskennung unverändert.
+
+### Tatsächliche Browserprüfung
+
+- Separate Testadresse 127.0.0.1:4191 verwendet; keine bestehenden lokalen oder öffentlichen Spielerstände zurückgesetzt. Bei 1024×768: frischer Herrenhausstart, Brief und erste Nuss, Schlüssel in Tasche, Einstellungen geöffnet. Exakter vorgegebener Warntext und beide Schaltflächen sichtbar. Abbrechen erhielt Schlüssel und Halle; erst Neu beginnen führte mit Tasche 0 und leerem Notizbuch zum Herrenhaus zurück. Reload bestätigte den neuen Anfang.
+- Stummmodus aus, Lautstärke 0.7 und reduzierte Bewegung an blieben nach Reset und Reload erhalten. Zuvor gesetzter Test-Fotohinweis und führende Null im Truhencode blieben über den versteckten Gastgeberzugang unverändert abrufbar. Gastgeberzugang bleibt erhalten; ein alter Gastgeber-URL-Anker wird beim Neustart entfernt.
+- Eingebetteter Browser ohne Vollbildfreigabe: freundlicher Hinweis mit Home-Bildschirm-Anleitung, weiterhin bedienbar, kein hängen gebliebener Knopf. Keine behauptete echte iPad-Prüfung.
+- Aktiver Chrome-Tab: tatsächlicher Fullscreen-API-Eintritt mit Beschriftung Vollbild verlassen, Einstellungen im Vollbild geöffnet/geschlossen, Rückkehr über den Knopf und separat über native Escape-Taste. Alle Header-Taster mindestens 48×48; Vollbildknopf 52×52. Szene mit object-fit:contain und proportionaler 4:3-Fläche. Hintergrundtab-Anforderungen werden vom Browser abgelehnt und freundlich abgefangen; Testtab deshalb für den tatsächlichen Wechsel aktiviert.
+- Browser-Prüftab geschlossen, ursprünglicher Spieltab und normaler maximierter Fensterzustand wiederhergestellt; temporäre Viewport-Anpassung zurückgenommen. Screenshots lokal in test-results/settings-confirmation.jpg, settings-restarted.jpg und settings-fullscreen-chrome.jpg.
+- Quellen-Menüpunkt fehlt in Einstellungen. Repository-Quellen, beide OFL-Lizenzen, Originalaufnahmen und Genehmigungsdokument nicht verändert; HymnKey-Hinweis im Musikabschluss bleibt. Keine Rätselmechanik oder Lösung geändert; Phase 3C nicht begonnen.
+
+Öffentliche Prüfung folgt nach Deployment dieses Nachtrags. Reale Safari-/Home-Bildschirm-Abnahme bleibt offen.

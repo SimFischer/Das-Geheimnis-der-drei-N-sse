@@ -40,7 +40,7 @@ Im Maschinenhaus: Das linke Musikpult öffnet eine tatsächlich editierbare 4×8
 
 ## Audio
 
-Die zehn unveränderten HymnKey-MP3s liegen lokal unter assets/audio/christmas/. Es gilt die projektspezifische Genehmigung in [AUDIO-SOURCES.md](AUDIO-SOURCES.md). Quellenhinweis im Musikabschluss und unter Einstellungen → Quellen und Mitwirkende: „Musikalische Begleitung: HymnKey – mit freundlicher Genehmigung, hymnkey.com“.
+Die zehn unveränderten HymnKey-MP3s liegen lokal unter assets/audio/christmas/. Es gilt die projektspezifische Genehmigung in [AUDIO-SOURCES.md](AUDIO-SOURCES.md). Quellenhinweis im Musikabschluss (der frühere Quellen-Menüpunkt in den Einstellungen ist entfernt): „Musikalische Begleitung: HymnKey – mit freundlicher Genehmigung, hymnkey.com“.
 
 Aufnahmen laden erst nach Antippen einer Hörprobe. Es spielt immer nur eine Aufnahme bzw. ein elektronischer Ablauf. Schließen, Szenenwechsel, Tab-Verlust, Seitenverlassen und neuer Start stoppen die Wiedergabe. Fehlende Dateien bieten ein Textindiz; es werden keine erfundenen Weihnachtsmelodien als Ersatz gespielt. Glocken und die originale elektronische Mini-Komposition entstehen ausschließlich durch Web Audio API.
 
@@ -119,7 +119,7 @@ Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REU
 
 ## Validierung
 
-47 automatisierte Tests bestanden. Alle bisherigen 44 bleiben erhalten; zusätzlich sind erfolgreicher Bootstrap, Fehler-/Timeoutanzeige, Wiederholung und Erkennung fehlender versionierter Module geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
+55 automatisierte Tests bestanden. Alle bisherigen 47 bleiben erhalten; ergänzend sind Vollbildwechsel, Browser-Fallback, bestätigter Neustart mit erhaltenen Einstellungen/Gastgeberangaben sowie Abbruch laufender Animationen und Dialoge geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
 
 Im Browser bei 1024×768: Kirche vom Phase-3A-Spielstand bis zur Kooperationsfreigabe durchgespielt, einschließlich falschem Memory-Paar und Reload, allen fünf Paaren, Glocken-Checkpoint, Bearbeitung/Speicherung der Matrix, Solo/Referenz und Zurückweisen eines zusätzlichen Schalters. Audiodienst zusätzlich mit kontrollierter Uhr und simulierten Tab-/Fokuswechseln geprüft. Reale Safari-Hör-/Gerätetests bleiben erforderlich.
 
@@ -139,3 +139,13 @@ Raumwechsel liegen jetzt als gemalte Eingangstüren oder beschriftete goldene We
 Hallentisch, Kisten-/Tresor-/Märchentruhenlayer und historische Rasterwaage sind überarbeitet. Waage weiterhin mit neun Münzen, unveränderten Gewichten und zwei gültigen Wägungen pro Versuch; die grafischen Schalen und die großen Ablagefelder akzeptieren dieselben Aktionen. Zahlen und Rätselsymbole bleiben Code. Die Ankleidefigur ist eingebunden; noch fehlende Werkstattmaterialien bleiben austauschbar. ASSETS.md enthält den tatsächlichen Lieferstand.
 
 Alle bisherigen Spielstände bleiben kompatibel (unverändertes Schema 4 / Inhaltskennung phase3b-1). Keine Änderung von Lösungen oder Freischaltbedingungen. 47 Tests bestanden; tatsächliche Screenshots bei 1024×768 und Prüfumfang siehe TESTPLAN.md. **Phase 3C und Finale beginnen erst nach persönlicher Abnahme von 3B+.** Reale Safari-/Hörabnahme und ausstehende Materiallieferungen bleiben offen.
+
+
+## Bedienkomfort und Einstellungen
+
+- Der dezente Vier-Ecken-Knopf in der oberen Menüleiste startet bzw. beendet Vollbild. Escape und browserseitige Änderungen aktualisieren Symbol und Beschriftung. Immer das gesamte Dokument einschließlich Menü und Dialogen; Szenen bleiben proportional im 4:3-Bildraum, ohne Beschneiden. Dynamische Bildschirmhöhe und sichere Ränder werden berücksichtigt.
+- Bei fehlender Unterstützung oder abgelehnter Freigabe erscheint ein kurzer Hinweis. Auf dem iPad in Safari: Teilen → Zum Home-Bildschirm (gegebenenfalls unter Mehr) → falls angeboten Als Web-App öffnen. Anschließend über das neue Symbol starten. Kein Offlinebetrieb versprochen; reale Safari-/Home-Bildschirm-Abnahme bleibt erforderlich. Feature-Erkennung statt Geräteannahmen. Grundlagen: [Fullscreen API](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API), [Apple: Website auf dem iPad als App öffnen](https://support.apple.com/de-at/guide/ipad/ipad8f1f7a29/ipados).
+- Einstellungen → **Spielstand zurücksetzen** öffnet die Sicherheitsabfrage mit **Abbrechen** und **Neu beginnen**. Erst Neu beginnen ersetzt den Spielstand atomar durch einen frischen Anfang am Herrenhaus. Inventar, Notizbuch, Rätsel und Freischaltungen werden geleert; Audio, Animationen und Dorfbewegung gestoppt. Lautstärke, Stummmodus, reduzierte Bewegung, Fotohinweis und Truhencode bleiben bestehen. Der versteckte Gastgebermodus bleibt erreichbar und verwendet denselben bestätigten Reset. Es werden weder localStorage.clear noch fremde Speichereinträge gelöscht.
+- Der Menüpunkt Quellen und Mitwirkende ist entfernt. [REUSE.md](REUSE.md), [AUDIO-SOURCES.md](AUDIO-SOURCES.md), [Schriftquellen und Lizenzen](assets/fonts/README.md) und beide OFL-Dateien bleiben vollständig erhalten. Der bestehende HymnKey-Hinweis im Musikabschluss bleibt erhalten.
+
+55 Tests bestehen. Vollbildeintritt und Rückkehr per Knopf/native Escape-Taste in aktivem Chrome-Tab sowie Reset/Abbrechen/Wiederaufnahme auf separater lokaler Testadresse geprüft. Keine Rätsel- oder Speicherformatänderung, kein Beginn von Phase 3C.

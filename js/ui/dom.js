@@ -3,7 +3,7 @@ export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 export function button(text,fn,root,cls=''){const b=document.createElement('button');b.textContent=text;b.className=cls;b.type='button';b.onclick=fn;root.append(b);return b;}
 // Dialog focus return adapted from Spurenleser js/app.js openDialog/closeDialog.
 let origin=null,cleanup=()=>{};
-export function closeDialog(){const d=$('#dialog');if(d.open)d.close();}
+export function closeDialog(){const d=$('#dialog');if(d.open){const dispose=cleanup;cleanup=()=>{};dispose();d.close();}}
 export function openDialog(title,build){
  document.dispatchEvent(new Event('game:dialog-open'));
  const d=$('#dialog');cleanup();cleanup=()=>{};
@@ -13,8 +13,9 @@ export function openDialog(title,build){
  if(!d.open)d.showModal();
  $('#close-dialog').focus();
 }
-export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}
+export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{if(d.open)return;cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}
 let toastTimer;
+export function clearNotifications(){clearTimeout(toastTimer);const t=$('#toast');t.textContent='';t.classList.remove('show');}
 export function notify(msg){
  const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4500);
  if($('#dialog').open){

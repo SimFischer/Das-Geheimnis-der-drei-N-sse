@@ -1,9 +1,11 @@
 import {LETTER,MESSAGE,ITEMS,HINTS,CARDS,CLUES,SAFE} from '../data/game.js';
-import {transition,fresh} from './core/state.js';
+import {transition} from './core/state.js';
 import {createPersistence} from './core/save.js';
 import {createServices} from './core/services.js';
 import {renderScene} from './core/scenes.js';
-import {$,button,esc,openDialog,closeDialog,initDialog,notify,symbol} from './ui/dom.js';
+import {$,button,esc,openDialog,closeDialog,initDialog,notify,clearNotifications,symbol} from './ui/dom.js';
+import {createFullscreen} from './core/fullscreen.js';
+import {restartedState,RESTART_WARNING} from './core/restart.js';
 import {mount as balance,relation} from './mechanics/balance.js';
 import {mount as cipher,legend} from './mechanics/cipher.js';
 import {mount as lock} from './mechanics/lock.js';
@@ -185,9 +187,32 @@ function settings(){
   const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
   paragraph(root,'Phase 3B+ · Spielbar bis zur Freischaltung der Kooperationsmaschine.');
-  button('Quellen und Mitwirkende',()=>openDialog('Quellen und Mitwirkende',music.credit),root);
+  const reset=document.createElement('section');reset.className='restart-setting';root.append(reset);
+  const title=document.createElement('h3');title.textContent='Noch einmal verzaubern lassen';reset.append(title);
+  paragraph(reset,'Ein neuer Anfang am Herrenhaus. Eure Lautstärke, Bewegungseinstellung und persönlichen Gastgeberangaben bleiben erhalten.');
+  button('Spielstand zurücksetzen',confirmRestart,reset,'danger');
  });
  let taps=0;$('#dialog-title').onclick=()=>{if(++taps===5){$('#dialog-title').onclick=null;host();}};
+}
+function confirmRestart(){
+ openDialog('Spielstand zurücksetzen',root=>{
+  paragraph(root,RESTART_WARNING);const actions=document.createElement('div');actions.className='actions';root.append(actions);
+  button('Abbrechen',settings,actions);button('Neu beginnen',restartGame,actions,'danger primary');
+ });
+}
+function restartGame(){
+ closeDialog();villageInstance?.destroy();villageInstance=null;services.stopAll();
+ document.getAnimations?.().forEach(animation=>animation.cancel());clearNotifications();
+ state=restartedState(state);selectedItem=null;context='prologue';
+ if(location.hash==='#gastgeber')history.replaceState(null,'',location.pathname+location.search);
+ persistence.replace(state);render();save();$('#main').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function fullscreenHelp({exiting}){
+ openDialog('Mehr Raum für euer Weihnachtsmärchen',root=>{
+  paragraph(root,exiting?'Die Vollbildansicht konnte gerade nicht beendet werden. Nutzt die Escape-Taste oder die Vollbildsteuerung eures Browsers.':'Euer Browser erlaubt hier keinen Vollbildwechsel. Ihr könnt das Abenteuer weiterhin in dieser Ansicht spielen.');
+  if(!exiting)paragraph(root,'Auf dem iPad: Öffnet das Spiel in Safari. Wählt „Teilen“ → „Zum Home-Bildschirm“ (gegebenenfalls unter „Mehr“). Falls angeboten, aktiviert „Als Web-App öffnen“. Startet das Spiel anschließend über das neue Symbol.');
+  button('Weiterspielen',closeDialog,root,'primary');
+ });
 }
 function host(){
  if(!hostUnlocked)return openDialog('Gastgeberzugang',root=>{
@@ -208,15 +233,16 @@ function host(){
   for(const [id,title] of [['prologue','Arbeitszimmer öffnen'],['balance','Waage lösen'],['cipher','Botschaft lösen'],['safe','Kapitel I abschließen / zweite Nuss freischalten']])button(title,()=>{dispatch({type:'hostComplete',id});render();notify('Freigabe gespeichert.');},root);
   c3.host(root);
   music.host(root);
-  button('Spiel zurücksetzen',()=>{if(confirm('Den gesamten Spielfortschritt wirklich löschen? Der lokale Fotohinweis bleibt erhalten.')){persistence.reset();state=fresh();selectedItem=null;context='prologue';save();closeDialog();render();}},root,'danger');
+  button('Spielstand zurücksetzen',confirmRestart,root,'danger');
   button('Gastgeberbereich sperren',()=>{hostUnlocked=false;try{sessionStorage.removeItem('drei-nuesse.host');}catch{}closeDialog();},root);
  });
 }
 initDialog();$('#bag').onclick=inventory;$('#journal').onclick=journal;$('#hint').onclick=hints;$('#settings').onclick=settings;
+createFullscreen({button:$('#fullscreen'),onUnavailable:fullscreenHelp});
 $('#brand').onclick=()=>scene(state.scene==='exterior'?'exterior':'hall');
 document.addEventListener('game:dialog-open',()=>villageInstance?.pause());
 window.addEventListener('pagehide',()=>{villageInstance?.pause();save();services.stop();});
 window.addEventListener('hashchange',()=>{if(location.hash==='#gastgeber')host();});
 render();save();
-if(loaded.status==='blocked')notify('Ein vorhandener Spielstand konnte nicht geladen werden. Er bleibt unverändert. Im Gastgebermodus könnt ihr ihn nach Bestätigung zurücksetzen.');
+if(loaded.status==='blocked')notify('Ein vorhandener Spielstand konnte nicht geladen werden. Er bleibt unverändert. In den Einstellungen könnt ihr nach Bestätigung neu beginnen.');
 if(location.hash==='#gastgeber')host();

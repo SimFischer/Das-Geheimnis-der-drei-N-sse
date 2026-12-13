@@ -71,6 +71,7 @@ export function migrateEnvelope(e){
 }
 export function createPersistence(storage=()=>globalThis.localStorage){
  let blocked=false;
+ const write=state=>storage().setItem(KEY,JSON.stringify({schemaVersion:VERSION,contentVersion:CONTENT_VERSION,gameId:'drei-nuesse',state}));
  return {
  load(){
   try{
@@ -83,8 +84,11 @@ export function createPersistence(storage=()=>globalThis.localStorage){
  },
  save(state){
   if(blocked)return false;
-  try{storage().setItem(KEY,JSON.stringify({schemaVersion:VERSION,contentVersion:CONTENT_VERSION,gameId:'drei-nuesse',state}));return true;}catch{return false;}
+  try{write(state);return true;}catch{return false;}
  },
+ // Only for an explicitly confirmed restart. Atomically replace just our save;
+ // host configuration keys and all other localStorage entries stay untouched.
+ replace(state){try{write(state);blocked=false;return true;}catch{blocked=true;return false;}},
  reset(){try{storage().removeItem(KEY);blocked=false;return true;}catch{blocked=true;return false;}}
  };
 }

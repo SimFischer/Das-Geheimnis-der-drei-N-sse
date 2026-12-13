@@ -125,3 +125,8 @@ PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bil
 - Offen: fehlende Rastermaterialien liefern und visuell abnehmen; tatsächlicher Fingerlauf auf iPad/Safari, Hörabnahme der Originalaufnahmen und persönlicher praktischer Spieltest. **Keine automatische Abnahme und kein Beginn von 3C.**
 
 Öffentlich geprüft: Deployment 7b3adab erfolgreich; 113 HTTP-Prüfungen ohne Fehler, 41 Moduldateien passend zum Release. Öffentlicher Start mit erhaltenem Spielstand, Navigation/Inventar, Rasterwägung und Wiederaufnahme sowie alle Menüwerkzeuge bestätigt. Details und verbleibende Grenzen in TESTPLAN.md.
+
+
+## Nachtrag · Bedienkomfort und Einstellungen
+
+Vollbildknopf mit browserabhängigem Rückweg und Safari-/Home-Bildschirm-Hinweis; dynamische, weiterhin unbeschnittene Bildfläche. Sichtbarer bestätigter Neustart in den Einstellungen, gemeinsamer Reset auch für Gastgeber. Nur Spielfortschritt neu, persönliche Angaben und allgemeine Einstellungen bleiben. Quellen-Menü entfernt, Dokumentation/Lizenzen und HymnKey-Musikabschluss erhalten. 55 Tests bestehen; tatsächlicher Chrome-Vollbildwechsel, Abbrechen/Neustart und erhaltende Speicherung geprüft. Reale iPad-Safari-Abnahme weiterhin offen. Phase 3C beginnt weiterhin erst nach gestalterischer Abnahme.
