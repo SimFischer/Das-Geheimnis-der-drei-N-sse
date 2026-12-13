@@ -135,3 +135,5 @@ Vollbildknopf mit browserabhängigem Rückweg und Safari-/Home-Bildschirm-Hinwei
 ## Phase 3B+ · Raumkorrektur nach Maskenball-Spieltest
 
 Sechs Gäste anhand sichtbarer Alpha-Konturen neu montiert, etwa 227–267 CSS px Körperhöhe bei 1024×768 statt Miniaturmaßstab. Unterschiedliche Abstände, Tiefen und Bodenschatten, körpernahe Trefferflächen. Kleineres handgemaltes Buch auf Kaminsims, flacher Terrassenbrief auf Fenstersims, Truhe auf eigener freier Parkettfläche. Enthüllung ohne Fuß-/Größensprung. Raumprüfung auf alle bisherigen Schauplätze übertragen; Ankleidefigur, Nussgrößen, Tresor-Bodenkontakt, Kirchenbuch und Zielscheibenmaterial korrigiert. 57 Tests erfolgreich; Browserprüfung aller sechs Dialoge, beider Fundstücke und normaler Beweisabgabe. Originalassets und Regeln unverändert. Persönliche gestalterische Abnahme und reale Safari-Prüfung weiter offen; Phase 3C bleibt zurückgestellt.
+
+Veröffentlicht mit dfced4b; GitHub-Pages-Start, Interaktionen und Wiederaufnahme geprüft, 120 öffentliche Dateiprüfungen ohne Fehler. Gestalterische und reale Safari-Abnahme stehen weiterhin aus.

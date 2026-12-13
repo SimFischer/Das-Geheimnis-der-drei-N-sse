@@ -262,3 +262,8 @@ Tatsächliche Browserprüfung bei **1024×768**:
 - Vorhandene Holz-Zielscheibe unverändert integriert; Ringe bleiben programmatisch, Größen/Hitboxen/Bewegung des Zielspiels unverändert. Bekleidungslayer bleiben vollständig auf gemeinsamer Leinwand.
 
 Keine Originalbilder/Audio, Dialogtexte, Lösungen, Freischaltbedingungen oder Speicherstruktur geändert. Reale iPad/Safari-Fingerabnahme und persönliche gestalterische Abnahme bleiben offen. Öffentliche Prüfung folgt nach Veröffentlichung. Phase 3C nicht begonnen.
+
+
+### Öffentliche Prüfung der Raumkorrektur
+
+Deployment dfced4b8d544ec49d423792b83365dea9fb55693 erfolgreich. 120 öffentliche HTTP-Adressen liefern 200, einschließlich 46 JavaScript-Dateien und sieben Stylesheets. Alle 54 geprüften Textdateien entsprechen per Git-Blob-SHA dem Release; keine Import- oder MIME-Abweichungen. Direkt auf GitHub Pages bei 1024×768: erhaltener Spielstand in der neu montierten Halle, Brief geöffnet, Arbeitszimmer betreten, Tresordialog geöffnet, Rückkehr und Reload mit erhaltenem Schlüssel. Keine JavaScript-Fehler; Screenshot spatial-public-hall.jpg lokal. Öffentlichen Fortschritt weder zurückgesetzt noch per Gastgeber freigeschaltet. Der vollständige Maskenball-Grafik- und Dialoglauf erfolgte auf der getrennten lokalen Testadresse mit identischem veröffentlichtem Code. Viewport zurückgenommen. Reale iPad/Safari-Prüfung bleibt offen.
