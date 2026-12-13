@@ -17,11 +17,21 @@ const wreath=()=>({elements:structuredClone(WREATH),paper:'cream',nextId:10});
 const card=()=>({elements:[
  ...['tree','heart','gift'].map((motif,i)=>({id:i+1,kind:'stamp',motif,color:i===1?'red':'green',x:25+i*25,y:30,rotation:0,size:1})),
  {id:4,kind:'punch',motif:'star',color:'gold',x:50,y:70,rotation:0,size:1}],paper:'cream',nextId:5});
-test('wreath matching respects tolerance, rotation, exact count, color and one-to-one assignment',()=>{
+test('wreath counts only motif, ink color and minimum number; position, rotation and extra decoration are free',()=>{
  assert.ok(wreathMatch(WREATH).ok);
- const near=structuredClone(WREATH);near[0].x+=8;near[0].rotation=15;near[4].rotation=45;near[8].rotation=90;assert.ok(wreathMatch(near).ok);
- for(const change of [e=>e[0].x+=8.01,e=>e[0].rotation=16,e=>e[0].color='red',e=>e.pop(),e=>e.push({...e[8],id:10}),e=>Object.assign(e[5],e[4])]){const e=structuredClone(WREATH);change(e);assert.equal(wreathMatch(e).ok,false);}
- const wrap=structuredClone(WREATH);wrap[0].rotation=359;assert.ok(wreathMatch(wrap).ok);
+ const free=structuredClone(WREATH).map((e,i)=>({...e,x:(i*37)%100,y:(i*53)%100,rotation:(i*45)%360}));assert.ok(wreathMatch(free).ok);
+ const extra=[...structuredClone(WREATH),{...WREATH[0],id:10,color:'blue'},{...WREATH[8],id:11,motif:'snowflake'},{...WREATH[4],id:12}];assert.ok(wreathMatch(extra).ok);
+ for(const change of [e=>e[0].color='red',e=>e.splice(4,1),e=>e.pop(),e=>e[8].color='green',e=>e.forEach(x=>{if(x.motif==='berries')x.color='green';})]){const e=structuredClone(WREATH);change(e);assert.equal(wreathMatch(e).ok,false);}
+ const partial=wreathMatch(WREATH.slice(0,5));assert.deepEqual(partial.parts.map(p=>p.have),[4,1,0]);assert.equal(partial.matched,5);
+ assert.ok(wreathMatch([...structuredClone(WREATH),...structuredClone(WREATH).map(e=>({...e,id:e.id+20}))]).ok,'more than the minimum still succeeds');
+});
+test('freely arranged wreath completes through the ordinary state path; incomplete wreath names what is missing',()=>{
+ let s=begin();
+ const loose={paper:'cream',nextId:14,elements:[...['branch','branch','branch','branch','berries','berries','berries','berries','star','snowflake','snowflake','berries','branch'].map((motif,i)=>({id:i+1,kind:'stamp',motif,color:motif==='branch'?'green':motif==='star'?'gold':i===11?'blue':'red',x:10+i*6,y:90-i*5,rotation:(i*30)%360,size:1}))]};
+ const short=structuredClone(loose);short.elements=short.elements.filter(e=>e.motif!=='star');
+ s=edit(s,'wreath',short);const r=transition(s,{type:'w.check',task:'wreath'});assert.equal(r.ok,false);assert.match(r.message,/goldener Stern/);
+ s=edit(s,'wreath',loose);s=act(s,{type:'w.check',task:'wreath'});assert.deepEqual(s.workshop.done,['wreath']);assert.ok(valid(s));
+ s=act(s,{type:'w.task',task:'wreath'});assert.equal(s.workshop.task,'wreath');assert.ok(valid(s),'staying on the finished page remains a valid save');
 });
 test('all four actual AND masks have exactly one solution; both transparent layers are required',()=>{
  assert.deepEqual([0,1,2,3].map(rotation=>!!layersCorrect({a:true,b:true,rotation})),[false,true,false,false]);

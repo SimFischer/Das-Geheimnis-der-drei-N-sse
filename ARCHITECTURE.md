@@ -208,7 +208,7 @@ Ein begrenzter Undo-Verlauf für die Werkstatt kann zunächst nur im RAM bleiben
 | II3 | Dialoge + investigation + journal | sechs Gäste; je Kategorie Grundspur plus relevanter Zeugenbeleg gemäß PUZZLES.md; logische Eindeutigkeit |
 | II4/II5 | Vorgabenauswahl, Journal, Gastgeberumschlag, lock | Vorgaben speichern, einmaliges Neuwürfeln je Kategorie; Gastgeber entscheidet, konfigurierbarer Code öffnet Märchentruhe |
 | III Dorf | walk + Szenenzugänge | Werkstatt → Kirche → Maschinenhaus; neue Wege und Schlüssel |
-| III1 | workshop, gemeinsames Objektmodell für drei Aufgaben | Stempelrekonstruktion, Stanzüberlagerung, freie Karte; Toleranzen noch festzulegen |
+| III1 | workshop, gemeinsames Objektmodell für drei Aufgaben | Basteltisch: Kranz nach Motivzählung, Stanzüberlagerung, freie Karte (siehe PUZZLES.md III1) |
 | III2 | music: Melodienwahl und Echo | überprüfte originale/gemeinfreie Tonfolgen, fünf Glocken, 3/5/7 Töne, visuelle Hilfe |
 | III3 | music: 8-Schritt-Sequencer | Bass/Drums/Synth/Glockenspiel, Referenz und fehlende Schalter |
 | III4 | machine + audio + input | vier Handbuchmodule, Rollenwechsel nach zwei, zwei Handflächen mit Alternative |

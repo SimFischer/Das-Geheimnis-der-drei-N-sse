@@ -1,6 +1,139 @@
-.village-surface{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.village-shortcuts{text-align:center;margin:8px}.village-shortcuts button{margin:5px}.walker{pointer-events:none}.walk-route{pointer-events:none}.workshop-tabs{gap:6px;flex-wrap:wrap}.workshop-tabs button{font-size:15px;flex:1;padding:7px}.workshop-tabs [aria-current=page]{border-color:#d9ac63;background:#405543}.paper-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(190px,1fr);gap:20px;align-items:start}.paper-desk,.pattern-book{min-width:0}.paper-desk h3,.pattern-book h3{margin:8px 0}.pattern-book{border-left:1px solid #d9ac6366;padding-left:18px;font-size:16px}.pattern-book svg{width:100%;max-width:250px;display:block;margin:auto}.pattern-book p{margin:10px 0}.paper-wrap{max-width:460px;margin:auto}.paper-canvas{display:block;width:100%;aspect-ratio:1;box-shadow:0 6px 20px #0005}.paper-wrap svg{touch-action:none;user-select:none;-webkit-user-select:none}.paper-canvas [data-element]{cursor:grab}.paper-tools{font-size:14px}.tool-status{min-height:44px;margin:8px 0}.motif-choices,.ink-choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.paper-tools button{font-size:14px;padding:7px 9px;min-height:44px}.paper-tools [aria-pressed=true]{outline:2px solid #e6ca8b;outline-offset:1px}.paper-tools .compact{gap:5px;margin:8px 0}.element-list button{margin:3px}.layer-display{max-width:390px;margin:auto}.card-checklist{padding-left:20px}.card-checklist .met{color:#c6dda8}.journal-card{width:min(330px,100%);margin:18px auto}.workshop-tool-art{display:flex;gap:10px;height:76px;justify-content:center;overflow:hidden}.workshop-tool-art img{width:80px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 4px #0005)}.paper-magic{height:330px;position:relative;perspective:700px;overflow:hidden;background:radial-gradient(ellipse,#caa65a44,#152924 70%);border-radius:16px}.magic-card{width:170px;height:170px;position:absolute;left:calc(50% - 85px);top:25px;transform-origin:50% 50%;transition:transform .7s}.magic-card.folded{transform:translateY(-28px) rotateX(68deg) scale(.8)}.wax-seal{position:absolute;left:43%;top:43%;width:30px;height:30px;background:radial-gradient(#ba6154,#8c3945);border:2px solid #d9ac63;border-radius:50%;opacity:0}.wax-seal.visible{opacity:1}.magic-chest{position:absolute;width:190px;height:160px;left:calc(50% - 95px);bottom:5px}.magic-chest svg{width:100%;height:100%}.magic-chest .object-lid{transform-origin:60px 38px;transition:transform .8s}.magic-chest.open .object-lid{transform:translateY(-20px) rotate(-12deg)}.paper-key{position:absolute;left:calc(50% - 80px);width:160px;top:185px;opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.paper-key.visible{opacity:1;transform:translateY(0)}.magic-particles i{position:absolute;left:calc(25% + var(--i)*4%);top:45%;width:4px;height:4px;background:#d9ac63;border-radius:50%;opacity:0}.magic-particles.visible i{animation:paper-spark 2.4s ease-out infinite;animation-delay:calc(var(--i)*.09s)}@keyframes paper-spark{25%{opacity:.9}100%{opacity:0;transform:translateY(-100px)}}.third-nut{width:130px;margin:auto}.third-nut svg{width:100%;overflow:visible}.third-nut path{transition:transform .9s}.third-nut.split path:first-child{transform:translateX(-8px) rotate(-7deg);transform-origin:50px 90px}.third-nut.split path:last-child{transform:translateX(8px) rotate(7deg);transform-origin:50px 90px}body[data-reduced=true] .magic-particles i{animation:none}
-@media(max-width:600px){.paper-workspace{grid-template-columns:minmax(0,1fr) minmax(125px,.65fr);gap:10px}.pattern-book{padding-left:8px;font-size:14px}.workshop-tabs button{font-size:13px}.paper-tools button{font-size:13px}.paper-workspace h3{font-size:18px}} 
-@media(min-width:760px){dialog:has(.workshop-ui){width:min(1180px,96vw);padding:18px}.paper-workspace{grid-template-columns:minmax(0,2.4fr) minmax(180px,1fr);gap:16px}.paper-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}.paper-desk>h3{grid-column:1/-1}.paper-wrap{width:100%;position:sticky;top:8px}.paper-tools{max-height:43dvh;overflow-y:auto;padding:2px 6px}.paper-tools .tool-status{margin:0 0 6px;font-size:13px;line-height:1.35}.paper-tools .motif-choices,.paper-tools .ink-choices{margin:5px 0}.paper-tools button{font-size:13px;padding:5px 7px}.layer-display{grid-column:1/-1;width:min(310px,100%)}.paper-desk>.actions,.paper-desk>.muted{grid-column:1/-1}.pattern-book .paper-canvas{max-width:225px}.workshop-tool-art{height:55px}.workshop-tool-art img{height:55px;width:62px}}
+.village-surface{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.village-shortcuts{text-align:center;margin:8px}.village-shortcuts button{margin:5px}.walker{pointer-events:none}.walk-route{pointer-events:none}
+.journal-card{width:min(330px,100%);margin:18px auto}
+.paper-canvas{display:block;width:100%;aspect-ratio:1;box-shadow:0 6px 20px #0005}
+
+/* Papierwerkstatt · Basteltisch. Alle Werkzeuge liegen gleichzeitig sichtbar auf der
+   Arbeitsfläche; keine verschachtelten Scrollbereiche. --sheet bestimmt die Papiergröße. */
+dialog:has(.workshop-ui){width:min(1180px,97vw);padding:12px 16px}
+dialog:has(.workshop-ui) .dialog-head{padding-bottom:6px;margin-bottom:8px}
+dialog:has(.workshop-ui) .dialog-notice{display:none}
+.workshop-ui{--sheet:min(430px,calc(var(--play-height,100svh) - 320px),42vw);--wood:#4A2F1D;user-select:none;-webkit-user-select:none}
+.workshop-tabs{display:flex;gap:6px;margin:0 0 8px}
+.workshop-ui .workshop-tabs button{flex:1;font-size:14px;min-height:40px;padding:4px 10px;border-radius:10px 10px 4px 4px}
+.workshop-ui .workshop-tabs [aria-current=page]{background:linear-gradient(#8b3e39,#6e2928);color:#fff3dc;border-color:#6f332c}
+.sr-only{position:absolute!important;width:1px;height:1px;min-width:0!important;min-height:0!important;padding:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.craft-desk{display:grid;grid-template-columns:minmax(0,1fr) var(--sheet) minmax(0,1fr);gap:14px;padding:12px;border-radius:14px;align-items:start;
+ background:#8a5426 url("../assets/closeups/papierwerkstatt-arbeitstisch.webp") center/cover;box-shadow:inset 0 0 40px #3b1f0c99,0 4px 14px #3b1f0c55}
+.desk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.desk-center{display:flex;flex-direction:column;gap:6px;min-width:0}
+.desk-label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff1d6;text-shadow:0 1px 2px #2b170a;margin:0 0 4px 2px}
+.desk-tool,.ink-pad,.paper-sheet{background:transparent;border:0;box-shadow:none;padding:0;min-width:48px;min-height:48px;border-radius:10px;cursor:pointer;transition:transform .15s,filter .15s}
+.desk-tool:hover,.ink-pad:hover,.paper-sheet:hover{background:transparent;filter:brightness(1.08)}
+.call-attention{outline:3px solid #f6d58a;outline-offset:3px;border-radius:12px}
+
+/* Stempelkiste: Holztablett mit Fächern; jeder Stempel zeigt sein Motiv. */
+.stamp-box{background:linear-gradient(#6b4022,#4e2c15);border:3px solid #7d4f2a;border-radius:12px;padding:6px 8px 8px;box-shadow:inset 0 3px 10px #0008,0 4px 8px #0006}
+.stamp-slots{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.stamp-slots.many{grid-template-columns:repeat(3,1fr);gap:2px 6px}
+.stamp-tool{position:relative;display:block;width:100%;aspect-ratio:.94;overflow:visible}
+.stamp-tool img{position:absolute;left:-36%;top:-10%;width:172%;height:122%;max-width:none;filter:drop-shadow(0 4px 3px #000a);pointer-events:none}
+.stamp-face{position:absolute;left:10%;width:66%;top:62%;height:34%;background:#f4e6cb;border-radius:3px;box-shadow:inset 0 0 0 1px #c7a36d,0 1px 2px #0006;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.stamp-face svg{width:90%;height:90%}
+.desk-tool.active{transform:translateY(-5px);filter:drop-shadow(0 0 6px #ffe2a0) drop-shadow(0 0 2px #fff6dd)}
+.stamp-tool.inked .stamp-face{box-shadow:inset 0 0 0 2px currentColor,0 1px 2px #0006}
+
+/* Stempelkissen: Filz in der tatsächlichen Tintenfarbe. */
+.ink-pads{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 8px}.craft-card .ink-pads{grid-template-columns:repeat(4,1fr);gap:2px}
+.ink-pad{display:flex;flex-direction:column;align-items:center;gap:0;color:#fff1d6;font-size:13px;line-height:1.15}.craft-card .ink-pad{font-size:10px;letter-spacing:-.02em}
+.pad-art{position:relative;display:block;width:100%;aspect-ratio:1.2;overflow:visible}
+.pad-art img,.ink-felt{position:absolute;left:-17.6%;top:-9.8%;width:135%;height:122%;max-width:none}.pad-art img{filter:drop-shadow(0 3px 3px #000a);pointer-events:none}
+.ink-felt{background:var(--ink);background:radial-gradient(ellipse at 45% 40%,color-mix(in srgb,var(--ink) 82%,#fff),var(--ink) 55%,color-mix(in srgb,var(--ink) 80%,#000));opacity:.93;box-shadow:inset 0 0 6px #0007;clip-path:polygon(18.6% 55.1%,69.1% 46.5%,83.9% 69.2%,32.5% 81.2%);pointer-events:none}
+.pad-name{text-shadow:0 1px 2px #2b170a,0 0 4px #2b170a;margin-top:5px}
+.ink-pad.active .pad-art{transform:translateY(-3px);filter:drop-shadow(0 0 6px #ffe2a0)}
+.finished .layer-rest .desk-label{display:none}.ink-pad.active .pad-name{font-weight:700;color:#ffe6a8}
+
+/* Wortstempel als lange Holzleisten. */
+.word-stamps{display:flex;flex-direction:column;gap:5px}
+.word-stamp{width:100%;min-height:40px;border-radius:8px;background:linear-gradient(#a9693a,#7b4723 60%,#5e3417);border:2px solid #4e2c15;box-shadow:0 3px 5px #0007;padding:4px 8px}
+.word-stamp span{display:block;background:#f4e6cb;border-radius:3px;padding:2px 6px;font-size:13px;font-family:Georgia,serif;font-style:italic}
+.word-stamp:hover{background:linear-gradient(#b8794a,#86502a 60%,#653a1b)}
+
+/* Papier auf dem Tisch. */
+.paper-wrap{position:relative;width:var(--sheet);height:var(--sheet)}
+.craft-paper{width:100%;height:100%;overflow:visible;touch-action:none;cursor:crosshair;box-shadow:0 2px 2px #3b1f0c66,0 10px 24px #3b1f0c88;outline:none}
+.craft-paper:focus-visible{outline:3px solid #f6d58a;outline-offset:3px}
+.craft-paper [data-element]{cursor:grab}
+.craft-paper .handle{cursor:pointer}
+.finished .craft-paper{cursor:default}
+.stamp-press{position:absolute;width:24%;pointer-events:none;filter:drop-shadow(0 8px 6px #0007);z-index:2}
+.desk-status{margin:4px 0 0;min-height:42px;font-size:15px;line-height:1.35;color:#fff6e2;text-shadow:0 1px 2px #2b170a;text-align:center}
+.desk-status.celebrate{margin-top:8px;padding:10px 14px;font-size:19px;font-weight:600;font-family:"Cormorant Garamond",Georgia,serif;color:#4a2f1d;text-shadow:none;background:linear-gradient(#fff6e2,#f1dcae);border:2px solid #c99436;border-radius:12px;box-shadow:0 4px 12px #3b1f0c88}
+.desk-toolbar{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center;align-items:center;position:relative}
+.desk-toolbar button{font-size:14px;min-height:48px;padding:6px 11px;white-space:nowrap}.desk-toolbar .icon-tool{font-size:22px;padding:4px 10px}
+.more-tools{position:relative}
+.more-tools summary{list-style:none;cursor:pointer;font-size:14px;min-height:48px;white-space:nowrap;display:flex;align-items:center;padding:6px 11px;border:1px solid #b39562;border-radius:13px;background:linear-gradient(#fff4db,#ead6af);color:#4b3321}
+.more-tools summary::-webkit-details-marker{display:none}
+.more-panel{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(460px,80vw);max-height:min(360px,60svh);overflow:auto;z-index:5;background:#fff3da;border:1px solid #b69a67;border-radius:14px;box-shadow:0 10px 30px #22170c88;padding:10px;display:flex;flex-wrap:wrap;gap:6px}
+.more-panel button{font-size:13px;min-height:44px;padding:5px 9px}
+.more-panel button[aria-pressed=true]{outline:2px solid #876017}
+.more-heading{width:100%;margin:0;font-size:13px;color:#79634b}
+.more-list{display:flex;flex-wrap:wrap;gap:5px;width:100%;padding-bottom:6px;border-bottom:1px solid #b49b6a55}
+
+/* Aufgeschlagenes Musterbuch auf dem Tisch. */
+.desk-book{position:relative;width:100%;aspect-ratio:1.43}
+.book-img{position:absolute;left:-10.4%;top:-9.3%;width:122%;height:auto;max-width:none;filter:drop-shadow(0 6px 6px #0008);pointer-events:none}
+.book-page{position:absolute;top:8%;height:76%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a2f1d;text-align:center;overflow:hidden}
+.book-left{left:7%;width:42%}.book-right{left:53%;width:41%}
+.book-page>svg{width:92%;height:auto;max-height:100%;box-shadow:0 1px 3px #0003}
+.book-title{margin:0 0 3px;font-size:13px;line-height:1.2;font-weight:600}
+.book-small{margin:2px 0 0;font-size:12px;line-height:1.2;color:#6e5236}
+.book-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.book-list li{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+.book-list svg{width:24px;height:24px}
+.book-list li.met{color:#2d6a3a}.book-list li.met::after{content:'✓'}
+.book-checks{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.35;text-align:left}
+.book-checks .met{color:#2d6a3a;font-weight:600}
+.book-note{display:flex;flex-direction:column;gap:6px}
+.book-note:empty{display:none}
+
+/* Karton, gestanzte Motive und Schleifen für die freie Karte. */
+.card-supplies{display:flex;flex-direction:column;gap:8px}
+.paper-sheets{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.paper-sheets .desk-label{width:100%}
+.paper-sheet{width:56px;height:50px}
+.paper-sheet span{display:block;width:100%;height:100%;background:var(--sheet-color);border-radius:2px;box-shadow:3px 3px 0 #0002,0 3px 6px #0007;transform:rotate(-4deg)}
+.paper-sheet:nth-of-type(2) span{transform:rotate(3deg)}
+.paper-sheet[aria-pressed=true] span{outline:3px solid #f6d58a;outline-offset:2px}
+.punch-tray{display:flex;flex-wrap:wrap;gap:3px;background:radial-gradient(ellipse,#f4e6cb,#d9c29a);border-radius:50%/40%;padding:8px 12px 10px;box-shadow:inset 0 2px 6px #6b402266,0 3px 6px #0006}
+.punch-tray .desk-label{width:100%;text-align:center;color:#5a3a1c;text-shadow:none}
+.punch-piece,.bow-piece{width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.punch-piece svg,.bow-piece svg{width:40px;height:40px;filter:drop-shadow(0 2px 1px #0006)}
+.punch-tray{justify-content:center}
+
+/* Das Geheimnis der Papierlagen: ausgeschnittene Papiere auf Goldfolie. */
+.gold-foil{position:relative;width:100%;height:100%;box-shadow:0 2px 2px #3b1f0c66,0 10px 24px #3b1f0c88}
+.foil-art{position:absolute;inset:0;width:100%;height:100%}
+.gold-foil.revealed{animation:foil-glow 2.6s ease-in-out infinite}
+@keyframes foil-glow{50%{box-shadow:0 0 34px 8px #f6d58acc,0 10px 24px #3b1f0c88}}
+body[data-reduced=true] .gold-foil.revealed{animation:none;box-shadow:0 0 28px 6px #f6d58acc}
+.cut-paper{position:absolute;pointer-events:none}
+.cut-paper.on-foil{inset:0}
+.cut-paper svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 2px #2b170a99)}
+.cut-paper svg path:first-child{pointer-events:visiblePainted;cursor:pointer}
+.finished .cut-paper svg path{cursor:default}
+.layer-rest{position:relative;min-height:calc(var(--sheet)*.55)}
+.cut-paper.resting{position:relative;display:block;width:calc(var(--sheet)*.44);height:calc(var(--sheet)*.44);margin:14px auto 0}
+.cut-paper.resting{pointer-events:auto;cursor:pointer}.finished .cut-paper.resting{cursor:default}
+.desk-left .cut-paper.resting{transform:rotate(-5deg)}
+.desk-right .cut-paper.resting{transform:rotate(4deg)}
+.turn-handle{position:absolute;right:-10px;top:-14px;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%;pointer-events:auto;font-size:24px;line-height:1;background:radial-gradient(#f6dc9b,#c99436);border:2px solid #6b4022;color:#4a2f1d;box-shadow:0 3px 6px #0008;z-index:3}
+.turn-handle:hover{background:radial-gradient(#fbe7b6,#d6a446)}
+
+/* Gelieferte Rastermaterialien ersetzen die CSS-Flächen (Werkzeuge bleiben eigene Touchziele). */
+.craft-desk .raster-material{background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;border-color:transparent}.stamp-box.raster-material{padding:4% 8% 8%;box-shadow:none}.punch-tray.raster-material{box-shadow:none;border-radius:0}.paper-sheet.raster-material span{opacity:0}.gold-foil.raster-material .foil-art rect{opacity:0}.word-stamp.raster-material{box-shadow:none}
+
+/* Belohnung und Übergänge (unverändert). */
+.paper-magic{height:330px;position:relative;perspective:700px;overflow:hidden;background:radial-gradient(ellipse,#caa65a44,#152924 70%);border-radius:16px}.magic-card{width:170px;height:170px;position:absolute;left:calc(50% - 85px);top:25px;transform-origin:50% 50%;transition:transform .7s}.magic-card.folded{transform:translateY(-28px) rotateX(68deg) scale(.8)}.wax-seal{position:absolute;left:43%;top:43%;width:30px;height:30px;background:radial-gradient(#ba6154,#8c3945);border:2px solid #d9ac63;border-radius:50%;opacity:0}.wax-seal.visible{opacity:1}.magic-chest{position:absolute;width:190px;height:160px;left:calc(50% - 95px);bottom:5px}.magic-chest svg{width:100%;height:100%}.magic-chest .object-lid{transform-origin:60px 38px;transition:transform .8s}.magic-chest.open .object-lid{transform:translateY(-20px) rotate(-12deg)}.paper-key{position:absolute;left:calc(50% - 80px);width:160px;top:185px;opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.paper-key.visible{opacity:1;transform:translateY(0)}.magic-particles i{position:absolute;left:calc(25% + var(--i)*4%);top:45%;width:4px;height:4px;background:#d9ac63;border-radius:50%;opacity:0}.magic-particles.visible i{animation:paper-spark 2.4s ease-out infinite;animation-delay:calc(var(--i)*.09s)}@keyframes paper-spark{25%{opacity:.9}100%{opacity:0;transform:translateY(-100px)}}.third-nut{width:130px;margin:auto}.third-nut svg{width:100%;overflow:visible}.third-nut path{transition:transform .9s}.third-nut.split path:first-child{transform:translateX(-8px) rotate(-7deg);transform-origin:50px 90px}.third-nut.split path:last-child{transform:translateX(8px) rotate(7deg);transform-origin:50px 90px}body[data-reduced=true] .magic-particles i{animation:none}
 .chest-art{position:absolute;height:100%;width:auto;aspect-ratio:3/2;max-width:100%;left:50%;transform:translateX(-50%);pointer-events:none}.chest-art>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #24170c77)}.chest-art .seal-slot{position:absolute;top:65%;transform:translate(-50%,-50%);width:18%;font-size:clamp(7px,1vw,12px);border:0;background:transparent}.chest-art .seal-slot.filled{background:#dcb969;border:2px double #f4e6cb}
-.pattern-page-seal{width:max-content;margin:6px auto 12px;border:2px double #d9ac63;border-radius:50%;padding:8px 13px;color:#d9ac63;font-size:13px;transform:rotate(-6deg)}
 .chest-art{top:0}
+
+/* Hochformat und schmale Bildschirme: Papier oben, Werkzeuge darunter nebeneinander.
+   Der Dialog scrollt dann als Ganzes; es entstehen keine verschachtelten Scrollbereiche. */
+@media(max-width:759px),(orientation:portrait) and (max-width:900px){
+ .workshop-ui{--sheet:min(88vw,440px,calc(var(--play-height,100svh) - 600px))}
+ .craft-desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:stretch;overflow:clip}
+ .desk-center{order:-1;grid-column:1/-1;align-items:center}
+ .desk-right{flex-direction:column}
+ .workshop-ui .workshop-tabs button{font-size:12px}
+}
+@media(max-width:520px){.craft-desk{grid-template-columns:1fr}.workshop-ui{--sheet:88vw}}

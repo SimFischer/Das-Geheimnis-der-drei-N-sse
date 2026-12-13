@@ -175,22 +175,31 @@ Die dritte Nuss öffnet das Winterdorf. Die Figuren bewegen sich per Antippen en
 **Einführung:** Auf dem Tisch liegt ein Musterbuch neben einer verschlossenen Schatulle.
 > Willkommen in meiner Papierwerkstatt! Ein wenig Farbe, ein paar ausgeschnittene Formen und eine gute Idee – mehr braucht es manchmal nicht, um etwas Besonderes zu erschaffen. Vollendet die drei Arbeiten in meinem Musterbuch. Dann soll euch der Schlüssel zur Kirche gehören.
 
-**Gemeinsame Bedienung:**
-- Stempel auswählen → auf ein Stempelkissen tippen → auf Papier positionieren → Stempelabdruck durch Antippen bestätigen; kurze Press-Animation, dezente Tintentextur. Ein Abdruck verbraucht keine Tinte.
-- Drehung in 45-Grad-Schritten über zwei klar beschriftete Schaltflächen; platzierte Elemente können erneut ausgewählt, verschoben, gedreht und entfernt werden. Bei Tap-Steuerung: Element auswählen, Zielposition antippen.
-- Rückgängig und Wiederholen; „Neu beginnen“ mit Bestätigung betrifft nur aktuelle Teilaufgabe.
-- Motivfarben aus gemeinsamer SVG-Palette: Tannengrün #294D3D, Bordeaux #8C3945, Honiggold #D9AC63, Winterblau #557C9A; Creme #F4E6CB für Karton. Farbfelder mit Namen, nicht nur Farben.
-- Arbeitsfläche und Musterbuch responsiv nebeneinander; kein physisches Bastelzubehör nötig. Vorlagen immer erneut sichtbar. Werkzeuge nicht per Hover verstecken.
-- Alle Motivgeometrien als programmierbare Vektoren oder transparente Masken; Oberfläche darf gemalte Holzstempel zeigen, die tatsächlichen Abdrücke und Prüflogik bleiben datengetrieben.
+**Gemeinsame Bedienung · Basteltisch (Überarbeitung nach dem ersten Spieltest):**
+
+Der Spieltest zeigte, dass Textschaltflächen, verschachtelte Scrollbereiche, Richtungstasten und strenge Toleranzen die Werkstatt wie ein Grafikprogramm wirken ließen. Die Werkstatt ist deshalb ein einziger atmosphärischer Basteltisch (Hintergrund assets/closeups/papierwerkstatt-arbeitstisch.webp), auf dem alle Werkzeuge gleichzeitig sichtbar liegen:
+- Links die **Stempelkiste** mit gemalten Holzstempeln. Jeder Stempel trägt auf der Vorderseite ein Etikett mit seinem Motiv. Darunter vier geöffnete **Stempelkissen**, deren Filz die tatsächliche Tintenfarbe zeigt (mit Farbname). Auf der Kartenseite kommen drei **Wortstempel** als Holzleisten hinzu.
+- In der Mitte das **Papier** bzw. die **Goldfolie**.
+- Rechts das aufgeschlagene **Musterbuch** (Vorlage/Fortschritt) und auf der Kartenseite **Kartonbögen**, eine Schale mit **ausgestanzten Goldmotiven** und zwei **Schleifen**.
+- Ablauf: Stempel antippen (er hebt sich leicht) → Stempelkissen antippen (das Etikett färbt sich) → Papier antippen. Ein Holzstempel senkt sich kurz auf das Papier, beim Anheben erscheint der Abdruck sofort. Stempel und Farbe bleiben aktiv, bis bewusst ein anderes Werkzeug gewählt wird; beliebig viele Abdrücke ohne erneute Auswahl. Wer zuerst ein Kissen antippt, färbt damit den nächsten gewählten Stempel. Ein neuer Stempel ist zunächst trocken.
+- Fehlt ein Schritt, weist eine Statuszeile unter dem Papier freundlich darauf hin, und das fehlende Werkzeug wird kurz hervorgehoben. Kein Formular und keine Bestätigungsschaltfläche.
+- Vorhandene Abdrücke antippen → Auswahlrahmen mit goldenem **Drehgriff** (ziehen dreht in 5°-Schritten, antippen dreht um 45°), rotem **✕** (entfernen) und auf der Karte blauem **Größengriff** (Klein/Mittel/Groß im Wechsel). Abdrücke mit dem Finger verschieben. Tippen auf freies Papier hebt die Auswahl auf.
+- Rückgängig ↶ / Wiederholen ↷ und „Neu beginnen“ (mit Bestätigung, nur aktuelle Arbeit) bleiben erhalten.
+- Barrierearme Alternativen liegen im optionalen Untermenü **„Weitere Bedienung“**: Abdruckliste zur Auswahl, Verschieben in vier Richtungen, ±45°, Größe, Ebene vor/zurück, Entfernen und „In der Mitte stempeln“; Pfeiltasten und Entf auf der fokussierten Papierfläche. Für die Papierlagen: auflegen/abheben, ±90°, obere Lage wechseln.
+- Im iPad-Querformat (1024×768) passen Tisch, Werkzeuge, Papier und Musterbuch ohne Scrollen in den Dialog; das Zusatzmenü legt sich als Überlagerung darüber. Im Hochformat stapelt sich die Ansicht (Papier oben), und der Dialog scrollt als Ganzes.
+- Motivfarben aus gemeinsamer SVG-Palette: Tannengrün #294D3D, Bordeaux #8C3945, Honiggold #D9AC63, Winterblau #557C9A; Creme #F4E6CB für Karton. Kissen mit Namen, nicht nur Farbe.
+- Alle Motivgeometrien bleiben programmierbare Vektoren; Werkzeuge sind gemalt, Abdrücke und Prüflogik bleiben datengetrieben. Speicherformat (Schema 4) unverändert.
 
 #### III1a – Die Kunst des Stempelns: Der Weihnachtskranz
 
 **Aufgabenstellung:**
-> Der Kranz im Musterbuch ist aus einzelnen Abdrücken entstanden. Stempelt ihn nach. Achtet darauf, wie sich die Zweige, Beeren und der goldene Stern ergänzen.
+> Stempelt einen Weihnachtskranz wie im Musterbuch: vier grüne Tannenzweige, vier rote Beerengruppen und einen goldenen Stern. Wie ihr sie anordnet, bleibt euch überlassen.
 
-**Material:** Vier Stempeltypen: gerichteter Tannenzweig, Dreiergruppe Beeren, achtzackiger Stern, Schneeflocke (Ablenkung / später freie Gestaltung). Vier Stempelkissen. Cremefarbener quadratischer Karton.
+**Zweck:** Spielerisches Kennenlernen der Bastelwerkzeuge, kein Geschicklichkeitstest.
 
-**Konkrete Vorlage:** Ein kleiner grüner Kranz mit vier Zweigabdrücken, vier roten Beerenabdrücken und einem goldenen Stern in der Mitte. Die Zielpositionen beziehen sich auf eine quadratische Arbeitsfläche mit Koordinaten 0–100; x nach rechts, y nach unten. Rotation im Uhrzeigersinn; Zweig-Grundmotiv horizontal mit Spitze nach rechts. Beerenmotiv drehsymmetrisch oder Rotation bei Prüfung ignorieren.
+**Material:** Vier Holzstempel: Tannenzweig, Dreiergruppe Beeren, achtzackiger Stern, Schneeflocke (frei zur Verzierung). Vier Stempelkissen. Cremefarbener quadratischer Karton.
+
+**Beispiel im Musterbuch:** Das Musterbuch zeigt weiterhin einen beispielhaften Kranz (Tabelle unten, Daten WREATH). Er ist nur Anregung; Positionen und Drehwinkel werden **nicht** bewertet. Koordinaten 0–100, x nach rechts, y nach unten, Rotation im Uhrzeigersinn.
 
 | Abdruck | x | y | Rotation | Farbe |
 |---|---:|---:|---:|---|
@@ -204,21 +213,23 @@ Die dritte Nuss öffnet das Winterdorf. Die Figuren bewegen sich per Antippen en
 | Beeren oben links | 32 | 32 | beliebig | Bordeaux |
 | Stern | 50 | 50 | beliebig | Honiggold |
 
-Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20. Vorlage mit exakt denselben Vektoren wie Arbeitsfläche rendern; bei grafischer Überarbeitung Größen konsistent ändern. Vier Zweige überlappen sich leicht mit den Beeren. Reihenfolge frei; bei überlagernden Abdrücken Zweige unter Beeren darstellen (automatische Ebenen, keine versteckte Reihenfolgenprüfung). Keine millimetergenaue Kopie erforderlich.
+Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20. Vorlage mit denselben Vektoren wie die Arbeitsfläche rendern. Bei überlagernden Abdrücken Zweige unter Beeren darstellen (automatische Ebenen).
 
-**Prüfung:** Für jedes Sollmotiv genau einen passenden tatsächlichen Abdruck gleichen Typs und gleicher Farbe innerhalb Distanz 8 (euklidisch) finden; gerichtete Zweige maximal 15° Abweichung zur Sollrotation. Beeren und Stern ohne Rotationsprüfung. Alle neun müssen zugeordnet sein, kein zusätzlicher Abdruck. Eindeutige Zuordnung per Matching, nicht derselbe Ist-Abdruck für zwei Sollpositionen. Beim Platzieren optional sanftes Einrasten nahe einem neutralen 5er-Raster, nicht direkt auf die richtige Lösung. Bei Abgabe Anzahl korrekt zugeordneter Abdrücke nennen; Motiv, Farbe oder Ausrichtung erst im zweiten Hinweis erläutern.
+**Erfolgskriterium (WREATH_GOAL in data/workshop.js):** mindestens vier Abdrücke Tannenzweig in Tannengrün, mindestens vier Beerengruppen in Bordeaux und mindestens ein Stern in Honiggold. Position, Drehung, Reihenfolge und zusätzliche Abdrücke (Schneeflocken, weitere Farben, mehr Zweige) spielen keine Rolle und verhindern den Erfolg nie. Keine Toleranzprüfung, kein Matching. Das Musterbuch zeigt den Fortschritt live als Zähler je Motiv (z. B. „2 / 4“), ohne Punktestand.
+
+**Prüfung:** Automatisch nach jedem Abdruck. Ist das Kriterium erfüllt, wird die Arbeit über die gewöhnliche Prüfaktion (w.check) bewahrt; es gibt keinen „Prüfen“-Knopf. Eine manuelle Prüfung mit fehlenden Motiven nennt konkret, was noch fehlt („Dem Kranz fehlen noch: 1 goldener Stern.“).
 
 **Hinweise:**
-1. „Beginnt mit den vier grünen Zweigen. Sie bilden den Rahmen für alles Weitere.“
-2. „Die Zweige verlaufen im Uhrzeigersinn; die roten Beeren liegen an den vier Übergängen, der goldene Stern in der Mitte.“ Optional transparente Platzierungshilfe zuschalten.
-3. Vorlage als schwach sichtbare Schablone auf Arbeitsfläche legen und korrektes Einrasten ermöglichen.
+1. „Nehmt einen Holzstempel aus der Kiste, tupft ihn auf ein Stempelkissen und tippt dann auf das Papier.“
+2. „Ihr braucht vier grüne Tannenzweige, vier rote Beerengruppen und einen goldenen Stern. Wo sie liegen, ist ganz euch überlassen.“
+3. „Zweigstempel + grünes Kissen: viermal aufs Papier tippen. Beerenstempel + rotes Kissen: viermal. Sternstempel + goldenes Kissen: einmal.“
 
-**Erfolg:** Tinte trocknet sichtbar; Kranz leuchtet einmal sanft auf. Erste Seite im Musterbuch erhält ein goldfarbenes Stempelsiegel. Zweite Aufgabe öffnet sich. Dieses Stempelsiegel ist nur ein Kapitel-Fortschrittszeichen, nicht eines der drei Hauptsiegel.
+**Erfolg:** Das Papier leuchtet einmal sanft auf, darunter erscheint hervorgehoben „Wunderschön! Euer Weihnachtskranz ist vollendet.“ Die Seite bleibt zum Betrachten geöffnet; „Nächste Seite →“ unter dem Musterbuch blättert weiter. Der Fortschrittshaken im Seitenreiter ist nur ein Kapitel-Fortschrittszeichen, nicht eines der drei Hauptsiegel.
 
 #### III1b – Die Kunst des Stanzens: Das Geheimnis der Papierlagen
 
 **Aufgabenstellung:**
-> Zwei gestanzte Papierlagen verbergen gemeinsam ein Zeichen. Legt sie so aufeinander, dass das verborgene Motiv zum Vorschein kommt.
+> Zwei ausgestanzte Papiere verbergen gemeinsam ein Zeichen. Legt sie auf die Goldfolie, bis das Motiv aus dem Musterbuch durch die Löcher leuchtet.
 
 **Konzept:** Kein gewöhnliches Tangram. Zwei echte digitale Papierschablonen mit Fenstern werden über einen goldfarbenen Grundkarton gelegt. Nur dort, wo beide Aussparungen übereinstimmen, ist Gold sichtbar. Die Spieler können beide Papierlagen jederzeit anheben, drehen und über die andere legen.
 
@@ -230,9 +241,10 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 - Sollzustand: A bei 0°, B bei 90° im Uhrzeigersinn. A wird im Musterbuch bereits ausgerichtet gezeigt und nach dem Auflegen fixiert; nur B muss gedreht werden. Spieler können A anheben/zurücklegen, aber nicht drehen. In dieser Aufgabe keine freien Translationen nach Einrasten.
 - Sollmotiv als kleine goldene Zeichnung neben dem Arbeitsplatz zeigen (keine Lösungsausrichtung anzeigen). Beide Masken müssen tatsächlich aufgelegt sein. Prüfe sichtbar gewordene Goldzellen durch logisches AND, nicht bloß eine gespeicherte Drehzahl. Nur Sollmotiv vollständig korrekt.
 
-**Interaktion:** Spieler legen zuerst rote und grüne Papierlage auf. Beim Drehen der oberen Lage verändert sich die sichtbare Goldform unmittelbar. „Muster prüfen“ erst bei beiden aufgelegten Lagen. Papierkante und Schatten erzeugen glaubwürdige Schichtung; Aussparungen müssen transparent sein. Gold leuchtet durch die Öffnungen, nicht durch undurchsichtige Flächen.
-**Hinweise:** 1. „Gold kann nur dort durchscheinen, wo beide Papierlagen eine Öffnung haben.“ 2. „Die rote Lage ist bereits richtig ausgerichtet. Dreht die grüne Lage.“ 3. „Dreht die grüne Lage aus ihrer Ausgangsposition einmal im Uhrzeigersinn.“
-**Erfolg:** Der goldene Schlüssel glitzert kurz, zweite Buchseite wird versiegelt. Dies ist ein Motiv, noch kein Inventarschlüssel. Dritte Aufgabe öffnet sich.
+**Interaktion (Basteltisch):** Die beiden Papiere liegen als ausgeschnittene Bögen mit schmalem Papierrand, Fasertextur und Schatten links (rot, leicht schräg) und rechts (grün) neben einer Goldfolie in der Tischmitte. Ein ruhendes Papier antippen → es legt sich passgenau auf die Folie, das zuletzt aufgelegte liegt oben. Ein aufgelegtes Papier antippen (auf das Papier selbst, nicht in ein Loch) → es wird wieder abgehoben; durch die Löcher der oberen Lage bleibt die untere erreichbar. Die grüne Lage trägt an ihrer Ecke einen goldenen **Drehgriff ↻**; Antippen dreht sie sichtbar animiert um 90° im Uhrzeigersinn, auch wenn sie neben der Folie liegt. Die rote Lage bleibt gerade (Beschriftung „bleibt gerade“ bzw. „drehbar“ an den Ablageplätzen). Die Goldform verändert sich unmittelbar. Keine Schaltflächenleiste mehr; Alternativen im Untermenü „Weitere Bedienung“.
+**Prüfung:** Unverändert das logische AND der beiden Masken (layersCorrect). Automatisch nach jeder Änderung; kein „Prüfen“-Knopf.
+**Hinweise:** 1. „Gold seht ihr nur dort, wo beide Papierlagen ein Loch haben.“ 2. „Legt beide Papiere auf die Goldfolie. Die rote Lage bleibt gerade, die grüne dreht ihr am goldenen Drehgriff.“ 3. „Dreht die grüne Lage aus ihrer Anfangsstellung einmal im Uhrzeigersinn.“
+**Erfolg:** Die Goldfolie leuchtet (bei reduzierter Bewegung statisch), Meldung „Aus den gemeinsamen Löchern leuchtet der goldene Schlüssel. Das Geheimnis der Papierlagen ist gelüftet!“. Dies ist ein Motiv, noch kein Inventarschlüssel. „Nächste Seite →“ öffnet die dritte Aufgabe.
 
 #### III1c – Die Kunst der Gestaltung: Eure Weihnachtskarte
 
@@ -240,6 +252,8 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 > Nun seid ihr selbst die Künstler. Gestaltet gemeinsam eine Weihnachtskarte, die euch beiden gefällt. Verwendet mindestens drei verschiedene Stempelmotive, zwei Stempelfarben und ein ausgestanztes Papiermotiv. Alles Weitere entscheidet ihr selbst.
 
 **Freie Gestaltung:** Kein Muster und keine Bewertung der Schönheit. Gemeinsame Stempelwerkzeuge wiederverwenden. Zusätzliche Motive: Tannenbaum, Herz, kleines Rentier, Geschenk. Papier-Stanzmotive: Stern, Tannenbaum, Herz, Schneeflocke, Rahmen. Drei Kartonfarben (Creme, Bordeaux, Grün), zwei Schleifen (rot/gold) und optional drei kurze auswählbare Schriftzüge („Frohe Weihnachten“, „Ein Fest für zwei“, „Weihnachtszauber“), als gerenderter Text, keine Rastergrafik. Elemente lassen sich verschieben, drehen, löschen, nach vorne/hinten setzen; Größenänderung über drei feste Größen. Keine zusätzliche freie Texteingabe nötig.
+
+**Werkzeuge auf dem Tisch:** Acht Holzstempel in der Kiste, vier Stempelkissen und drei Wortstempel links; rechts drei Kartonbögen (antippen wechselt die Kartonfarbe), eine Schale mit fünf goldenen Stanzmotiven und zwei Schleifen (rot, gold). Stanzmotive und Schleifen werden ohne Stempelkissen direkt aufgelegt (kurzes Einblenden). Wortstempel brauchen wie Holzstempel ein Kissen. Größe über den blauen Griff am ausgewählten Element, Ebenen im Untermenü. Die Mindestbedingungen stehen als Checkliste im Musterbuch; „Karte gemeinsam vollenden“ steht darunter und wird erst aktiv, wenn sie erfüllt sind.
 
 **Prüfung:** Anzahl unterschiedlicher vorhandener Stempeltypen ≥3, Anzahl unterschiedlicher tatsächlich verwendeter Stempelfarben ≥2, mindestens ein vorhandenes Stanzmotiv. Nur Elemente innerhalb des Kartenbereichs zählen; gelöschte Elemente zählen nicht. Kartonfarbe und Schleifen zählen nicht als Stempelfarbe. Überlappungen zulässig. Keine Motivposition oder Farbwahl vorgeschrieben. Dezente Aufgabencheckliste aktualisiert sich live, kein Punktestand. „Karte vollenden“ wird erst aktiv, wenn Bedingungen erfüllt; vorher verständlicher Hinweis auf fehlende Elemente.
 **Kooperation:** Textimpuls „Eine Person beginnt mit dem Hintergrund und den ersten Motiven. Die andere ergänzt die Karte. Entscheidet zusammen, wann sie fertig ist.“ Kein erzwungener Rollenwechsel oder starre Zugfolge.
@@ -251,7 +265,7 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 - Vorhandener Hintergrund referenz-papierwerkstatt: wiederverwenden, große freie Arbeitsfläche; kein Neurender erforderlich.
 - Wiederverwendbare transparente Werkzeuge: Holzstempel-Griff, geöffnetes Stempelkissen, Papierbogen, Schere/Stanze als Dekoration, Musterbuch, Schatulle, Wachssiegel, Papierschlüssel. Stempel-/Stanzmotive als SVG aus zentralem Katalog. Keine fertig eingebrannten Lösungsbilder generieren.
 - Vordergrundperspektive der Geräte an vorhandene Werkstatt anpassen. Masken der zweiten Aufgabe ausschließlich programmatisch erzeugen; keine generierten Rasterbilder für logische Aussparungen verwenden.
-- Test: korrekt gestempelter Kranz löst aus; falsche Farbe, falscher Zweigwinkel, fehlender oder zusätzlicher Abdruck werden erkannt. Bei großzügiger Toleranz ist eine korrekte Lösung auf iPad möglich.
+- Test: Kranz mit vier grünen Zweigen, vier roten Beeren und einem goldenen Stern löst unabhängig von Lage, Drehung und Zusatzabdrücken aus; fehlendes Motiv oder falsche Farbe eines Pflichtmotivs wird erkannt und konkret benannt.
 - Test: alle vier B-Rotationen prüfen; exakt eine ergibt das Sollmotiv. Nach Anheben einer Lage darf keine Lösung freigegeben werden.
 - Test: freie Karte akzeptiert beliebige kreative Gestaltung mit den drei Mindestbedingungen; Löschen eines erforderlichen Elements deaktiviert Abschluss wieder.
 - Test: Touch ohne Drag möglich; Rückgängig, Neuladen und Hinweisfunktion funktionieren in jeder Teilaufgabe; Wiederaufnahme verliert keine Karte. Schlüssel nur einmal vergeben; Rückkehr zur Werkstatt erlaubt Betrachten der Karte.

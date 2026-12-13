@@ -24,7 +24,7 @@ Gestaltungsziel: Zwei Erwachsene sollen auf dem iPad im Querformat ein liebevoll
 - .nojekyll und relative Pfade für GitHub Pages; manuelle Aktivierung beschrieben in README.md.
 - ASSETS.md und TESTPLAN.md mit aktuellem Inventar, Austauschverträgen und konkreter Abnahme.
 - III-Einstieg: dritte Nuss mit Öffnungsanimation, begehbares Dorf, gespeicherte Position, Gebäude-/Hinderniskollision und direkte Ortsauswahl. Verbindliche Layoutvorlage und Bildvertrag unter docs/.
-- III1a: neun toleranzgeprüfte Kranzabdrücke mit eindeutiger Zuordnung, Tap/Drag, Drehung und Hinweis-Schablone.
+- III1a: neun toleranzgeprüfte Kranzabdrücke mit eindeutiger Zuordnung, Tap/Drag, Drehung und Hinweis-Schablone. *(Abgelöst durch die Basteltisch-Überarbeitung: nur noch Motivzählung.)*
 - III1b: originale 5×5-Masken, transparente Löcher, echte geometrische Überlagerung, genau eine passende B-Drehung.
 - III1c: frei gestaltete Karte mit Stempeln, Stanzmotiven, Schleifen, Schriftzügen, drei Größen, Ebenen und rein formaler Mindestprüfung.
 - Dokumenthistorie pro Arbeit, bestätigter Teilreset, lokale Karte im Journal, Schatullenanimation und einmaliger Papierschlüssel. Kirche nach Aufnahme zugänglich; dort endet Phase 3A.
@@ -130,3 +130,16 @@ PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bil
 ## Nachtrag · Bedienkomfort und Einstellungen
 
 Vollbildknopf mit browserabhängigem Rückweg und Safari-/Home-Bildschirm-Hinweis; dynamische, weiterhin unbeschnittene Bildfläche. Sichtbarer bestätigter Neustart in den Einstellungen, gemeinsamer Reset auch für Gastgeber. Nur Spielfortschritt neu, persönliche Angaben und allgemeine Einstellungen bleiben. Quellen-Menü entfernt, Dokumentation/Lizenzen und HymnKey-Musikabschluss erhalten. 55 Tests bestehen; tatsächlicher Chrome-Vollbildwechsel, Abbrechen/Neustart und erhaltende Speicherung geprüft. Reale iPad-Safari-Abnahme weiterhin offen. Phase 3C beginnt weiterhin erst nach gestalterischer Abnahme.
+
+## Überarbeitung · Papierwerkstatt als Basteltisch (Branch werkstatt-basteltisch)
+
+Anlass: Praktischer Spieltest. Die Werkstatt wirkte trotz funktionierender Mechanik wie ein Grafikprogramm (Textschaltflächen, verschachtelte Scrollbereiche, Richtungstasten, strenge Toleranzen).
+
+- **Basteltisch:** Ein einziger Arbeitsplatz auf der Arbeitstisch-Nahansicht. Stempelkiste mit gemalten Holzstempeln (Motivetikett je Stempel), vier Stempelkissen in echter Tintenfarbe, Papier in der Mitte, aufgeschlagenes Musterbuch rechts. Im iPad-Querformat alles gleichzeitig sichtbar, kein Scrollen. Hochformat gestapelt.
+- **Stempeln:** Stempel → Kissen → Papier, kurze Andruckanimation, Abdruck sofort sichtbar. Werkzeug und Farbe bleiben aktiv; beliebig viele Abdrücke. Abdrücke direkt auswählen, mit dem Finger verschieben, am goldenen Griff drehen, über ✕ entfernen, auf der Karte über den Größengriff skalieren. Bisherige Tasten nur noch im optionalen Untermenü „Weitere Bedienung“.
+- **Kranz vereinfacht:** Erfolg bei mindestens vier grünen Zweigen, vier roten Beerengruppen und einem goldenen Stern; Lage, Drehung und Zusatzschmuck frei. Automatische Erkennung und Meldung „Wunderschön! Euer Weihnachtskranz ist vollendet.“ Bestehende Spielstände mit vollendetem Kranz bleiben gültig.
+- **Papierlagen:** Ausgeschnittene Bögen mit Rand und Fasertextur neben einer Goldfolie; antippen legt auf bzw. hebt ab, goldener Drehgriff an der grünen Lage. Maskenprüfung unverändert, automatische Erkennung.
+- **Freie Karte:** gleiche Werkzeuge plus Wortstempel, sichtbare Kartonbögen, Schale mit gestanzten Goldmotiven und Schleifen. Checkliste im Musterbuch, „Karte gemeinsam vollenden“ darunter. Keine ästhetische Bewertung.
+- **Materialien:** ASSETS.md enthält den [Basteltisch-Materialvertrag](ASSETS.md#basteltisch-materialvertrag) für optionale Stempelkiste, Wortstempel, Motivstanzer, Motivschale, Kartonbögen, Papierstruktur, Schleifen und Goldfolie. Sie greifen automatisch, sobald sie im Asset-Manifest stehen.
+- Unverändert: Speicherformat (Schema 4), Rückgängig/Wiederholen/Teilreset, Gastgeberfreigaben, Belohnung, Papierschlüssel, Kirchenfreigabe, übrige Rätsel. 56 Tests bestehen.
+- **Offen:** persönlicher Spieltest der neuen Werkstatt und realer iPad-Safari-Lauf; danach Merge in main und Pages-Prüfung. **Phase 3C beginnt weiterhin erst nach der Abnahme.**

@@ -36,7 +36,7 @@ export function workshopAction(s,a){
  case 'w.reset':commit(blankDocument(task));break;
  case 'w.check':{
   const d=h.present,m=task==='wreath'?wreathMatch(d.elements):null;
-  if(task==='wreath'&&!m.ok)return fail(m.matched+' von 9 Abdrücken passen. Prüft auch, ob zusätzliche Abdrücke auf dem Papier liegen.');
+  if(task==='wreath'&&!m.ok)return fail('Dem Kranz fehlen noch: '+m.parts.filter(p=>p.have<p.count).map(p=>(p.count-p.have)+' '+p.label).join(', ')+'.');
   if(task==='layers'&&!layersCorrect(d))return fail('Die gemeinsamen Aussparungen zeigen noch nicht den Schlüssel aus dem Musterbuch.');
   if(task==='card'&&!cardCorrect(d.elements))return fail('Die Karte braucht drei verschiedene Stempelmotive, zwei Stempelfarben und ein Stanzmotiv innerhalb der Karte.');
   add(w.done,task);h.past=[];h.future=[];
