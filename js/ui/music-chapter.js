@@ -1,3 +1,4 @@
+import {mount as mountMachine} from '../mechanics/machine.js';
 import {CAROLS,ORGAN_SYMBOLS,ORGAN_LOCK,BELLS,TRACKS,TARGET_MATRIX,MUSIC_CREDIT,CHURCH_LETTER,MACHINE_LETTER,BELL_SEQUENCES} from '../../data/music.js';
 import {mountCarols,mountMemory,mountBells} from '../mechanics/church-music.js';
 import {mountSequencer} from '../mechanics/sequencer.js';
@@ -58,7 +59,7 @@ export function createMusicChapter({getState,dispatch,scene,render,mechanic,serv
    return {destroy(){services.stop();}};
   });
  }
- function cooperation(){if(!getState().flags.includes('cooperationOpen'))return notify('Findet zuerst den Rhythmus der vier Stimmen.');openDialog('BEDIENUNG NUR ZU ZWEIT',root=>{paragraph(root,'Die Kooperationsmaschine ist bereit für euch beide. Die gemeinsame Prüfung ist in dieser Spielversion noch nicht verfügbar.');button('Im Maschinenhaus bleiben',()=>scene('machine'),root);credit(root);});}
+ function cooperation(){if(!getState().flags.includes('cooperationOpen'))return notify('Findet zuerst den Rhythmus der vier Stimmen.');render();mechanic('Die Mensch-Maschine',mountMachine,{setContext,onHall:()=>scene('hall')});}
  function pairs(root){const list=document.createElement('div');list.className='music-pairs';for(const song of CAROLS){const p=document.createElement('p');p.innerHTML=musicSymbol(song.symbol);p.append(document.createTextNode(song.symbolLabel+' = '+song.digit+' · '+song.title));list.append(p);}root.append(list);}
  function credit(root){const p=paragraph(root,MUSIC_CREDIT);p.classList.add('muted');const a=document.createElement('a');a.href='https://hymnkey.com/de';a.target='_blank';a.rel='noopener';a.textContent='HymnKey';root.append(a);}
  return {

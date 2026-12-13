@@ -4,6 +4,8 @@ import {CONTENT_VERSION} from '../../data/game.js';
 import {freshVillage,freshWorkshop,validWorkshop} from './workshop.js';
 import {freshMusic,validMusic} from './music.js';
 import {MUSIC_HINTS} from '../../data/music.js';
+import {freshMachine,validMachine} from './machine.js';
+import {MACHINE_HINTS} from '../../data/machine.js';
 export const KEY='drei-nuesse.save.v1';
 // Validation + injectable storage adapted from Spurenleser js/save.js (292d668).
 const ids=(a,allowed)=>Array.isArray(a)&&a.length<=100&&new Set(a).size===a.length&&a.every(x=>allowed.includes(x));
@@ -11,9 +13,9 @@ const record=r=>r&&Number.isInteger(r.attempt)&&r.attempt>0&&ids(r.left,[1,2,3,4
 export function valid(s){
  try{
  if(!s||!['exterior','hall','study','village','workshop','church','machine',...C2_SCENES].includes(s.scene)||![0,1,2,3].includes(s.chapter))return false;
- if(!ids(s.flags,['letterRead','studyOpen','drawerOpen','clearingOpen','ballroomOpen','guardianKnown','churchOpen','machineOpen','cooperationOpen'])||!ids(s.solved,['balance','cipher','safe','wardrobe','aim','investigation','fairytale',...Object.keys(MUSIC_HINTS)])||!ids(s.inventory,['studyKey','starCoin','seal1','seal2','crossbowToken','invitation','paperKey','machineKey'])||!ids(s.clues,['letter','coin','message','seal','seal2']))return false;
+ if(!ids(s.flags,['letterRead','studyOpen','drawerOpen','clearingOpen','ballroomOpen','guardianKnown','churchOpen','machineOpen','cooperationOpen'])||!ids(s.solved,['balance','cipher','safe','wardrobe','aim','investigation','fairytale','machine',...Object.keys(MUSIC_HINTS)])||!ids(s.inventory,['studyKey','starCoin','seal1','seal2','crossbowToken','invitation','paperKey','machineKey','seal3'])||!ids(s.clues,['letter','coin','message','seal','seal2']))return false;
  if(s.nuts.length!==3||!['closed','open'].includes(s.nuts[0])||!['locked','available','open'].includes(s.nuts[1])||!['locked','available','open'].includes(s.nuts[2]))return false;
- if(!ids(s.seals.earned,['seal1','seal2'])||!ids(s.seals.inserted,['seal1','seal2'])||s.seals.inserted.some(x=>!s.seals.earned.includes(x)))return false;
+ if(!ids(s.seals.earned,['seal1','seal2','seal3'])||!ids(s.seals.inserted,['seal1','seal2','seal3'])||s.seals.inserted.some(x=>!s.seals.earned.includes(x)))return false;
  if(s.scene==='study'&&!s.flags.includes('studyOpen'))return false;
  if(s.solved.includes('cipher')&&!s.flags.includes('drawerOpen'))return false;
  if(s.flags.includes('drawerOpen')&&!s.solved.includes('balance'))return false;
@@ -24,8 +26,8 @@ export function valid(s){
  if(!Array.isArray(s.journal)||s.journal.length>10000||!s.journal.every(record))return false;
  if(s.lock.length!==4||!s.lock.every(x=>Number.isInteger(x)&&x>=0&&x<4))return false;
  if(typeof s.cipher.text!=='string'||s.cipher.text.length>200||!s.cipher.mapping||Array.isArray(s.cipher.mapping)||!Object.entries(s.cipher.mapping).every(([k,v])=>/^[A-Z]$/.test(k)&&/^([A-Z]|)$/.test(v)))return false;
- if(!s.hints||!Object.entries(s.hints).every(([k,v])=>['prologue','balance','cipher','photo','safe','wardrobe','aim','investigation','creativity','fairytale','village','wreath','layers','card',...Object.keys(MUSIC_HINTS)].includes(k)&&Number.isInteger(v)&&v>=0&&v<=3))return false;
- if(!validChapter2(s)||!validWorkshop(s)||!validMusic(s))return false;
+ if(!s.hints||!Object.entries(s.hints).every(([k,v])=>['prologue','balance','cipher','photo','safe','wardrobe','aim','investigation','creativity','fairytale','village','wreath','layers','card',...Object.keys(MUSIC_HINTS),...Object.keys(MACHINE_HINTS)].includes(k)&&Number.isInteger(v)&&v>=0&&v<=3))return false;
+ if(!validChapter2(s)||!validWorkshop(s)||!validMusic(s)||!validMachine(s))return false;
  return typeof s.settings.muted==='boolean'&&typeof s.settings.reducedMotion==='boolean'&&Number.isFinite(s.settings.volume)&&s.settings.volume>=0&&s.settings.volume<=1&&typeof s.finale.completed==='boolean';
  }catch{return false;}
 }
@@ -72,13 +74,16 @@ export function migrateEnvelope(e){
  if(e.schemaVersion===4&&e.contentVersion==='phase3b-1'){
   // Dropdown wardrobe (selected/completed rounds) -> logic puzzle (garments per nut).
   // Finished transformations stay finished; every completed old round fills its own nut.
-  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;
+  e=structuredClone(e);e.contentVersion='phase3b-2';
   const w=e.state?.chapter2?.wardrobe;
   if(w&&!Array.isArray(w.nuts)){
    const nuts=emptyNuts();
    for(const r of Array.isArray(w.completed)?w.completed:[])if([0,1,2].includes(r))nuts[r]=[r,r,r];
    e.state.chapter2.wardrobe={nuts:e.state.solved?.includes('wardrobe')?structuredClone(WARDROBE_SOLUTION):nuts};
   }
+ }
+ if(e.schemaVersion===4&&e.contentVersion==='phase3b-2'){
+  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;e.state.machine=freshMachine();
  }
  return e;
 }

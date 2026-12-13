@@ -56,6 +56,7 @@ export function renderScene(root,state,activate,selected=null){
  if((spot.id==='drawer'&&state.flags.includes('drawerOpen'))||(spot.id==='safe'&&state.solved.includes('safe')))b.classList.add('unlocked');
  }
  for(const route of ROUTES[state.scene]||[]){
+  if(route.requires&&!state.seals.earned.includes(route.requires))continue;
   const b=button('',()=>activate(route.action),stage,'world-route');b.dataset.hotspot='route-'+route.action;
   b.style.cssText='left:'+route.x+'%;top:min('+route.y+'%,calc(100% - 52px))';
   b.innerHTML='<svg viewBox="0 0 48 32" aria-hidden="true"><path d="'+(route.back?'M44 16H5m13-12L5 16l13 12':'M4 16h39M30 4l13 12-13 12')+'"/></svg><span></span>';

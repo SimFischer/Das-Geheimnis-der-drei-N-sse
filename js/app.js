@@ -15,6 +15,7 @@ import {WORKSHOP_HINTS,TASKS} from '../data/workshop.js';
 import {createChapter3} from './ui/chapter3.js';
 import {mountVillage} from './ui/village.js';
 import {MUSIC_HINTS} from '../data/music.js';
+import {MACHINE_HINTS} from '../data/machine.js';
 import {createMusicChapter} from './ui/music-chapter.js';
 import {bindAudioLifecycle} from './core/audio.js';
 import {materialArt,assetOr,decorateMaterials} from './ui/materials.js';
@@ -139,10 +140,10 @@ function activate(id){
  if(id==='photo')return showPhoto();
  if(id==='safe')return showSafe();
  if(id==='chest'){
-  if(['seal1','seal2'].includes(selectedItem)){dispatch({type:'insert',id:selectedItem});selectedItem=null;render();services.tone(392);return notify('Das Siegel rastet ein. Eine goldene Linie erwacht.');}
+  if(['seal1','seal2','seal3'].includes(selectedItem)){dispatch({type:'insert',id:selectedItem});selectedItem=null;render();services.tone(392);return notify('Das Siegel rastet ein. Eine goldene Linie erwacht.');}
   return openDialog('Drei Vertiefungen im Holz',root=>{
    paragraph(root,'Die Kiste hat drei Siegelplätze. '+state.seals.inserted.length+' von 3 sind belegt. Verdiente Siegel könnt ihr in der Tasche auswählen und hier einsetzen.');
-   for(const id of ['seal1','seal2'])if(state.seals.earned.includes(id)&&!state.seals.inserted.includes(id))button('Siegel '+(id==='seal1'?'I':'II')+' einsetzen',()=>{dispatch({type:'insert',id});closeDialog();render();services.tone();},root);
+   for(const id of ['seal1','seal2','seal3'])if(state.seals.earned.includes(id)&&!state.seals.inserted.includes(id))button('Siegel '+({seal1:'I',seal2:'II',seal3:'III'})[id]+' einsetzen',()=>{dispatch({type:'insert',id});closeDialog();render();services.tone();},root);
   });
  }
 }
@@ -168,14 +169,14 @@ function journal(){
 }
 function hints(){
  const id=context,level=state.hints[id]||0;
- const hintsFor={...HINTS,...C2_HINTS,...WORKSHOP_HINTS,...MUSIC_HINTS};
+ const hintsFor={...HINTS,...C2_HINTS,...WORKSHOP_HINTS,...MUSIC_HINTS,...MACHINE_HINTS};
  openDialog('Die Laterne · '+({prologue:'Prolog',balance:'Waage',cipher:'Geheimschrift',photo:'Fotospur',safe:'Tresor',wardrobe:'Verwandlungen',aim:'Meisterschützin',investigation:'Maskenball',creativity:'Geschichte',fairytale:'Märchentruhe',village:'Winterdorf',carols:'Weihnachtsweisen',memory:'Musikalisches Memory',organ:'Orgel',bells:'Glocken',sequencer:'Musikmaschine',...Object.fromEntries(Object.entries(TASKS).map(([id,t])=>[id,t[0]]))}[id]),root=>{
   paragraph(root,'Hinweise sind freiwillig. Ihr könnt jederzeit selbst weiterdenken.');
   for(let i=0;i<level;i++)paragraph(root,(i+1)+'. '+hintsFor[id][i]);
   if(level<3)button(level?'Nächsten Hinweis zeigen':'Sanften Hinweis zeigen',()=>{dispatch({type:'hint',id});hints();},root);
   if(level===3){
    if(id==='photo')button('Umschlagkarten anzeigen',()=>openDialog('Die Tresorkarten',b=>paragraph(b,CARDS)),root);
-   else if(!C2_HINTS[id]&&!WORKSHOP_HINTS[id]&&!MUSIC_HINTS[id])button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
+   else if(!C2_HINTS[id]&&!WORKSHOP_HINTS[id]&&!MUSIC_HINTS[id]&&!MACHINE_HINTS[id])button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
    else paragraph(root,'Bei Bedarf kann Simon die Station im Gastgebermodus freigeben.');
   }
  });

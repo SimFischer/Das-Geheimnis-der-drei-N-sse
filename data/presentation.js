@@ -9,7 +9,7 @@ export const ROUTES={
  village:[{label:'Weihnachtshalle',action:'hall',x:3,y:91,back:true}],
  workshop:[{label:'Winterdorf',action:'village',x:3,y:88,back:true}],
  church:[{label:'Winterdorf',action:'village',x:3,y:88,back:true}],
- machine:[{label:'Winterdorf',action:'village',x:3,y:88,back:true}]
+ machine:[{label:'Winterdorf',action:'village',x:3,y:88,back:true},{label:'Weihnachtshalle',action:'hall',x:78,y:88,requires:'seal3'}]
 };
 export function guidance(state,selected=null){
  if(selected==='studyKey'&&state.scene==='hall')return {text:'Schlüssel in der Hand · Tippt auf den Weg zum Arbeitszimmer.',spot:'route-studyDoor'};
