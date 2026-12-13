@@ -1,4 +1,6 @@
 export const AVAILABLE_ASSETS = [
+  "assets/characters/dorf-figur.png",
+  "assets/scenes/winterdorf.webp",
   "assets/characters/gast-eule-enttarnt.png",
   "assets/characters/gast-eule.png",
   "assets/characters/gast-fuchs.png",
