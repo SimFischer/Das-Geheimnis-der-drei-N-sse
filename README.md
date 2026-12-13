@@ -16,7 +16,7 @@ Dann http://127.0.0.1:4189 öffnen. Alternativ einen beliebigen statischen Webse
 npm test
 ~~~
 
-GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind relativ; keine Buildstufe erforderlich. Eine .nojekyll-Datei ist vorhanden. Die Pages-Aktivierung benötigt die unten beschriebenen Repository-Einstellungen; sie wurde mit den verfügbaren Werkzeugen nicht aktiviert.
+GitHub Pages liefert dieses Verzeichnis direkt aus. Alle Spielpfade sind relativ; keine Buildstufe erforderlich. Eine .nojekyll-Datei ist vorhanden. Die öffentliche Version wurde am 13.12.2026 nach Behebung des unten beschriebenen Startfehlers direkt im Browser geprüft.
 
 ## Enthalten
 
@@ -46,11 +46,11 @@ Aufnahmen laden erst nach Antippen einer Hörprobe. Es spielt immer nur eine Auf
 
 **Hörprüfung noch offen:** Dateistruktur, Laufzeiten und unveränderte Bytes aller zehn Dateien wurden geprüft. Verlässliche Hörprüfung der musikalischen Einstiegspunkte war hier nicht möglich. Gemäß PUZZLES.md v0.6 starten die bis zu 25 Sekunden langen Hörproben deshalb bei 0; „Ganz anhören“ erlaubt die vollständige Aufnahme inklusive Vorspiel. [docs/AUDIO-REVIEW.md](docs/AUDIO-REVIEW.md) enthält den Prüfstand und die Schritte für die spätere Auswahl geeigneter Startpunkte.
 
-## GitHub Pages veröffentlichen
+## Öffentliche Version und GitHub Pages
 
-Vorgesehener öffentlicher Spiellink: https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/
+Öffentlicher Spiellink: https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/
 
-Aktivierungsstatus: vorbereitet, noch nicht als live bestätigt. Der verbundene GitHub-Connector stellt keine administrative Pages-Methode bereit; die lokale GitHub-CLI ist nicht angemeldet. Es wurde deshalb keine zusätzliche Anmeldung angefordert.
+Status: aktiv. Der öffentliche Spielstart mit Herrenhaus, Eingang, Brief und Inventar wurde geprüft. Die folgenden Schritte beschreiben die Konfiguration für eine erneute Einrichtung; eine zusätzliche Aktivierung ist derzeit nicht nötig.
 
 1. Im Repository Settings → Pages öffnen.
 2. Unter Build and deployment als Source „Deploy from a branch“ wählen.
@@ -59,6 +59,16 @@ Aktivierungsstatus: vorbereitet, noch nicht als live bestätigt. Der verbundene 
 5. Bei 404 Deploymentstatus kontrollieren und exakt den Repository-Unterpfad benutzen.
 
 Dies entspricht der [GitHub-Anleitung zur Veröffentlichungsquelle](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Die statische App benötigt keinen Build und keine Secrets. .nojekyll verhindert eine unnötige Jekyll-Verarbeitung.
+
+Vor jedem Release zusätzlich zu `npm test` im Git-Checkout ausführen:
+
+~~~sh
+npm run check:publish
+~~~
+
+Dieser Check benutzt die tatsächlich versionierten Dateipfade (`git ls-files`), verfolgt statische und wörtliche dynamische Modulimporte ab index.html und prüft das Asset-Manifest samt exakter Groß-/Kleinschreibung. Eine nur lokal vorhandene, unversionierte Datei lässt die Prüfung fehlschlagen. Bei API-Checkouts ohne .git lässt sich der tatsächliche Git-Dateibaum als JSON-Liste über `node scripts/check-publish.mjs --files-json <datei>` prüfen. Anschließend den erfolgreichen Pages-Deploymentlauf und den öffentlichen Spielstart kontrollieren.
+
+Der Startfehler vom 13.12.2026 wurde durch die im Repository fehlende Datei js/mechanics/paper-rules.js verursacht: 404 brach den gesamten Modulgraphen ab, noch bevor die Anwendung ihre Szene oder Menüaktionen aufbauen konnte. Das Modul ist ergänzt. Eine separate Bootstrap-Datei ohne statische Imports fängt jetzt Lade- und Initialisierungsfehler ab und zeigt eine verständliche Meldung mit Wiederholen-Knopf. Schon das HTML enthält einen Lade-/Neuladehinweis für den Fall, dass auch der Bootstrap nicht geladen werden kann. Spielstände werden dabei nicht gelöscht.
 
 ## Vorbereiten und spielen
 
@@ -109,7 +119,7 @@ Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REU
 
 ## Validierung
 
-40 automatisierte Tests bestanden. Alle bisherigen 26 bleiben erhalten; der vollständige Zustandspfad ist bis zur Kooperationsfreigabe erweitert. Neu: zehn Lied-/Dateizuordnungen, alle 25 Memory-Kombinationen, eindeutiger Orgelcode, drei Glockenfolgen, alle 32 einzelnen Sequencerfehler, Original-Synthese, Audio-Stop/Neustart/Tab-Verlust, Schema-3-Migration und Wiederaufnahme. Siehe TESTPLAN.md für genaue Grenzen.
+44 automatisierte Tests bestanden. Alle bisherigen 40 bleiben erhalten; zusätzlich sind erfolgreicher Bootstrap, Fehler-/Timeoutanzeige, Wiederholung und Erkennung fehlender versionierter Module geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
 
 Im Browser bei 1024×768: Kirche vom Phase-3A-Spielstand bis zur Kooperationsfreigabe durchgespielt, einschließlich falschem Memory-Paar und Reload, allen fünf Paaren, Glocken-Checkpoint, Bearbeitung/Speicherung der Matrix, Solo/Referenz und Zurückweisen eines zusätzlichen Schalters. Audiodienst zusätzlich mit kontrollierter Uhr und simulierten Tab-/Fokuswechseln geprüft. Reale Safari-Hör-/Gerätetests bleiben erforderlich.
 

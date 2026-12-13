@@ -45,7 +45,7 @@ Die endgültigen Gästeillustrationen wurden nach ihrem parallelen Upload eingeb
 
 ## Vor Veröffentlichung
 
-- [ ] GitHub Pages aktivieren; Build/Deployment erfolgreich und Spiellink erreichbar.
+- [x] GitHub Pages aktiv; erfolgreiche Veröffentlichung und öffentlich erreichbarer Spiellink beim Start-Hotfix direkt geprüft.
 - [ ] Frischen Browserstand auf dem öffentlichen Repository-Unterpfad spielen; relative Pfade inklusive PNG/WebP prüfen.
 - [ ] Reale Umschlagkarten und lokalen Truhencode abgleichen.
 - [ ] Fotohinweis auf dem tatsächlichen iPad lokal hinterlegen; kein privater Inhalt im Repository.
@@ -157,3 +157,22 @@ Der eingebettete Browser wechselt beim Öffnen einer Hintergrund-Testtab nicht z
 - [ ] Komplett stummer Spielweg mit Textindizien, Glockenfolge und visueller Solo-Referenzhilfe auf dem Zielgerät.
 - [ ] Fingerbedienung aller Matrixfelder und Walzen, große Schrift, Safari-Leisten, Split View und Hochformat. Reduzierte Bewegung: Erfolg verständlich ohne Zugfahrt/Glockenschwingen.
 - [ ] GitHub-Pages-Unterpfad und bedarfsgeladene MP3s nach tatsächlicher Veröffentlichung prüfen. Keine Aussagen über bestandene Safari-/Produktionsabnahme aus dem lokalen Chromium-Lauf ableiten.
+
+## Öffentlicher Start-Hotfix · 13.12.2026
+
+Fehler direkt auf https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/ reproduziert: nur Hintergrund/Titel/Menü, keine Szene. Netzwerkdiagnose zeigte genau einen fehlgeschlagenen Modulabruf: js/mechanics/paper-rules.js, HTTP 404 mit HTML-Fehlerseite. Der erste veröffentlichte Phase-3B-Stand f11d60b enthielt diese lokal vorhandene Datei nicht. Der Import wird schon von Zustand/Speichervalidierung und Werkstatt benötigt; deshalb wurde app.js nicht ausgewertet.
+
+| Prüfung | Ergebnis |
+|---|---|
+| JavaScript / Modulgraph | Fehlende Datei war die Ursache, keine neue Spiellogik nötig. Hotfix 67ecc0836e807c6dca5e6657ca9087a287a4d9a1 ergänzt das unveränderte Modul. |
+| Relative Pfade / Großschreibung | Alle erreichbaren Modulpfade bleiben im Repository-Unterpfad. Neuer Veröffentlichungscheck vergleicht exakte Pfade mit dem Git-Bestand statt nur lokalen Dateien. |
+| HTTP / MIME | Übrige Module im öffentlichen Browser mit 200/application-javascript geladen; fehlendes Modul zunächst 404/text-html. Nach Korrektur kein weiterer fehlgeschlagener Modulabruf beim Start. |
+| Asset-Manifest | Alle darin genannten Pfade im tatsächlichen Repository-Bestand vorhanden. Keine Bilddatei oder Manifest-Zuordnung für den Hotfix geändert. |
+| Speicher / Migration | Bestehende Migrationstests und gesamter Spielweg weiterhin erfolgreich. Ursache trat vor Auswertung der Speicherverwaltung auf; kein Spielstand gelöscht oder zurückgesetzt. |
+| Tatsächliches Deployment | GitHub-Lauf „pages build and deployment“ für 67ecc0836e807c6dca5e6657ca9087a287a4d9a1 erfolgreich. Danach ausdrücklich die öffentliche Adresse neu geladen und bedient. |
+| Öffentliche Bedienung | Erststart zeigte Herrenhaus und Eingang. Eingang → Halle → Brief lesen → erste Nuss → Arbeitszimmerschlüssel im Inventar erfolgreich. |
+| Fehleranzeige | Bootstrap ohne statische Imports fängt Modul-/Initialisierungsfehler ab. Verständliche Meldung, technische Details und Neuladen ohne Speicherlöschung. HTML-Ladehinweis auch ohne funktionierenden Bootstrap. |
+
+`npm test`: **44/44 bestanden**, alle bisherigen 40 erhalten. Neue Regressionen: erfolgreicher Szenenaufbau vor Freigabe der Menüknöpfe; fehlendes Modul/Initialisierungsfehler; Timeout mit späterer Erholung; Veröffentlichungscheck erkennt fehlende oder falsch geschriebene Modul- und Manifestpfade auch bei vorhandener lokaler Datei. Veröffentlichungscheck auf dem vorgesehenen Git-Dateibaum: 38 Module vollständig.
+
+Die Hörprüfung und realen iPad-Safari-Tests aus Phase 3B bleiben separat offen. Dieser Hotfix ändert weder Audio-/Rätselparameter noch das Spielstandschema.

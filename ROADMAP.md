@@ -34,7 +34,7 @@ Stand 13.12.2026 · Phase 3B.
 ## Noch vor dem Geschenkabend
 
 1. Verbleibende Rasterobjekte gemäß ASSETS.md integrieren: Ankleidefigur/Kleidung, Märchentruhe und Werkstattobjekte. Dorf und Spielfigur sind aktiv. Kiste, Nüsse und Tresor als Gesamtbilder aktiv; separate Öffnungslayer noch ausrichten.
-2. GitHub Pages im Repository aktivieren und den tatsächlichen öffentlichen Link prüfen. Der verfügbare Connector kann die Pages-Einstellungen nicht setzen; die lokale CLI hat keine Anmeldung.
+2. GitHub Pages ist aktiv und der öffentliche Start geprüft. Nach jedem Release versionierte Importe/Manifest mit check:publish und anschließend tatsächlichen Pages-Deploymentstand sowie Spielstart kontrollieren.
 3. Echten iPad-Safari-Lauf durchführen: Finger-Drag, Scroll-/Pointer-Abbruch, Browserleisten, Audio nach Rückkehr und Speicherausfall.
 4. Probelauf mit zwei Erwachsenen und realen Umschlägen. Persönlichen Fotohinweis und Truhencode nur lokal auf dem Spielgerät konfigurieren.
 5. Zehn HymnKey-Aufnahmen tatsächlich hörprüfen, geeignete Einstiegspunkte und Klangbalance auf dem Spielgerät bestätigen. Bis dahin ausdrücklich der Fallback ab Dateianfang mit Vollwiedergabe; siehe docs/AUDIO-REVIEW.md.
@@ -49,3 +49,9 @@ Stand 13.12.2026 · Phase 3B.
 - Hörabnahme der gelieferten Originalaufnahmen, realer Safari-Lauf und vollständiger Spieleabend-Test.
 
 PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bilder und Planungsdateien werden vor jedem Commit gegen den aktuellen Branch abgeglichen. Keine Force-Pushes, keine Änderungen an den vier Quellrepositories.
+
+## Öffentlicher Startfehler · behoben am 13.12.2026
+
+- Fehlendes paper-rules.js ins Repository aufgenommen; dadurch lädt die vollständige Modulabhängigkeit auch auf GitHub Pages.
+- Importfreier Bootstrap mit sichtbarer Fehler-/Neuladeanzeige und HTML-Fallback statt leerem Bildschirm.
+- 44 Tests sowie Veröffentlichungskontrolle anhand tatsächlich versionierter Pfade. Öffentlicher Herrenhaus-/Prologstart erfolgreich geprüft; keine Spielmechanik oder Speicherstruktur geändert.
