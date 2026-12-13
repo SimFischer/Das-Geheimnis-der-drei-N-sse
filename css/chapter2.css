@@ -48,3 +48,86 @@ blockquote{font-size:21px;border-left:3px solid #d0ac68;margin:20px 0;padding:12
 @keyframes nut-light{50%{filter:drop-shadow(0 0 8px #f4cb70)}}
 @media(max-width:700px){.scene-heading{align-items:flex-start;gap:5px}.scene-heading h1{font-size:16px}.scene-nav{flex-wrap:wrap;justify-content:end}.scene-nav button{font-size:12px;min-height:36px;padding:4px 8px}.creative-dice{grid-template-columns:1fr}.prompt-value{min-height:0}.wardrobe-layout{grid-template-columns:28% 1fr;gap:12px}.outfit-preview svg{height:250px}.outfit-preview{min-height:0}.hotspot-label{font-size:11px}.guest-portrait{width:95px;height:160px}.stage{width:100%}header nav button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.stage .nut.available{animation:none}}
+
+/* II1 · Kleiderkammer: Logikrätsel mit Schrank, Brief und drei Haselnüssen */
+dialog:has(.dress-room),dialog:has(.transform-stage){width:min(1180px,97vw);padding:12px 16px}
+dialog:has(.dress-room) .dialog-head,dialog:has(.transform-stage) .dialog-head{padding-bottom:6px;margin-bottom:8px}
+dialog:has(.dress-room) .dialog-notice,dialog:has(.transform-stage) .dialog-notice{display:none}
+.dress-room{--room-h:min(600px,calc(var(--play-height,100svh)*.92 - 112px));--closet:min(var(--room-h),58vw);position:relative;display:grid;grid-template-columns:var(--closet) minmax(0,1fr);gap:14px;align-items:stretch;border-radius:16px;padding:6px;background:radial-gradient(ellipse at 28% 40%,#f4d79a55,transparent 60%),linear-gradient(160deg,#5a3a26,#2f1d14);box-shadow:inset 0 0 40px #0008}
+.closet{position:relative;width:var(--closet);height:var(--closet);align-self:center;touch-action:none}
+.closet-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 14px 18px #0009)}
+.closet-fallback{background:linear-gradient(#8a5530,#5d361c);border-radius:12px;inset:10% 18%}
+.closet-row{position:absolute;left:27%;width:46%;display:flex;justify-content:space-evenly;gap:2px}
+.closet-shelf{top:19.5%;height:13.4%;align-items:flex-end}
+.closet-rail{top:36.4%;height:34.5%;align-items:flex-start}
+.closet-floor{top:73.5%;height:10%;align-items:flex-end}
+.dress-room .garment{position:relative;min-width:48px;min-height:48px;height:100%;padding:0 2px;border:0;border-radius:10px;background:transparent;display:flex;align-items:flex-end;justify-content:center;touch-action:none;transition:transform .18s,filter .18s}
+.dress-room .garment:hover{background:transparent}
+.dress-room .garment img{display:block;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #0007);pointer-events:none}
+.closet-rail .garment{align-items:flex-start;height:96%;margin-inline:-12px}
+.closet-rail .garment img{height:100%;width:auto;max-width:none}
+.closet-rail .garment::before{content:"";position:absolute;top:-3px;left:50%;width:18px;height:10px;margin-left:-9px;border:2px solid #c9a24f;border-bottom:0;border-radius:10px 10px 0 0}
+.closet-shelf .garment img{max-width:calc(var(--closet)*.15)}
+.closet-floor .garment img{max-width:calc(var(--closet)*.145);max-height:100%}
+.dress-room .garment.taken{opacity:0;pointer-events:none}
+.dress-room .garment.selected,.nut-slot.filled.selected{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 0 10px #ffdb7d) drop-shadow(0 0 3px #fff3c4);z-index:3}
+.dress-room .garment:focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
+.lifting{opacity:.35}
+.garment-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg);filter:drop-shadow(0 12px 14px #000a) drop-shadow(0 0 8px #ffd77a)}
+.garment-ghost img,.garment-ghost svg{width:100%;height:100%;object-fit:contain}
+.garment-fallback svg{width:44px;height:44px;color:#f2d995}
+.dress-side{display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-width:0}
+.dress-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:0}
+.letter-button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;min-height:48px;background:transparent;border:0;color:#f7dfaa;font-family:Georgia,serif;font-size:14px;transform:rotate(-4deg)}
+.letter-button:hover{background:transparent;transform:rotate(-2deg) scale(1.04)}
+.letter-button img{width:clamp(96px,12vw,150px);filter:drop-shadow(0 6px 8px #0009)}
+.dress-figure{height:clamp(140px,calc(var(--room-h)*.3),210px);aspect-ratio:2/3;background:radial-gradient(ellipse at 50% 70%,#ffe2a344,transparent 65%)}
+.dress-figure .raster-outfit{height:100%;width:auto;max-height:none}
+.nut-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:start}
+.nut-col{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;padding:6px;border-radius:14px;background:linear-gradient(#3d2617ee,#24160ddd);border:1px solid #b08a45;box-shadow:inset 0 1px 0 #f5d89155,0 6px 14px #0006;transition:box-shadow .2s,border-color .2s}
+.dress-room.carrying .nut-col{border-color:#f0c86a;box-shadow:inset 0 0 0 1px #f0c86a66,0 0 16px #f0c86a55}
+.nut-col.drop-hover,.closet.drop-hover .closet-art{box-shadow:0 0 0 3px #ffe19a,0 0 24px #ffd77a;filter:drop-shadow(0 0 16px #ffd77a)}
+.nut-head{position:relative;display:flex;justify-content:center;align-items:center;height:52px}
+.nut-art img,.nut-art svg{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 3px #000a)}
+.nut-numeral{position:absolute;right:4px;top:4px;min-width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#f9e2a4,#b88a34);color:#3c2410;font:700 15px Georgia,serif;box-shadow:0 2px 4px #0008}
+.dress-room .nut-slot{position:relative;display:grid;place-items:center;min-height:52px;padding:4px;border:1.5px dashed #c9a2578c;border-radius:10px;background:#00000033;color:#e8cf95;touch-action:none}
+.dress-room .nut-slot:hover{background:#ffffff14}
+.nut-slot.slot-1{min-height:clamp(96px,calc(var(--room-h)*.2),130px)}
+.nut-slot.filled{border-style:solid;border-color:#d8b46a;background:radial-gradient(ellipse at 50% 45%,#fff3d6,#e3c995 75%,#c9a56a);box-shadow:inset 0 0 10px #7a521f66}
+.nut-slot img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #000a)}
+.nut-slot.slot-0 img,.nut-slot.slot-2 img{max-height:46px}
+.nut-slot.slot-1 img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.slot-icon svg{width:30px;height:22px;opacity:.65}.slot-1 .slot-icon svg{height:40px}
+.slot-label{font-size:11px;letter-spacing:.04em;opacity:.8}
+.dress-footer{display:grid;gap:6px}
+.dress-status{margin:0;min-height:42px;font-style:italic;padding:8px 12px;border-radius:10px;background:#fff3dae6;color:#4a301d;font-family:Georgia,serif;font-size:15px;line-height:1.3}
+.dress-actions{display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-end}.dress-actions button{padding:8px 14px;white-space:nowrap}
+.dress-actions .quiet-button{background:#f3e2bf;color:#5a3b22;border-color:#b69a67}
+.spell-button{box-shadow:0 0 0 2px #f2cf79,0 0 18px #ffd77a99;animation:spell-call 2.4s ease-in-out infinite}
+@keyframes spell-call{50%{box-shadow:0 0 0 2px #f2cf79,0 0 30px #ffd77acc}}
+body[data-reduced=true] .spell-button{animation:none}
+.letter-sheet{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;border-radius:16px;background:#1d120bb8}
+.letter-sheet[hidden]{display:none}
+.clue-letter{max-width:600px;max-height:100%;overflow:auto;padding:24px 30px;border-radius:6px;background:radial-gradient(ellipse at 30% 20%,#fffaf0,#f1dfb8 70%,#e2c896);color:#3d2716;font-family:Georgia,'Times New Roman',serif;box-shadow:0 18px 50px #000b,inset 0 0 40px #b78d4f55;transform:rotate(-.6deg)}
+.letter-intro{font-style:italic;font-size:17px;line-height:1.45;margin:0 0 12px}
+.clue-letter ol{margin:0 0 14px;padding-left:24px;font-size:16px;line-height:1.45}.clue-letter li{margin:4px 0}
+.letter-close{display:block;margin-left:auto}
+.transform-stage{position:relative;height:var(--room-h,560px);--room-h:min(600px,calc(var(--play-height,100svh)*.92 - 112px));display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:6px;padding:12px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#4b3a6b,#1b1730 60%,#0d0b18);color:#fbe7b5}
+.stage-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff5 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#ffe7a466 1px,transparent 2px) 0 0/120px 120px;opacity:.7}
+.stage-nuts{position:relative;display:flex;gap:clamp(30px,8vw,110px)}
+.stage-nut{position:relative;display:grid;justify-items:center;opacity:.6;transition:opacity .4s}
+.stage-nut.awake{opacity:1}
+.stage-nut img,.stage-nut svg{width:72px;height:72px;object-fit:contain}
+.stage-nut span{font:700 16px Georgia,serif;color:#f1d38b}
+.stage-figure{position:relative;height:100%;min-height:0;aspect-ratio:2/3}
+.stage-dress,.stage-dress .raster-outfit{height:100%;width:100%;max-height:none}
+.gold-veil{position:absolute;inset:-12% -30%;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#fffbe8 0,#ffe3a0cc 22%,#f5c55a55 45%,transparent 70%);mix-blend-mode:screen}
+.stage-spark{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffbe8,#ffd77acc 35%,transparent 70%);box-shadow:0 0 30px 10px #ffd77a88;opacity:0}
+.stage-caption{margin:0;min-height:1.4em;font:400 clamp(22px,3vw,32px) Georgia,serif;letter-spacing:.08em;text-shadow:0 0 18px #ffd77a99}
+.stage-actions{display:flex;gap:10px;min-height:48px}
+.stage-actions .quiet-button{background:#ffffff1a;color:#fbe7b5;border-color:#fbe7b555}
+@media (max-width:759px),(orientation:portrait) and (max-width:900px){
+ .dress-room{--closet:min(92vw,470px);grid-template-columns:minmax(0,1fr);justify-items:center}
+ .dress-side{width:100%}
+ .transform-stage{--room-h:min(560px,calc(var(--play-height,100svh) - 180px))}
+}

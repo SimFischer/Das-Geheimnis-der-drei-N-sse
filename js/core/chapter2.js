@@ -1,4 +1,4 @@
-import {freshChapter2,GUESTS,PROMPTS,C2_SCENES,prove,targetLayout,shotTarget} from '../../data/chapter2.js';
+import {freshChapter2,GUESTS,PROMPTS,C2_SCENES,prove,targetLayout,shotTarget,WARDROBE_SOLUTION,WARDROBE_WRONG,emptyNuts,wardrobeSolved,wardrobeFull} from '../../data/chapter2.js';
 const add=(a,x)=>{if(!a.includes(x))a.push(x);};
 export function finishChapter2(s,id){
  if(s.solved.includes(id))return;
@@ -25,22 +25,30 @@ export function chapter2Action(s,a,config={}){
   s.nuts[1]='open';
   const stages=['wardrobe','aim','investigation','fairytale'];
   if(!stages.includes(a.id))return fail('Unbekannte Freigabe.');
-  for(const id of stages){if(id==='wardrobe')c.wardrobe.completed=[0,1,2];if(id==='aim')c.aim.round=3;finishChapter2(s,id);if(id===a.id)break;}
+  for(const id of stages){if(id==='wardrobe')c.wardrobe.nuts=structuredClone(WARDROBE_SOLUTION);if(id==='aim')c.aim.round=3;finishChapter2(s,id);if(id===a.id)break;}
   return {ok:true};
  }
  if(!a.type.startsWith('c2.'))return null;
  if(s.nuts[1]!=='open')return fail('Dieses Kapitel ist noch geschlossen.');
  switch(a.type){
- case 'c2.clothing':
-  if(![0,1,2].includes(a.slot)||![0,1,2].includes(a.value))return fail('Ungültiges Kleidungsstück.');
-  if(s.solved.includes('wardrobe'))return fail('Alle Gewänder sind vollständig.');
-  c.wardrobe.selected[a.slot]=a.value;break;
+ case 'c2.place':{
+  // Move one garment (kind+value) into a nut (0-2) or back into the wardrobe (-1).
+  // An occupant of the target place swaps to the garment's former nut, or returns to the wardrobe.
+  if(![0,1,2].includes(a.kind)||![0,1,2].includes(a.value)||![-1,0,1,2].includes(a.nut))return fail('Ungültiges Kleidungsstück.');
+  if(s.solved.includes('wardrobe'))return fail('Die drei Verwandlungen sind bereits geschehen.');
+  const nuts=c.wardrobe.nuts,from=nuts.findIndex(n=>n[a.kind]===a.value);
+  if(from===a.nut)break;
+  if(from>=0)nuts[from][a.kind]=-1;
+  if(a.nut>=0){const other=nuts[a.nut][a.kind];if(other>=0&&from>=0)nuts[from][a.kind]=other;nuts[a.nut][a.kind]=a.value;}
+  break;}
+ case 'c2.unpack':
+  if(s.solved.includes('wardrobe'))return fail('Die drei Verwandlungen sind bereits geschehen.');
+  c.wardrobe.nuts=emptyNuts();break;
  case 'c2.transform':{
   if(s.solved.includes('wardrobe'))break;
-  const round=c.wardrobe.completed.length;
-  if(!c.wardrobe.selected.every(v=>v===round))return fail('Dieses Gewand passt noch nicht ganz zum Anlass.');
-  add(c.wardrobe.completed,round);
-  if(c.wardrobe.completed.length===3)finishChapter2(s,'wardrobe');break;}
+  if(!wardrobeFull(c.wardrobe.nuts))return fail('Legt zuerst alle neun Kleidungsstücke in die Nüsse.');
+  if(!wardrobeSolved(c.wardrobe.nuts))return fail(WARDROBE_WRONG);
+  finishChapter2(s,'wardrobe');break;}
  case 'c2.marker':
   if(!Number.isFinite(a.x)||!Number.isFinite(a.y))return fail('Ungültige Zielposition.');
   c.aim.marker={x:Math.max(0,Math.min(1000,a.x)),y:Math.max(0,Math.min(600,a.y))};break;

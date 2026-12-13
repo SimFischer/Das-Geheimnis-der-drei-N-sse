@@ -23,7 +23,7 @@ export function renderScene(root,state,activate,selected=null){
  for(const spot of scene.spots){
  if(spot.staging){
   let path,artHTML,definition=spot;
-  if(spot.id==='costumeFigure')artHTML=outfit(state.chapter2.wardrobe.selected);
+  if(spot.id==='costumeFigure')artHTML=outfit(state.solved.includes('wardrobe')?[2,2,2]:null);
   else if(spot.staging.actor){const guest=GUESTS.find(g=>'guest-'+g.id===spot.id);path=guestPath(guest,state.solved.includes('investigation'));}
   if(spot.id==='fairytale')artHTML=materialArt('fairytale',{open:state.solved.includes('fairytale')});
   if(spot.id==='safe')artHTML=materialArt('safe',{open:state.solved.includes('safe')});
@@ -39,7 +39,7 @@ export function renderScene(root,state,activate,selected=null){
  let path=objectFiles[spot.art],fallback=objectArt(spot.art);
  if(spot.art==='bells')fallback='<div class="world-bells">'+BELLS.map(b=>bellArt(b)).join('')+'</div>';
  if(spot.art==='nut')path='assets/objects/haselnuss-'+(state.nuts[Number(spot.id.at(-1))-1]==='open'?'offen':'geschlossen')+'.png';
- if(spot.art==='figure')fallback=outfit(state.chapter2.wardrobe.selected);
+ if(spot.art==='figure')fallback=outfit(state.solved.includes('wardrobe')?[2,2,2]:null);
  if(spot.art==='guest'){const g=GUESTS.find(g=>'guest-'+g.id===spot.id);const revealed=g.id==='D'&&state.solved.includes('investigation');path=guestPath(g,revealed);fallback=figureArt(g.color,!revealed,g.slug);}
  b.innerHTML=path&&AVAILABLE_ASSETS.includes(path)?'<img alt="" src="'+path+'">':fallback;
  if(spot.id==='chest')b.innerHTML='<div class="chest-art">'+materialArt('christmas')+[1,2,3].map(i=>'<span style="left:'+(28+(i-1)*23)+'%" class="seal-slot '+(state.seals.inserted.includes('seal'+i)?'filled':'')+'">'+i+'</span>').join('')+'</div>';

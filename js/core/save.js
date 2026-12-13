@@ -1,5 +1,5 @@
 import {fresh, VERSION} from './state.js';
-import {freshChapter2,GUESTS,C2_SCENES} from '../../data/chapter2.js';
+import {freshChapter2,GUESTS,C2_SCENES,WARDROBE_SOLUTION,emptyNuts,wardrobeSolved} from '../../data/chapter2.js';
 import {CONTENT_VERSION} from '../../data/game.js';
 import {freshVillage,freshWorkshop,validWorkshop} from './workshop.js';
 import {freshMusic,validMusic} from './music.js';
@@ -34,8 +34,10 @@ export function validChapter2(s){
  const c=s.chapter2;
  if(!c||!c.wardrobe||!c.aim||!c.investigation||!c.creativity)return false;
  const ints=(a,n,max)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=max);
- if(!ints(c.wardrobe.selected,3,2)||!ids(c.wardrobe.completed,[0,1,2])||c.wardrobe.completed.some((v,i)=>v!==i))return false;
- if(s.solved.includes('wardrobe')!==(c.wardrobe.completed.length===3))return false;
+ const nuts=c.wardrobe.nuts;
+ if(!Array.isArray(nuts)||nuts.length!==3||!nuts.every(n=>Array.isArray(n)&&n.length===3&&n.every(v=>[-1,0,1,2].includes(v))))return false;
+ if(![0,1,2].every(k=>{const used=nuts.map(n=>n[k]).filter(v=>v>=0);return new Set(used).size===used.length;}))return false;
+ if(s.solved.includes('wardrobe')&&!wardrobeSolved(nuts))return false;
  if(!Number.isInteger(c.aim.round)||c.aim.round<0||c.aim.round>3||!ids(c.aim.hits,['fixed','pendulum','left','middle','right']))return false;
  const roundIds=[['fixed'],['pendulum'],['left','middle','right'],[]][c.aim.round];
  if(c.aim.hits.some(id=>!roundIds.includes(id))||!Number.isInteger(c.aim.misses)||c.aim.misses<0||!['normal','slow','still'].includes(c.aim.motion))return false;
@@ -65,7 +67,18 @@ export function migrateEnvelope(e){
   e.state.village=freshVillage();e.state.workshop=freshWorkshop();
  }
  if(e.schemaVersion===3&&e.contentVersion==='phase3a-1'){
-  e=structuredClone(e);e.schemaVersion=VERSION;e.contentVersion=CONTENT_VERSION;e.state.music=freshMusic();
+  e=structuredClone(e);e.schemaVersion=4;e.contentVersion='phase3b-1';e.state.music=freshMusic();
+ }
+ if(e.schemaVersion===4&&e.contentVersion==='phase3b-1'){
+  // Dropdown wardrobe (selected/completed rounds) -> logic puzzle (garments per nut).
+  // Finished transformations stay finished; every completed old round fills its own nut.
+  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;
+  const w=e.state?.chapter2?.wardrobe;
+  if(w&&!Array.isArray(w.nuts)){
+   const nuts=emptyNuts();
+   for(const r of Array.isArray(w.completed)?w.completed:[])if([0,1,2].includes(r))nuts[r]=[r,r,r];
+   e.state.chapter2.wardrobe={nuts:e.state.solved?.includes('wardrobe')?structuredClone(WARDROBE_SOLUTION):nuts};
+  }
  }
  return e;
 }

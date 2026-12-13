@@ -267,7 +267,7 @@ Dies ist die Prüfliste für die spätere Überarbeitungsphase, keine Behauptung
 | I1 Waage | Verbindliches neues Rasterset oben; keine weitere schematische Gesamtwaage als endgültige Grafik. | Massen, Münz-IDs, Nummern, Stern, Wägungszahl und Ergebnisprotokoll. |
 | I2/I3 Geheimschrift / Fotospur | Vorhandene Briefillustration und passende Papier-/Rahmenmaterialien nutzen; Schublade als Gegenstand inszenieren. Keine privaten Familienfotos als Repository-Asset. | Gemeinsame Pigpen-Glyphen, Zuordnung, lesbarer Klartext und lokal konfigurierter Fotohinweis. |
 | I4 Tresor | Vorhandenen Korpus, Tür und Griff ausrichten und als glaubwürdige Öffnung integrieren; sterilen Ersatzkasten im Erfolgsdialog ersetzen. | Walzen, vier logische Zeichen, Prüfung und Siegelvergabe. |
-| II1 Verwandlungen | Gelieferte Grundfigur und neun Kleidungs-Layer gemeinsam montieren; Konturen, Körperdeckung, Fußlinie und Licht prüfen. Auswahl als Teil der Kleiderkammer gestalten. | Slots, gewählte Teile, Anlasshinweise und Prüfung aller Kombinationen. |
+| II1 Verwandlungen | **Logikrätsel umgesetzt:** geöffneter Kleiderschrank, Brief, Grundfigur, drei Haselnüsse, Vorschaugrafiken aus den Kleidungslayern (siehe [Kleiderkammer-Materialvertrag](#kleiderkammer-materialvertrag)). | Slots, gewählte Teile, Anlasshinweise und Prüfung aller Kombinationen. |
 | II2 Meisterschützin | Zielscheiben auf Materialwirkung prüfen: Holzträger/Rand bei Bedarf handgemalt, vorhandene Einladung nutzen. Erst nach Sichtprüfung neuen Rasterbedarf festlegen. | Ringe, Zielzone, Marker, Bewegung, tatsächliche Trefferprüfung und Trefferzustände. |
 | II3 Maskenball | Vorhandene sieben Figuren erhalten; Fundstücke, Dialograhmen und Notizbuch als zusammengehörige Papier-/Spielweltansichten gestalten. | Aussagen, Sprecher, Belege und logische Beweisprüfung. |
 | II4 Kreativitätsvorgaben | Die drei Generatoren auf passende Gehäuse-/Papiermaterialien prüfen; keine fremdartigen Formularkästen. Neue Rahmen erst nach gestalterischer Abnahme spezifizieren. | Zufallsvorgaben, Text, einmaliges Neuwürfeln und reale Kreativität ohne Bewertung. |
@@ -283,6 +283,27 @@ Bei einer Neubearbeitung immer Dateipfad, Format, Leinwand, Alpha, Perspektive, 
 
 <a id="basteltisch-materialvertrag"></a>
 
+<a id="kleiderkammer-materialvertrag"></a>
+## Kleiderkammer · Logikrätsel-Materialvertrag (II1)
+
+Verwendet ausschließlich vorhandene Illustrationen; keine Originaldatei verändert.
+
+| Verwendung | Datei | Einbindung |
+|---|---|---|
+| Geöffneter Schrank | assets/objects/kleiderschrank-offen.png (1800×1800, Alpha) | quadratisch in voller Höhe; Innenraum gemessen: Seitenwände 26,5–73,5 %, oberer Boden bis 33 %, Stange 37 %, mittlerer Boden 72 %, unterer Boden 84 %. Kopfschmuck 19,5–33 %, Gewänder 36,4–71 %, Schuhe 73,5–83,5 %. Seit dieser Überarbeitung im Asset-Manifest. |
+| Grundfigur | assets/characters/ankleidefigur.png | im Raum allein (schlichte Grundkleidung); Verwandlung legt die unveränderten 1024×1536-Layer darüber. |
+| Kleidungslayer | assets/costumes/*.png (9 × 1024×1536) | **unverändert** für Figur und Verwandlungsanimation. |
+| Vorschaugrafiken | assets/costumes/vorschau/*.png (9 Dateien, neu) | aus den Layern erzeugt: Alpha-Begrenzung + 12 px Rand. Kopfschmuck 2× hochskaliert (261–276 px breit), Gewänder auf 540 px Höhe verkleinert, Schuhpaare enger zusammengesetzt (384 bzw. 460 px breit, 2×). Nur Schrank und Nussplätze. |
+| Haselnüsse | assets/objects/haselnuss-geschlossen.png, haselnuss-offen.png | Nussköpfe I–III; während der Verwandlung geschlossen → offen. |
+| Brief | assets/objects/brief-versiegelt.png | antippbarer Umschlag; der Brieftext ist HTML auf CSS-Papier. |
+
+Optional, nicht nötig für die Funktion (greifen erst nach Manifest-Eintrag und Codeanpassung):
+
+| Datei | Größe | Anforderungen |
+|---|---|---|
+| assets/costumes/vorschau/*-hd.png | je ≥ 2× Anzeigegröße | eigens gemalte Schrankansichten (Gewänder auf Bügel, Kopfschmuck liegend, Schuhpaar nebeneinander), transparent, gleiche Beleuchtung von links oben; besonders für den kleinen silbernen Haarschmuck. |
+| assets/objects/brief-offen.png | 1400×1000 | aufgefaltetes Briefpapier mit gebrochenem Siegel, leere Schreibfläche ≥ 70 % für HTML-Text, Alpha. |
+| assets/objects/haselnuss-schale-leuchtend.png | 512×512 | geöffnete Nuss mit warmem Innenlicht für den Verwandlungsmoment, Alpha. |
 ## Papierwerkstatt · Basteltisch-Materialvertrag
 
 Die überarbeitete Werkstatt (siehe PUZZLES.md III1) zeigt alle Werkzeuge als Gegenstände auf einem Tisch. Sie verwendet ausschließlich bereits vorhandene Illustrationen; fehlende Materialien sind vorerst CSS/SVG. Keine Originaldatei wurde verändert, beschnitten oder umgefärbt. Zuschnitt, Färbung und Etiketten geschehen nur zur Laufzeit per CSS.

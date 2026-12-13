@@ -151,3 +151,14 @@ Anlass: Praktischer Spieltest. Die Werkstatt wirkte trotz funktionierender Mecha
 - Unverändert: Speicherformat (Schema 4), Rückgängig/Wiederholen/Teilreset, Gastgeberfreigaben, Belohnung, Papierschlüssel, Kirchenfreigabe, übrige Rätsel. 56 Tests bestehen.
 - Persönlicher Spieltest der neuen Werkstatt bestanden (Rückmeldung: „ist super so“); in main übernommen, gemeinsam mit der Raumkorrektur 58 Tests erfolgreich.
 - **Offen:** realer iPad-Safari-Lauf (Finger-Drag, Drehgriff). **Phase 3C beginnt weiterhin erst nach der Gesamtabnahme.**
+
+## Überarbeitung · Kapitel II1 als Logikrätsel
+
+Anlass: Praktischer Spieltest. Die Dropdown-Ankleide mit vorausgewählten Stücken und verräterischen Namen war nur eine Klickaufgabe.
+
+- **Kleiderkammer-Nahansicht:** geöffneter Kleiderschrank mit neun einzeln greifbaren Stücken (aus den Layern erzeugte Vorschaugrafiken), versiegelter Brief mit sieben Hinweisen, Aschenbrödel in Grundkleidung, drei Haselnüsse I–III mit je drei Plätzen. Im iPad-Querformat ohne Scrollen.
+- **Bedienung:** Ziehen oder Antippen; Stücke zwischen Nüssen tauschen, in den Schrank zurücklegen, alles zurücklegen. Keine Sofortbewertung, neutrale Namen, Teilfortschritt gespeichert, Touchziele ≥ 48 px.
+- **Prüfung:** „Den Zauber lösen“ erst bei neun verteilten Stücken; falsche Ordnung bleibt erhalten. Test: genau eine der 216 vollständigen Zuordnungen erfüllt die Hinweise.
+- **Erfolg:** Nüsse öffnen sich nacheinander, goldenes Licht verwandelt Aschenbrödel in Jägerin, Ballgast und Braut; überspringbar und wiederholbar. Danach unverändert Schatulle und Waldlichtung.
+- **Speicherstand:** Inhaltsversion `phase3b-2`; Dropdown-Stände werden migriert, vollendete Verwandlungen bleiben vollendet.
+- 61 Tests bestehen. **Offen:** persönlicher Spieltest der Kleiderkammer und Finger-Drag auf realem iPad-Safari. **Phase 3C bleibt zurückgestellt.**

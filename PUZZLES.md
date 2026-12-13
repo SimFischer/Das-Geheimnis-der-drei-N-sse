@@ -90,19 +90,32 @@ Die Hinweise ersetzen im Notfall auch verlorene Umschlagkarten (Gastgebermodus z
 Zielzeit 12–18 Minuten (Entwurf). Zweite Nuss öffnet das Schlossportal; Schlossaußenansicht führt in Kleiderkammer. Abfolge: Verwandlungen → Waldlichtung → Einladung → Maskenball → Kreativität → Märchentruhe → Siegel II. Die Geschichte ist eine eigenständige Märchenvariation, kein Nacherzählen des Films.
 
 ### II1 – Die drei Verwandlungen
-**Spieltext:** „Drei Nüsse, drei Gewänder. Doch die Kleider der geheimnisvollen Reiterin sind durcheinandergeraten. Findet für jede Verwandlung das passende Gewand.“
-Drei aufeinanderfolgende Ankleideszenen mit identischer neutraler Grundfigur, gleicher Pose und Perspektive. Je Szene drei Slots: Kopfbedeckung/Haarschmuck, Gewand, Schuhwerk. Kleidungsoptionen bleiben auswählbar; keine sofortige Richtig/Falsch-Anzeige, Prüfung erst bei „Verwandlung vollenden“.
-- Jagd: gefiederte Jagdkappe, braungrünes Jagdgewand mit Hose, hohe Lederstiefel.
-- Ball: silberner Haarschmuck, festliches rosé-silbernes Ballkleid, verzierte Ballschuhe.
-- Hochzeit: Brautschleier, weißes Brautgewand, helle Brautschuhe.
-Die Zuordnungen sind illustrative Spielentscheidungen, keine Prüfung exakter Filmkostüme. Drei kleine gereimte bzw. bildliche Hinweise im Raum machen die Lösung auch ohne Filmwissen möglich:
-1. „Durch Schnee und Wald führt mich mein Pferd; ein warmes Kleid ist Goldes wert.“
-2. „Im Kerzenschein der Tanz beginnt, wo seidne Stoffe kostbar sind.“
-3. „Wenn zwei sich endlich wiederfinden, soll heller Schleier sie verbinden.“
-Passende Gewänder werden auf der Figur sichtbar (SVG/PNG-Schichten, alternativ vollständige Zustandsbilder plus Auswahlvorschau). Jede abgeschlossene Verwandlung erhält ein Nusssymbol. Falsche Kombination: „Dieses Gewand passt noch nicht ganz zum Anlass.“ Hinweise: Anlass beachten → unpassende Schuhart ausschließen → vollständige Kombination zeigen.
-**Erfolg:** Schatulle öffnet sich und enthüllt ein kleines märchenhaftes Armbrustsymbol; dieses führt zur Waldlichtung.
-**Assets:** Eine Grundfigur, neun zusammenpassende Kleidungs-/Accessoire-Elemente oder drei vollständige Kostümzustände; Schatulle; Symbol. Keine exakten Filmstills oder Schauspielerporträts.
+**Mechanik:** Logikrätsel (ersetzt seit 13.12.2026 die Dropdown-Ankleide). Neun Kleidungsstücke müssen den drei Haselnüssen zugeordnet werden; jede Nuss enthält genau einen Kopfschmuck, ein Gewand und ein Paar Schuhe.
 
+**Präsentation:** Nahansicht der Kleiderkammer. Links der geöffnete Kleiderschrank (`kleiderschrank-offen.png`): Kopfschmuck auf dem oberen Boden, Gewänder an der Stange, Schuhe auf dem unteren Boden, innerhalb jeder Art bewusst ungeordnet. Rechts ein versiegelter Brief zum Untersuchen, Aschenbrödel in schlichter Grundkleidung (`ankleidefigur.png` ohne Kleidungslayer) und darunter drei Haselnüsse, von links nach rechts mit I, II und III beschriftet. Jede Nuss hat drei erkennbare Plätze: Kopfschmuck, Gewand, Schuhe. Keine Dropdowns, keine Formularfelder.
+
+**Neutrale Bezeichnungen** (kein Anlass im Namen): Federkappe, silberner Haarschmuck, Schleier · braungrünes Gewand, rosafarbenes Gewand, weißes Gewand · hohe Lederstiefel, verzierte Schuhe, helle Schuhe. Der Name erscheint beim Auswählen in der Statuszeile und als Bedienhilfe-Label.
+
+**Brief:** „Drei Nüsse bargen einst drei Gewänder. Doch ein Zauber hat ihren Inhalt durcheinandergebracht. Findet die ursprüngliche Ordnung, damit die drei Verwandlungen erneut geschehen können.“
+1. Jede Nuss enthält einen Kopfschmuck, ein Gewand und ein Paar Schuhe.
+2. Die Federkappe gehört zu den hohen Lederstiefeln.
+3. Der silberne Haarschmuck gehört zu den verzierten Schuhen.
+4. In der zweiten Nuss befinden sich weder die Federkappe noch der Schleier.
+5. Die Federkappe gehört in eine frühere Nuss als der Schleier.
+6. Das braungrüne Gewand gehört zu den hohen Lederstiefeln.
+7. Das weiße Gewand befindet sich nicht in der ersten oder zweiten Nuss.
+
+**Lösung:** Nuss I: jagd-kopf, jagd-gewand, jagd-schuhe · Nuss II: ball-kopf, ball-gewand, ball-schuhe · Nuss III: hochzeit-kopf, hochzeit-gewand, hochzeit-schuhe. Herleitung: (4) lässt für Nuss II nur den Haarschmuck → (5) Federkappe I, Schleier III → (2) Stiefel I, (3) verzierte Schuhe II, helle Schuhe III → (6) braungrünes Gewand I, (7) weißes Gewand III, rosafarbenes II. Ein Test prüft alle 6³ = 216 vollständigen Zuordnungen wörtlich gegen die sieben Hinweise: genau eine erfüllt sie.
+
+**Interaktion:** Ziehen (Finger/Maus) eines Stücks auf eine Nuss oder Antippen des Stücks und dann der Nuss; das Stück landet automatisch auf dem Platz seiner Art. Platzierte Stücke lassen sich antippen/ziehen und in eine andere Nuss (Tausch mit dem dortigen Stück) oder zurück in den Schrank legen. „Alles zurücklegen“ mit Bestätigung. Jedes Stück existiert nur einmal. Keine sofortige Richtig-/Falsch-Rückmeldung; Teilfortschritt wird nach jeder Änderung gespeichert. Touchziele ≥ 48 × 48 CSS px; Tastatur über normale Schaltflächen.
+
+**Prüfung:** „Den Zauber lösen“ erscheint erst, wenn alle neun Stücke verteilt sind. Falsch: „Noch schlummert der Zauber in den Nüssen. Prüft die Hinweise erneut.“, die Anordnung bleibt erhalten.
+
+**Hinweise (Laterne):** Brief öffnen und mit Nuss II beginnen → Haarschmuck in II, daraus Federkappe I/Schleier III, Paaren folgen → vollständige Lösung.
+
+**Erfolg:** Die drei Nüsse öffnen sich nacheinander (`haselnuss-geschlossen/offen.png`); goldenes Licht fliegt zu Aschenbrödel und verwandelt sie mit den vorhandenen Kleidungslayern zur Jägerin, zum Ballgast und zur Braut. Überspringbar, reduzierte Bewegung verkürzt sie. Danach wie bisher Schatulle mit Armbrustsymbol und Freischaltung der Waldlichtung. Nach dem Lösen kann die Verwandlung in der Kleiderkammer erneut angesehen werden.
+
+**Migration:** Spielstände bis `phase3b-1` (Dropdown) werden zu `phase3b-2`: vollendete Verwandlungen bleiben vollendet (Lösung eingetragen); einzelne bereits abgeschlossene Runden füllen ihre Nuss.
 ### II2 – Die Meisterschützin
 **Spieltext:** „Die Einladung zum Ball liegt hinter einem alten Zauber. Trefft die drei Ziele, damit er sich löst.“
 Stilisiertes digitales Zielspiel auf winterlicher Waldlichtung, ausschließlich unbelebte Holz-Zielscheiben. Kein realistischer Waffensimulator. Ein sichtbarer Zielmarker wird per Finger verschoben; separate Taste „Schießen“ oder Loslassen nach aktivem Ziehen löst eine kurze dekorative Fluganimation aus. Trefferprüfung allein über Überlappung Zielmarker/Zielzone zum Auslösezeitpunkt. Keine Ballistik, kein Wind, keine realistischen Waffendaten.

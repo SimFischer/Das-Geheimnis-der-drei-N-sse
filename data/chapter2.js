@@ -61,17 +61,40 @@ export const EVIDENCE={
  wardrobe:'Die Hüterin der zweiten Nuss hinterlegte einen Mantel unter einer Marke mit Eiskristall.',
  terrace:'Die Hüterin trat erst nach dem Glockenschlag auf die Terrasse.'
 };
+// Neutral names only: none of them reveals the occasion. Index = Kleidungsart (Kopf, Gewand, Schuhe), value = Bildsatz (0 jagd, 1 ball, 2 hochzeit).
 export const CLOTHES=[
- ['gefiederte Jagdkappe','silberner Haarschmuck','Brautschleier'],
- ['braungrünes Jagdgewand mit Hose','rosé-silbernes Ballkleid','weißes Brautgewand'],
- ['hohe Lederstiefel','verzierte Ballschuhe','helle Brautschuhe']
+ ['Federkappe','silberner Haarschmuck','Schleier'],
+ ['braungrünes Gewand','rosafarbenes Gewand','weißes Gewand'],
+ ['hohe Lederstiefel','verzierte Schuhe','helle Schuhe']
 ];
-export const OCCASIONS=['Jagd','Ball','Hochzeit'];
-export const RHYMES=[
- 'Durch Schnee und Wald führt mich mein Pferd; ein warmes Kleid ist Goldes wert.',
- 'Im Kerzenschein der Tanz beginnt, wo seidne Stoffe kostbar sind.',
- 'Wenn zwei sich endlich wiederfinden, soll heller Schleier sie verbinden.'
+export const CLOTHING_KINDS=['Kopfschmuck','Gewand','Schuhe'];
+export const NUT_NAMES=['I','II','III'];
+// Display order inside the open wardrobe, deliberately shuffled within each kind.
+export const WARDROBE_ORDER=[[1,2,0],[2,0,1],[0,2,1]];
+export const WARDROBE_LETTER='Drei Nüsse bargen einst drei Gewänder. Doch ein Zauber hat ihren Inhalt durcheinandergebracht. Findet die ursprüngliche Ordnung, damit die drei Verwandlungen erneut geschehen können.';
+export const WARDROBE_CLUES=[
+ 'Jede Nuss enthält einen Kopfschmuck, ein Gewand und ein Paar Schuhe.',
+ 'Die Federkappe gehört zu den hohen Lederstiefeln.',
+ 'Der silberne Haarschmuck gehört zu den verzierten Schuhen.',
+ 'In der zweiten Nuss befinden sich weder die Federkappe noch der Schleier.',
+ 'Die Federkappe gehört in eine frühere Nuss als der Schleier.',
+ 'Das braungrüne Gewand gehört zu den hohen Lederstiefeln.',
+ 'Das weiße Gewand befindet sich nicht in der ersten oder zweiten Nuss.'
 ];
+export const WARDROBE_WRONG='Noch schlummert der Zauber in den Nüssen. Prüft die Hinweise erneut.';
+export const TRANSFORMATIONS=['Die Jägerin','Der Ballgast','Die Braut'];
+export const emptyNuts=()=>[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]];
+export const WARDROBE_SOLUTION=[[0,0,0],[1,1,1],[2,2,2]];
+// nuts[n][kind] = value. The seven letter clues, evaluated literally on a complete arrangement.
+export function wardrobeClues(nuts){
+ const where=(kind,value)=>nuts.findIndex(n=>n[kind]===value);
+ const together=(a,b)=>where(...a)===where(...b);
+ const cap=[0,0],veil=[0,2],silver=[0,1],boots=[2,0],fancy=[2,1],green=[1,0],white=[1,2];
+ const complete=[0,1,2].every(k=>[0,1,2].every(v=>where(k,v)>=0))&&nuts.every(n=>n.every(v=>v>=0));
+ return complete&&together(cap,boots)&&together(silver,fancy)&&where(...cap)!==1&&where(...veil)!==1&&where(...cap)<where(...veil)&&together(green,boots)&&where(...white)===2;
+}
+export const wardrobeSolved=nuts=>WARDROBE_SOLUTION.every((n,i)=>n.every((v,k)=>nuts[i][k]===v));
+export const wardrobeFull=nuts=>nuts.every(n=>n.every(v=>v>=0));
 export const PROMPTS=[
  ['Krimi','Märchen','Liebesgeschichte','Abenteuer','Komödie','Geistergeschichte'],
  ['Weihnachtsmann','Königin','Hausmeister','sprechendes Rentier','vergesslicher Zauberer','übermotivierter Engel'],
@@ -79,14 +102,14 @@ export const PROMPTS=[
 ];
 export const CREATIVE_TEXT='Nicht jedes Schloss braucht einen Schlüssel. Manche öffnen sich nur durch Fantasie. Sucht in eurem Zuhause drei Gegenstände, die auf den ersten Blick überhaupt nichts miteinander zu tun haben. Erfindet daraus gemeinsam eine Weihnachtsgeschichte, in der alle drei eine entscheidende Rolle spielen. Erzählt sie dem Hüter dieses Abenteuers.';
 export const C2_HINTS={
- wardrobe:['Achtet auf den Anlass.','Welche Schuhe passen in den Schnee, in den Ballsaal oder zur Hochzeit?','Jagd: Kappe, Jagdgewand, Lederstiefel. Ball: silberner Haarschmuck, Ballkleid, Ballschuhe. Hochzeit: Schleier, Brautgewand, Brautschuhe.'],
+ wardrobe:['Öffnet den Brief neben dem Schrank. Beginnt mit dem Hinweis über die zweite Nuss: Welcher Kopfschmuck bleibt dort übrig?','In Nuss II liegt der silberne Haarschmuck, also gehört die Federkappe in Nuss I und der Schleier in Nuss III. Folgt nun den Paaren: Was gehört zur Federkappe, was zum Haarschmuck?','Nuss I: Federkappe, braungrünes Gewand, hohe Lederstiefel. Nuss II: silberner Haarschmuck, rosafarbenes Gewand, verzierte Schuhe. Nuss III: Schleier, weißes Gewand, helle Schuhe.'],
  aim:['Der Marker entscheidet über den Treffer.','Tippt auf ein Ziel und benutzt Schießen. Nach Fehlschüssen könnt ihr die Bewegung anhalten.','Ihr dürft beliebig oft schießen. Die Bewegung kann angehalten werden.'],
  investigation:['Sucht erst die beiden Spuren im Raum.','Wer besitzt einen Eiskristall? Wer war nach dem Glockenschlag draußen?','Eiskristall: Fuchs, Schwan, Eule. Terrasse: Hirsch, Eule, Schmetterling. Nur Eule passt zu beidem. Belegt dies mit C (Garderobe) und B oder F (Terrasse).'],
  creativity:['Wählt gemeinsam drei Haushaltsgegenstände.','Würfelt die drei Vorgaben und erzählt Simon eure Geschichte.','Es gibt keine automatische Bewertung. Bittet den Gastgeber um den Umschlag.'],
  fairytale:['Habt ihr den Umschlag beim Gastgeber erhalten?','Lest den vierstelligen Code auf der Karte.','Der Gastgeber kann den lokalen Code anzeigen oder die Truhe freigeben.']
 };
 export const freshChapter2=()=>({
- wardrobe:{selected:[0,0,0],completed:[]},
+ wardrobe:{nuts:emptyNuts()},
  aim:{round:0,hits:[],misses:0,motion:'normal',marker:{x:500,y:300}},
  investigation:{heard:[],found:[],suspect:'',evidence:{wardrobe:'',terrace:''}},
  creativity:{values:[null,null,null],rerolled:[false,false,false]},

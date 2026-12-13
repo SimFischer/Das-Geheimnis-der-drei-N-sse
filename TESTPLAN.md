@@ -11,7 +11,7 @@ Ausführen: npm test (Node.js 22+). Keine Testbibliothek und keine Laufzeitabhä
 | Kapitel-I-Regression | Brief/Nuss/Schlüssel, zwei Wägungen, Sternmünze, Schublade, Chiffre, Tresor, erstes Siegel und idempotente Vergabe |
 | Gewichte | alle neun möglichen leichten Münzen, Gleichgewicht, ungültige Schalen, kein Verbrauch ungültiger Wägungen, isolierter Neustart |
 | Chiffre/Tresor | 26 unterschiedliche Glyphen, globale Zuordnung, Umlaute/AE, keine Teilfreigabe; alle 24 Tresorpermutationen |
-| Kapitel-II-Pfad | vollständige zentrale Aktionen von Nuss II über drei Verwandlungen, Zielrunden, Beweise, Vorgaben und Code bis Siegel II/Nuss III |
+| Kapitel-II-Pfad | vollständige zentrale Aktionen von Nuss II über das Kleiderkammer-Logikrätsel (c2.place/c2.transform), Zielrunden, Beweise, Vorgaben und Code bis Siegel II/Nuss III |
 | Kostüme | alle 27 Kombinationen je Anlass, nur richtige vollständige Kombination akzeptiert, keine vorzeitigen Zugänge |
 | Zielen | echte Überlappung, bewegliches/festgehaltenes Ziel, beliebig viele Fehlversuche, bereits getroffene Ziele erhalten |
 | Maskenball | alle sechs Kandidaten × sechs Garderobenbelege × sechs Terrassenbelege = 216 Kombinationen; exakt zwei akzeptierte Kombinationen: D+C+B und D+C+F |
@@ -291,3 +291,28 @@ Lokaler Testserver mit separatem Spielstand; Zustand über die regulären Zustan
 - [ ] Reales iPad/Safari: Fingerziehen von Abdrücken, Drehgriff mit dem Finger, versehentliches Seitenscrollen, `color-mix()` der Kissenfarben (Safari ≥ 16.2), `:has()`.
 - [ ] Reduzierte Bewegung: Stempelanimation entfällt, Abdruck erscheint sofort; Folienleuchten statisch.
 - [ ] Optionale Basteltisch-Materialien nach Lieferung sichten und ins Manifest aufnehmen.
+
+## Kleiderkammer · Logikrätsel II1 · 13.12.2026
+
+Automatisiert (`npm test`, 61/61):
+
+| Prüfung | Ergebnis |
+|---|---|
+| Eindeutigkeit | alle 216 vollständigen Zuordnungen gegen die sieben Brief-Hinweise: genau eine passt, sie entspricht der Lösung; Spielprüfung und Hinweisprüfung stimmen für alle 216 überein |
+| Spielprüfung | jede der 216 Anordnungen über `c2.place` gelegt und mit `c2.transform` geprüft; 215 abgelehnt mit dem Atmosphäretext, Anordnung unverändert; die eine Lösung öffnet die Waldlichtung |
+| Bedienlogik | Platzieren, Tausch zwischen Nüssen, Zurücklegen, Ersetzen aus dem Schrank, Alles zurücklegen; ungültige Art/Nuss abgelehnt; doppelte Stücke und vorgetäuschte Lösung im Spielstand ungültig |
+| Speichern/Migration | Teilanordnung übersteht Speichern/Laden; `phase3b-1`-Stände: vollendet → bleibt vollendet, eine erledigte Runde → Nuss I gefüllt, keine → leer |
+| Namen | kein Stückname enthält Jagd, Ball, Braut oder Hochzeit |
+
+Browser (lokal, 1024×768 emuliert):
+- Kein Dialog-Scrollen (712/712), alle sichtbaren Touchziele ≥ 48 × 48 px.
+- Antippen Schleier → Nuss III; Ziehen der Lederstiefel auf Nuss I mit Zieh-Vorschau; Ziehen des Gewands von Nuss II auf Nuss I tauscht beide.
+- Neu laden: Teilanordnung (Stiefel I, Schleier III) wiederhergestellt. Brief öffnet sich mit Einleitung und sieben Hinweisen.
+- Falsche vollständige Ordnung: Atmosphäretext, Anordnung bleibt gespeichert.
+- Richtige Ordnung: drei Nüsse öffnen sich nacheinander, goldener Schleier, Jägerin → Ballgast → Braut, Abschluss „Die drei Verwandlungen sind vollendet.“; Schatulle → Waldlichtung, `clearingOpen` und Armbrustsymbol gesetzt.
+- Wiederansehen aus der gelösten Kleiderkammer, Überspringen springt direkt zum Endbild. Keine Konsolenfehler.
+- Hochformat 768×1024: gestapelt, keine horizontale Überbreite, Dialog scrollt als Ganzes.
+
+Offen:
+- [ ] Persönlicher Spieltest: Ist das Rätsel fordernd, aber ohne Lösungshinweis lösbar?
+- [ ] Finger-Drag und Verwandlungsanimation auf realem iPad-Safari.
