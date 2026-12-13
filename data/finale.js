@@ -1,0 +1,48 @@
+// Phase 4 · Das große Weihnachtsfinale. Texts, asset paths, layout and timing only;
+// animation and interaction live in js/ui/finale.js. Replace texts here freely.
+export const FINALE_TEXT={
+ prompt:'Öffnet euer Weihnachtsgeheimnis.',
+ resume:'Die Bilder warten auf euch.',
+ replay:'Das Weihnachtsgeheimnis erneut erleben',
+ voucherButton:'Euer Geschenk ansehen',
+ tapHint:'Tippt nacheinander auf die verhüllten Bilder.',
+ lines:['Drei Nüsse.','Drei Siegel.','Drei Bilder.'],
+ letter:{
+  salutation:'Liebe Mama, lieber Papa,',
+  paragraphs:[
+   'drei Nüsse haben euch durch dieses Weihnachtsabenteuer geführt.',
+   'Ihr habt Geheimnisse gelüftet, gemeinsam gerätselt, euch verwandelt, musiziert und etwas Eigenes erschaffen.',
+   'Doch das schönste Geheimnis wartet noch auf euch.',
+   'Ich schenke euch ein dreiteiliges Wandbild für euer Zuhause.',
+   'Welche Bilder es werden, entscheidet ihr gemeinsam. Ich übernehme die Kosten.'
+  ],
+  closing:'Frohe Weihnachten!',
+  signature:'Euer Simon'
+ },
+ voucher:{title:'Ein Geschenk für euer Zuhause',main:'Ein dreiteiliges Wandbild nach eurer Wahl',sub:'Gemeinsam ausgesucht. Von Herzen geschenkt.'}
+};
+// Final illustrations replace the programmatic placeholders as soon as they are listed in data/asset-manifest.js.
+export const FINALE_ASSETS={
+ chestBase:'assets/objects/weihnachtskiste-korpus.png',
+ chestLid:'assets/objects/weihnachtskiste-deckel.png',
+ frames:['assets/finale/bilderrahmen-links.png','assets/finale/bilderrahmen-mitte.png','assets/finale/bilderrahmen-rechts.png'],
+ cloths:['assets/finale/stoff-links.png','assets/finale/stoff-mitte.png','assets/finale/stoff-rechts.png'],
+ backdrop:'assets/finale/geschenk-hintergrund.webp',
+ parchment:'assets/finale/gutschein-pergament.png',
+ hall:'assets/scenes/weihnachtshalle.webp'
+};
+export const FINALE_MUSIC={path:'assets/audio/christmas/stille-nacht.mp3',preview:{start:0,seconds:0,reviewed:false}};
+// Percentages of the shared 1200×800 chest canvas (korpus and lid share it).
+export const CHEST_LAYOUT={
+ sockets:[{x:26,y:65},{x:49.8,y:65},{x:73.75,y:65}],socketSize:15.2,
+ hinge:{x:50,y:30},seam:{y:41.5,left:6,right:94},opening:{x:50,y:36},
+ // Chest in the finale composition: width and centre height as fractions of the 16:10 box.
+ stage:{w:.34,y:.765}
+};
+// Frames in the 1600×1000 stage composition (percent, centre anchors); the centre frame is larger.
+export const FRAME_LAYOUT=[{x:22,y:37,w:22,tilt:-1.2},{x:50,y:34,w:26,tilt:0},{x:78,y:37,w:22,tilt:1.2}];
+export const FRAME_RATIO=4/5;
+// Seconds; reduced motion collapses them to short cross-fades.
+export const FINALE_TIMING={camera:3.2,sealStep:.9,lines:1.8,seams:2.6,lid:3.6,rise:3.2,riseStagger:.5,cloth:2.2,letterDelay:2.2};
+// Music level (factor of the user's volume) per phase.
+export const MUSIC_LEVELS={awaken:.35,open:.7,reveal:.85,letter:.5};

@@ -19,6 +19,7 @@ import {MACHINE_HINTS} from '../data/machine.js';
 import {createMusicChapter} from './ui/music-chapter.js';
 import {bindAudioLifecycle} from './core/audio.js';
 import {materialArt,assetOr,decorateMaterials} from './ui/materials.js';
+import {createFinale} from './ui/finale.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
 let selectedItem=null,context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[state.scene]||'prologue',hostUnlocked=false;
@@ -32,6 +33,7 @@ const c2=createChapter2({getState:()=>state,dispatch,scene,render,mechanic,servi
 const c3=createChapter3({getState:()=>state,dispatch,scene,render,mechanic,services,setContext:value=>context=value,paragraph});
 const music=createMusicChapter({getState:()=>state,dispatch,scene,render,mechanic,services,setContext:value=>context=value,paragraph});
 let villageInstance=null;
+const finale=createFinale({getState:()=>state,dispatch,services,render:()=>render(),clearSelection:id=>{if(selectedItem===id)selectedItem=null;}});
 function save(){
  const ok=persistence.save(state);$('#save-status').textContent=ok?'Auf diesem Gerät gespeichert':'Nur in dieser Sitzung · Speichern nicht möglich';return ok;
 }
@@ -40,7 +42,7 @@ function dispatch(action){
  if(!result.ok){notify(result.message);return result;}
  state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
-function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);finale.decorate($('#main'));if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
 function scene(id){villageInstance?.pause();services.stop();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
@@ -140,7 +142,8 @@ function activate(id){
  if(id==='photo')return showPhoto();
  if(id==='safe')return showSafe();
  if(id==='chest'){
-  if(['seal1','seal2','seal3'].includes(selectedItem)){dispatch({type:'insert',id:selectedItem});selectedItem=null;render();services.tone(392);return notify('Das Siegel rastet ein. Eine goldene Linie erwacht.');}
+  if(['seal1','seal2','seal3'].includes(selectedItem)){const sid=selectedItem;selectedItem=null;if(!dispatch({type:'insert',id:sid}).ok)return;render();return finale.open({inserted:sid});}
+  if(state.seals.earned.length)return finale.open();
   return openDialog('Drei Vertiefungen im Holz',root=>{
    paragraph(root,'Die Kiste hat drei Siegelplätze. '+state.seals.inserted.length+' von 3 sind belegt. Verdiente Siegel könnt ihr in der Tasche auswählen und hier einsetzen.');
    for(const id of ['seal1','seal2','seal3'])if(state.seals.earned.includes(id)&&!state.seals.inserted.includes(id))button('Siegel '+({seal1:'I',seal2:'II',seal3:'III'})[id]+' einsetzen',()=>{dispatch({type:'insert',id});closeDialog();render();services.tone();},root);
@@ -165,6 +168,7 @@ function journal(){
   c2.journal(root);
   c3.journal(root);
   music.journal(root);
+  finale.journal(root);
  });
 }
 function hints(){

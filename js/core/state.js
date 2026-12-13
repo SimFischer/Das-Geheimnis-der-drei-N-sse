@@ -3,9 +3,10 @@ import {chapter2Action,freshChapter2} from './chapter2.js';
 import {workshopAction,freshVillage,freshWorkshop} from './workshop.js';
 import {musicAction,freshMusic} from './music.js';
 import {machineAction,freshMachine} from './machine.js';
+import {finaleAction,freshFinale} from './finale.js';
 export const VERSION = 4;
 export const freshBalance = () => ({places:Array(9).fill('tray'),history:[],attempt:1});
-export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:{completed:false},chapter2:freshChapter2(),village:freshVillage(),workshop:freshWorkshop(),music:freshMusic(),machine:freshMachine()});
+export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:freshFinale(),chapter2:freshChapter2(),village:freshVillage(),workshop:freshWorkshop(),music:freshMusic(),machine:freshMachine()});
 // Adapted from Spurenleser js/state.js and js/engine.js, commit 292d668:
 // requiresAll/requiresAny/excludes and idempotent collection effects.
 export function meets(s,c={}) {
@@ -25,6 +26,8 @@ export function complete(s,id){
 export function transition(current,a,config={}){
  const s=structuredClone(current);
  const fail=message=>({state:current,ok:false,message});
+ const fin=finaleAction(s,a);
+ if(fin)return fin.ok?{...fin,state:s}:fail(fin.message);
  const machine=machineAction(s,a);
  if(machine)return machine.ok?{...machine,state:s}:fail(machine.message);
  const music=musicAction(s,a);

@@ -403,3 +403,18 @@ Garderobenbuch: vorhandenes notizbuch-geschlossen.png, Auflage bei (225,420) auf
 | Winterdorf | Eigenständiger Kartenmaßstab, Fußanker der Spielfigur und Gebäudezugänge geprüft; Wegfindung und Kollision unverändert. |
 
 Alle Räume tatsächlich bei 1024×768 im Browser gesichtet; Ballsaal maskiert/enttarnt geprüft, Quellenbilder nicht bearbeitet. Screenshots und Grenzen in TESTPLAN.md. Bei neuen PNGs mit anderen transparenten Rändern Metadaten neu ermitteln und erneut am Bild abnehmen. Reproduzierbare Alpha-Prüfung ohne Bildänderung: node scripts/inspect-sprites.mjs assets/characters/gast-fuchs.png. Das Werkzeug unterstützt RGBA8-PNGs ohne Interlacing; aktuelle Dateien entsprechen diesem Vertrag.
+
+## Finale · Bildschichten (Phase 4)
+
+Das Finale läuft vollständig mit programmatischen Platzhaltern. Jede Datei unten ersetzt ihren Platzhalter automatisch, sobald sie unter genau diesem Pfad liegt **und** in data/asset-manifest.js eingetragen ist; Positionen, Zeiten und Texte stehen getrennt in data/finale.js, Animation und Interaktion in js/ui/finale.js und css/finale.css. Vorhandene Kistenebenen (weihnachtskiste-korpus.png, weihnachtskiste-deckel.png, gemeinsame 1200×800-Leinwand) bleiben unverändert.
+
+Komposition: 16:10-Bühne (Referenz 1600×1000), auf jedem Bildschirm eingepasst. Kiste mittig, Mitte bei 50 % / 76,5 %, Breite 34 % (CHEST_LAYOUT.stage); Lichtaustritt aus der Öffnung bei etwa 50 % / 71 %. Rahmen als Mittelanker: links 22 % / 40 % (Breite 22 %, −1,2°), Mitte 50 % / 38 % (26 %), rechts 78 % / 40 % (22 %, +1,2°); sie steigen aus der Kistenöffnung auf.
+
+| Datei | Leinwand | Anforderungen |
+|---|---|---|
+| assets/finale/bilderrahmen-links.png · -mitte.png · -rechts.png | je 1000×1250 (4:5), Alpha | frontal, ohne Perspektive (Neigung macht der Code). Rahmen füllt die Leinwand bis zum Rand; Rahmenbreite 8,5 % der Breite, das Innenfenster 8,5–91,5 % ist **vollständig transparent** (darunter liegt die warme, leuchtende Bildfläche). Holz oder Antikgold, historisch; Licht warm von unten (Kiste). Drei zueinander passende Varianten, Mitte darf reicher sein. |
+| assets/finale/stoff-links.png · -mitte.png · -rechts.png | je 1100×1375 (4:5), Alpha | Tuch, das den Rahmen ganz verhüllt: Rahmen liegt auf der Leinwand bei x 50–1050, y 50–1300; Stoff oben über eine Kante gelegt, unten frei hängender Saum. Bordeaux (links, rechts) und Creme (Mitte), weiche Falten, goldene Reflexe/Borte, keine Motive. Bewegung: Code zieht das Tuch nach unten (Ankerpunkt oben Mitte, leichtes Kippen nach hinten). |
+| assets/finale/geschenk-hintergrund.webp | 1600×1000 (16:10), Alpha erlaubt | blendet mit dem Öffnen des Deckels hinter den Rahmen ein (über der abgedunkelten Halle). Dunkel-warm, weiches Licht von der Kistenöffnung (50 % / 71 %) nach oben, zarter Goldstaub; Ränder dunkel. Keine Rahmen, keine Kiste, kein Text. |
+| assets/finale/gutschein-pergament.png | 2400×1600 (3:2), Alpha erlaubt | Pergament für den Gutschein (Bildschirm, Notizbuch, Druck), gestreckt auf die Karte; Goldornamente im Rand, ruhige Mitte ≥ 80 % für HTML-Text. Ersetzt Rahmenlinien und Eckornamente. Der Brief bleibt CSS-Pergament. |
+
+Ebenenreihenfolge (unten → oben): Hallenkopie mit Nüssen und Brief → Abdunklung → Kiste (Lichthof, Korpus, Innenlicht, Ornament-SVG, Siegel, Fugenlicht, Deckel) → Vignette → Bühne (Hintergrund, Lichtkegel, Strahlen, Rahmen: Bildfläche → Rahmen → Tuch, Textzeilen) → Partikel → Bedienung → Brief/Gutschein.

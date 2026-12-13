@@ -5,6 +5,7 @@ import {freshVillage,freshWorkshop,validWorkshop} from './workshop.js';
 import {freshMusic,validMusic} from './music.js';
 import {MUSIC_HINTS} from '../../data/music.js';
 import {freshMachine,validMachine} from './machine.js';
+import {validFinale} from './finale.js';
 import {MACHINE_HINTS} from '../../data/machine.js';
 import {STENCIL_SOLUTION,blankDocument} from '../../data/workshop.js';
 export const KEY='drei-nuesse.save.v1';
@@ -29,7 +30,7 @@ export function valid(s){
  if(typeof s.cipher.text!=='string'||s.cipher.text.length>200||!s.cipher.mapping||Array.isArray(s.cipher.mapping)||!Object.entries(s.cipher.mapping).every(([k,v])=>/^[A-Z]$/.test(k)&&/^([A-Z]|)$/.test(v)))return false;
  if(!s.hints||!Object.entries(s.hints).every(([k,v])=>['prologue','balance','cipher','photo','safe','wardrobe','aim','investigation','creativity','fairytale','village','wreath','layers','card',...Object.keys(MUSIC_HINTS),...Object.keys(MACHINE_HINTS)].includes(k)&&Number.isInteger(v)&&v>=0&&v<=3))return false;
  if(!validChapter2(s)||!validWorkshop(s)||!validMusic(s)||!validMachine(s))return false;
- return typeof s.settings.muted==='boolean'&&typeof s.settings.reducedMotion==='boolean'&&Number.isFinite(s.settings.volume)&&s.settings.volume>=0&&s.settings.volume<=1&&typeof s.finale.completed==='boolean';
+ return typeof s.settings.muted==='boolean'&&typeof s.settings.reducedMotion==='boolean'&&Number.isFinite(s.settings.volume)&&s.settings.volume>=0&&s.settings.volume<=1&&validFinale(s);
  }catch{return false;}
 }
 
@@ -88,9 +89,13 @@ export function migrateEnvelope(e){
  }
  if(e.schemaVersion===4&&e.contentVersion==='phase3c-1'){
   // Two-layer puzzle became six stencils; a finished page keeps its solved state, open work starts fresh.
-  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;const w=e.state?.workshop,h=w?.documents?.layers;
+  e=structuredClone(e);e.contentVersion='phase3c-2';const w=e.state?.workshop,h=w?.documents?.layers;
   if(h)w.documents.layers={present:w.done?.includes('layers')?structuredClone(STENCIL_SOLUTION):blankDocument('layers'),past:[],future:[]};
   const aim=e.state?.chapter2?.aim;if(aim?.motion==='still')aim.motion='slow';
+ }
+ if(e.schemaVersion===4&&e.contentVersion==='phase3c-2'){
+  // Phase 4: the gift sequence keeps its own progress.
+  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;if(e.state?.finale)e.state.finale={completed:false,started:false,revealed:[]};
  }
  return e;
 }

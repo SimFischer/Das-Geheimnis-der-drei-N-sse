@@ -82,7 +82,10 @@ export function createAudio(getSettings,env={}){
   stop();const token=generation;if(getSettings().muted)return;
   try{const ctx=audioContext();await ctx.resume();if(token!==generation||ctx.state!=='running')return;voice(track,frequency,ctx.currentTime+.005);}catch{}
  }
- return {stop,recording,pattern,note};
+ // Finale fades: scale the running recording relative to the user's volume; position for a soft ending.
+ function level(factor){if(media)media.volume=Math.max(0,Math.min(1,getSettings().volume*factor));}
+ function position(){return media?{time:media.currentTime||0,duration:media.duration||0}:null;}
+ return {stop,recording,pattern,note,level,position};
 }
 export function bindAudioLifecycle(audio,doc=globalThis.document,win=globalThis.window){
  const c=new AbortController(),options={signal:c.signal};
