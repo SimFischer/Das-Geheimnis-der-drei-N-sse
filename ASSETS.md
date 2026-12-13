@@ -2,6 +2,8 @@
 
 Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Layerverträge bleiben erhalten; aktuelle Phase-3A/3B-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bild-/Audiodateien bleiben unverändert.
 
+Ergänzung nach dem ersten praktischen Spieltest: Die [eigene Überarbeitungsphase](ROADMAP.md#ueberarbeitungsphase) folgt erst nach der funktionalen Fertigstellung von Mensch-Maschine und Finale. Die folgenden bisherigen Szenenkoordinaten dokumentieren den technischen Iststand; insbesondere die Tischobjekte in der Halle sind noch nicht gestalterisch abgenommen. Neue verbindliche Waagen-Geometrie und Materialprüfung stehen am Ende. Jetzt werden Anforderungen dokumentiert, keine Assets generiert oder Spielmechaniken geändert.
+
 ## Vorhandene Illustrationen und Integration
 
 Alle zehn WebP-Hintergründe unter assets/scenes/ bleiben erhalten. Aktiv verwendet werden:
@@ -75,15 +77,15 @@ Für den finalen Storybook-Look werden diese Materialobjekte als Rasterillustrat
 
 Alle Kleidungsdateien sind ein geplanter Austauschvertrag; derzeit rendert wardrobe.js die sichtbaren Teile als SVG. Keine unnötigen 27 Ganzfigurenkombinationen generieren: eine Grundfigur plus neun Teile reicht. Erst nach Sichtprüfung und Anpassung des Layer-Renderers PNG-Layer aktivieren. Vor Freigabe müssen alle 27 Auswahlkombinationen in jedem Anlass visuell plausibel bleiben.
 
-## Besser programmatisch als SVG/HTML/CSS
+## Programmatische Elemente und heutige Platzhalter
 
-Diese Assets müssen **nicht** als Rasterillustration generiert werden. Die logischen Formen müssen exakt, skalierbar und mit dynamischem Zustand verbunden bleiben.
+Logische Symbole und variable Zustände müssen exakt, skalierbar und mit den Spieldaten verbunden bleiben. Die heutige SVG-/CSS-Darstellung von Waage und Münzkörpern ist dagegen ein funktionaler Platzhalter und wird in der geplanten Überarbeitungsphase durch die unten spezifizierten Rasterebenen aufgewertet.
 
 | Geplanter exakter Exportpfad, falls separate Datei gewünscht | Format / Empfehlung | Alpha / Perspektive | Bewegliche Bestandteile / Varianten | Aktueller Einsatz und Vertrag |
 |---|---|---|---|---|
 | assets/ui/siegel-i.svg, assets/ui/siegel-ii.svg, assets/ui/siegel-iii.svg | SVG, viewBox 0 0 128 128 | transparenter Hintergrund; frontal | Goldrand und eindeutige Markierung I/II/III | Derzeit gemeinsame symbol('seal')-Definition und getrennte Zustands-IDs; dynamische Inschrift bevorzugt. Eine dekorative Rastertextur wäre optional. |
-| assets/ui/waage.svg | SVG, viewBox 0 0 600 130 | transparent; frontal im Nahdialog | Träger fest, Balken/Schalen beweglich; links/rechts/gleich | Tatsächliche Waage aus balance.js, Drehpunkt 300/35. Gemalte kleine Waage im Hintergrund bleibt unverändert. |
-| assets/ui/muenze.svg | SVG, viewBox 0 0 64 64 | transparent; frontal | Vorderseite mit dynamischer Nummer, Rückseite achtzackiger Stern | Neun Instanzen, große Touchflächen; Gewichte unsichtbare Daten. Keine neun Rastermünzen nötig. |
+| assets/ui/waage.svg | heutiger Inline-SVG-Platzhalter, viewBox 0 0 600 130 | transparent; frontal im Nahdialog | Träger fest, Balken/Schalen momentan gemeinsame Gruppe | Aktueller Drehpunkt 300/35 in balance.js. Künftig getrennte Rasterebenen nach [Waagenvertrag](#waage-rastervertrag); gemalte kleine Raumwaage bleibt erhalten. Dieser SVG-Export ist kein zusätzlicher Generierungsauftrag. |
+| assets/ui/muenze.svg | heutiger CSS-/SVG-Platzhalter | transparent; frontal | dynamische Nummer und achtzackiger Stern bleiben programmatisch | Künftig ein gemeinsames neutrales Raster-Grundmotiv für alle neun Münzen. Keine neun nummerierten Rasterdateien und kein optischer Hinweis auf die leichtere Münze. |
 | assets/ui/tresorsymbole.svg | SVG, vier lokale Symbole | transparent; frontal | Schlüssel, Stern, Zirkel, Winkel | symbol() in dom.js; stabile IDs, keine Emoji-/Fontabhängigkeit. |
 | assets/ui/pigpen.svg | SVG-Glyphen aus einer Definition | transparent; frontal | 26 Zeichen und Punkte | glyph() in cipher.js erzeugt Brief und Legende. Keine separate Raster-Geheimschrift erzeugen. |
 | assets/ui/zielscheibe.svg | SVG, viewBox 0 0 200 200 | transparent; frontal | konzentrische Ringe; intakt/getroffen, leichte Pendelbewegung | Aktuell CSS im Zielspiel. Mindestdurchmesser auf iPad deutlich über 64 CSS px; Trefferzone aus denselben Koordinaten. Raster-Holztextur optional, Ringe und Treffer bleiben programmatisch. |
@@ -91,7 +93,7 @@ Diese Assets müssen **nicht** als Rasterillustration generiert werden. Die logi
 | assets/ui/codewalze.svg | SVG/HTML, frei skalierbar | transparent; frontal | aktuelle Ziffer/Symbol, Auf/Ab, Einrasten | Gemeinsames lock.js. Niemals Code in Rasterbild einbrennen. |
 | assets/ui/marker.svg | SVG, 64×64 viewBox | transparent; frontal | Marker verschieben, Schussimpuls | Aktuell CSS. Logische Position getrennt von Bildschirmkoordinaten. |
 
-Die genannten SVG-Pfade sind optionale externe Exporte der heutigen Inline-Definitionen, keine fehlenden Pflichtdateien. Ein zusätzlicher Rasterauftrag für diese Elemente spart keine Arbeit.
+Die genannten SVG-Pfade sind optionale Exporte der heutigen Inline-Definitionen, keine fehlenden Pflichtdateien. Logische Formen werden nicht als Rasterbilder neu beauftragt. Ausdrücklich geplante Ausnahme sind die materiellen Körper von Waage und Münzen nach dem folgenden Vertrag; ihre Zahlen, Symbole und Rechenregeln bleiben programmatisch.
 
 ## Integrationsregeln
 
@@ -165,4 +167,115 @@ Für die Funktionsfähigkeit von Phase 3B wird keine weitere Rasterdatei benöti
 - Sequencer: 32 echte HTML-Knöpfe, vier fest aktive Kontakte, acht Schrittanzeigen, Solo-Knöpfe, Referenzhilfe und vier rote Lampen. Bei Referenz ohne Hilfe niemals Zielschalter einblenden.
 - Fensterlicht, Schienen, Kontrolllampen und „BEDIENUNG NUR ZU ZWEIT“ als CSS/HTML. Bewegungsreduktion und Abbruch bleiben vom gespeicherten Erfolg getrennt.
 - Alle elektronischen Klänge und Glocken aus eigener Synthese. Keine Kraftwerk-Aufnahmen, Logos, Albumcover oder nachgebildeten Kraftwerk-Melodien.
+
+## Überarbeitungsphase · gemeinsame räumliche und grafische Abnahme
+
+**Planungsstand nach dem ersten praktischen Spieltest, 13.12.2026.** Umsetzung erst nach Mensch-Maschine und Finale. Materialkörper dürfen malerische Rasterillustrationen erhalten; Symbole, Zahlen, Rätselgeometrie und variable Zustände bleiben programmatisch. Vorhandene Dateien zuerst ausrichten und integrieren, bevor neue Varianten beauftragt werden.
+
+### Objektplatzierung, besonders auf dem Hallentisch
+
+Für **jeden** interaktiven Gegenstand in jeder Szene vor der grafischen Freigabe dokumentieren:
+
+| Prüfpunkt | Verbindliches Abnahmekriterium |
+|---|---|
+| Perspektive | Kamerahöhe und sichtbare Ober-/Seitenflächen passen zur Umgebung; kein frontal gemaltes Objekt auf einer anders geneigten Tischfläche. |
+| Position / Auflagepunkt | Sichtbare Fuß-/Kontaktlinie statt Mittelpunkt der transparenten PNG-Leinwand verankern. Anker in proportionalen Szenenkoordinaten erfassen; transparente Ränder bei der Ausrichtung berücksichtigen. |
+| Größe | Größenverhältnis zu Tisch, Händen, Nachbarobjekten und Hintergrund glaubwürdig; Lesbarkeit über eine Nahansicht sichern, statt Weltobjekte beliebig zu vergrößern. |
+| Oberfläche / Kontaktschatten | Grundfläche liegt vollständig auf der vorgesehenen Fläche. Ein kurzer weicher Kontaktschatten verbindet das Objekt mit ihr; ein großer universeller Schlagschatten darf kein Schweben erzeugen. |
+| Licht | Lichtquelle, Farbtemperatur, Glanz und Schattenrichtung passen zu Kerzen/Fenstern der Szene und den verbindlichen Stilreferenzen. Selbstschatten im Objekt, äußere Kontaktschatten als getrennte Ebene. |
+| Räumliche Überlagerung | Vorderkante, Deckel, Figuren und Nachbarobjekte verdecken einander in glaubwürdiger Reihenfolge. Fokus und nötige Interaktionen bleiben erkennbar. |
+| Bedienung | Trefferfläche folgt dem wahrgenommenen Gegenstand und bleibt mindestens 48×48 CSS px bei Spielgröße; dekorative Vordergrund-/Schattenlayer blockieren keine Eingaben. |
+
+In der **Weihnachtshalle** Kiste, drei Nüsse und Brief als gemeinsame Anordnung abnehmen: Kontaktpunkte auf der tatsächlichen Tischplatte, keine Grundfläche vor der Vorderkante, keine schwebenden Nüsse, keine perspektivisch flachgeklebte Kiste. Die bisherigen Werte in data/scenes.js und den Tabellen oben sind ausdrücklich noch keine freigegebenen neuen Platzierungen. Nach dem Ausrichten neue Anker und Ebenen gemeinsam dokumentieren. Eine benötigte Perspektivvariante unter neuem Dateinamen planen; vorhandene Originaldateien nicht überschreiben oder eigenmächtig verändern.
+
+Tür-/Übergangsflächen ebenfalls raumweise prüfen. Gemalte Türen bevorzugen; andernfalls dezente, beschriftete Pfeile innerhalb der Szene. Pfeile, Beschriftungen und Sperrzustände bleiben HTML/SVG, keine in Hintergründe eingebrannten Navigationslösungen. Endgültige Übergangskoordinaten nach Bildprüfung festlegen, nicht ungeprüft aus der oberen Menüleiste übertragen.
+
+<a id="waage-rastervertrag"></a>
+
+## Waage · verbindlicher Raster- und Animationsvertrag
+
+### Geltung, Stil und gemeinsame Zeichenfläche
+
+Die handgemalte Waage ersetzt in der späteren Überarbeitungsphase die sterile Nahansicht aus js/mechanics/balance.js. **Keine aktuelle Implementierungsänderung.** Der heutige SVG-Raum 600×130 mit Drehpunkt (300,35) ist ein Platzhalter; er wird für die neue Darstellung durch die folgende eigene Nahansicht ersetzt. Die kleine gemalte Waage im Arbeitszimmer und ihre Szenenkoordinaten werden dadurch nicht automatisch verändert.
+
+- Logische Montagefläche: **1600×1000**, Ursprung links oben; x nach rechts, y nach unten. Alle folgenden Montagekoordinaten beziehen sich darauf und werden gemeinsam proportional skaliert.
+- Einheitliche leicht erhöhte Frontalansicht ohne seitliche perspektivische Flucht. Historische Messing-/Holzwaage, handgemalte Oberflächen, warme Lichtführung von links oben, passend zu Schatzmeister und vorhandenen Stilreferenzen. Beide gleich langen Hebelarme müssen auch perspektivisch gleichwertig erscheinen.
+- PNG, sRGB, echtes Alpha, keine schwarze/weiße Matte, kein beschnittener Schattenrand. Einzelteile dürfen nach Export nicht automatisch zugeschnitten oder unterschiedlich normalisiert werden. Exakte Leinwände und Anker sind Bestandteil des Liefervertrags.
+- Keine Münznummern, Sterne, Gewichtsangaben, Beschriftungen oder Lösungshinweise in die Rasterbilder einarbeiten. Alle neun Münzen verwenden dasselbe Grundmotiv; die Fälschung ist vor der Lösung optisch nicht erkennbar.
+
+### Dateipfade, Leinwände und Montagepunkte
+
+Alle folgenden Dateien sind **neu zu liefern, noch nicht implementiert**. Unterschiedliche Leinwandgrößen sparen unnötig große transparente Bitmaps; die angegebenen lokalen Anker dürfen deshalb nicht durch pauschales Zentrieren ersetzt werden.
+
+| Exakter Dateipfad | Exakte Leinwand | Bildinhalt / lokale Anker | Montage auf 1600×1000 / Zustände |
+|---|---|---|---|
+| assets/objects/waage/staender.png | 1600×1000 | Feststehender Ständer und Fuß; sichtbare Lagerachse bei (800,260), Bodenkontakt mittig bei (800,900). Fuß ungefähr innerhalb x=580–1020, y=820–920. Kein Balken, keine Schalen. | Unverändert bei (0,0), nie drehen. Eine neutrale Variante für alle Ergebnisse; äußerer Kontaktschatten separat. |
+| assets/objects/waage/balken.png | 1280×160 | Balken einschließlich beider Endösen; Drehpunkt lokal (640,80). Aufhängungen links (120,80), rechts (1160,80). Keine fest gemalten Ketten oder Schalen. | Neutrale linke obere Ecke (160,180). Globaler Drehpunkt P=(800,260); beide Arme 520 px. Dieselbe Datei für neutral/links/rechts; Bewegung per Transform. |
+| assets/objects/waage/schale-hinten.png | 480×480 | Oberer Aufhängering, beide Ketten, hinterer Rand und Schalenkörper. Oberer Anker H=(240,24); Kettenanschlüsse am Rand links (64,300), rechts (416,300). Innenraum für separat gerenderte Münzen freihalten. | Zwei unabhängige Instanzen, eine je Seite. Ursprung jeweils rotierter Balken-Endpunkt minus H. Nicht spiegeln; Lichtquelle bleibt gleich. Keine Münzen einmalen. |
+| assets/objects/waage/schale-vorne.png | 480×480 | Nur vordere Lippe/Vorderwand derselben Schale; sichtbarer Bereich ungefähr x=32–448, y=376–448. Rest transparent. Exakt gleiche Kamera und Kontur wie schale-hinten.png. | Je eine Instanz vor den Münzen; dieselbe Position wie zugehörige hintere Schale. Darf Münzränder verdecken, aber keine nötige Nummer unlesbar machen. |
+| assets/objects/waage/lagerkappe.png | 128×128 | Feste vordere Lagerabdeckung; Achsmitte lokal (64,64). Keine beweglichen Balkenteile. | Ursprung (736,196), Mittelpunkt auf P. Verdeckt das Gelenk des darunter drehenden Balkens; bleibt selbst fest. |
+| assets/objects/waage/muenze-basis.png | 256×256 | Eine neutrale handgemalte Goldmünze mit dezenter Kantenstärke, zur Schale passender Ansicht; Gesichtszentrum/Nummernanker (128,128), Materialkontur mit mindestens 16 px transparentem Außenrand. Keine Zahl, kein Stern, kein abweichendes Fälschungsmerkmal. | Neun Instanzen für IDs 1–9, auch in der Ablage. Nummer und spätere Sternseite programmatisch aufsetzen; ein gemeinsames Materialbild genügt. |
+
+Die Vorder-/Hinterteile sind anhand einer gemeinsamen Montageansicht zu liefern und zu prüfen. Schalenkörper und Ketten einer Seite werden zusammen verschoben; der obere Ring liegt dabei immer exakt auf seinem Balken-Endpunkt. Ein generiertes Gesamtbild ist nur eine Sichtreferenz und ersetzt diese freigestellten Ebenen nicht.
+
+### Drehung, Aufhängung und Ebenenreihenfolge
+
+Neutral: P=(800,260), linker Endpunkt Aₗ=(280,260), rechter Endpunkt Aᵣ=(1320,260). Bei Winkel θ, positiv im Uhrzeigersinn, gilt für den Abstand d=520:
+
+~~~text
+Aₗ(θ) = (800 − d·cos θ, 260 − d·sin θ)
+Aᵣ(θ) = (800 + d·cos θ, 260 + d·sin θ)
+Schalenursprung je Seite = A(θ) − (240,24)
+~~~
+
+Die Schalen bleiben im Bildschirmkoordinatensystem aufrecht und ihre Ränder waagerecht. Sie werden an den aktuellen Endpunkt verschoben, **nicht starr mit dem Balken gedreht**. Bei einer verschachtelten Transformationsgruppe wäre eine passende Gegendrehung nötig; bevorzugt Schalen unabhängig im gemeinsamen Montagekoordinatensystem positionieren. Es dürfen weder Ketten vom Balken abreißen noch Aufhängungen gegeneinander wandern.
+
+Zeichenreihenfolge von hinten nach vorn:
+
+1. Tisch-/Raumunterlage der Nahansicht und separat erzeugter weicher Fuß-Kontaktschatten bei (800,900).
+2. Feststehender Ständer.
+3. Beweglicher Balken, um P gedreht.
+4. Hintere Schalen samt Ketten und oberem Ring, an Aₗ/Aᵣ aufgehängt.
+5. Münzinstanzen und ihre programmatischen Nummern innerhalb der jeweiligen Schale; Ablagemünzen in der eigenen zugeordneten Fläche.
+6. Vordere Schalenlippen zur räumlichen Überdeckung.
+7. Feste Lagerkappe vor dem Balkengelenk.
+8. Fokus, Auswahl, großzügige Touchflächen und situative Rückmeldung. Dekorative Bilder/Schatten selbst fangen keine Eingaben ab.
+
+### Animations- und Bedienungsanforderungen
+
+- Gewichtslogik unverändert aus js/core/state.js verwenden: neun IDs, bestehende Massen/Fälschung, nur zwei gültige Wägungen pro Versuch, gleich viele Münzen pro Seite als Voraussetzung, vorhandene Protokollierung und Teilneustart. Kein neuer Vergleich anhand von Pixeln oder Animationen.
+- Für die **Ergebnisdarstellung** weiterhin θ = −7° × compare-Ergebnis verwenden: +1 → linke Seite schwerer/links unten; −1 → rechte Seite schwerer/rechts unten; 0 → waagerecht. Die Grafik entscheidet nie selbst, welche Seite schwerer ist.
+- Wiegebewegung ungefähr 700–1000 ms, weich beschleunigt/gebremst; höchstens sehr kleine gedämpfte Nachbewegung bis insgesamt ±8°. Ständer und Lagerkappe bewegen sich nicht. Schalenpositionen aus demselben aktuellen θ ableiten, damit Drehung und Aufhängung während der ganzen Animation verbunden bleiben.
+- Die bestehende automatische Leerung nach einer gültigen Wägung erhalten. Eine kurze Ergebnisanimation darf die protokollierte Verteilung zeigen; anschließend leere Schalen wieder neutral darstellen. Keine dauerhaft schief stehende leere Waage. Das Ergebnis bleibt im Notizbuch, ohne eine neue Wägung zu zählen.
+- Umlegen, Ziehen und Vorschauen dürfen keine zusätzliche Gewichtsprüfung oder verbrauchsfreie Lösungshinweise auslösen. Erst die bestehende gültige Aktion „Wiegen“ liefert eine Gewichtsrelation.
+- Alle neun Münzen bleiben einzeln wählbar, verschiebbar und nummeriert; auch bei dichter Belegung muss die Tap-Alternative funktionieren. Nummern bleiben lesbar und vor Schalenlippen erkennbar. Nicht ausschließlich kleine gemalte Bildbereiche als Touchziele verwenden.
+- Münzgrundmotiv etwa 128 Montagepixel groß einsetzen und die Bedienfläche auf dem tatsächlichen iPad mindestens 48×48 CSS px halten. Bei wenig Platz Nahansicht/Bedienbereich anpassen, keine unbedienbar kleinen Münzen erzeugen.
+- Erfolgsdrehen zur Sternseite nur nach bestätigter Lösung; Stern als programmatisches achtzackiges Motiv. Drag-Abbruch stellt die letzte gültige Ablage wieder dar; Grafikbewegung verändert keine Gewichte oder gespeicherten Plätze.
+- Spielstand vor/ohne Animationsabschluss sichern. Bei Reload die tatsächlichen Ablagen wiederherstellen, kein laufendes Wiegen fortsetzen. Reduced Motion zeigt den verständlichen Ergebniszustand kurz oder direkt und kehrt bei leeren Schalen neutral zurück. Keine Pflicht zu Klang, Pendeln oder Warteanimation.
+
+**Abnahme vor Integration:** Montage bei 0°, −7° und +7° prüfen, einschließlich Kettenanschlüssen, waagerechten Schalen, freiem Bildrand und Kontakt zum Untergrund. Gleiche/ungültige Belegung, beide Gewichtsrichtungen, volle Ablagen, Tap/Drag, zwei gültige Wägungen, Neustart und Wiederaufnahme testen. Bildtausch darf weder die Fälschung sichtbar verraten noch fachliche Testergebnisse ändern.
+
+<a id="materialpruefung-ueberarbeitung"></a>
+
+## Materialprüfung der übrigen Rätsel · geplanter Austausch
+
+Dies ist die Prüfliste für die spätere Überarbeitungsphase, keine Behauptung bereits abgenommener Grafik. **Zuerst vorhandene Illustrationen verwenden.** Bereits gelieferte Kostüme, Truhen, Tresorteile, Werkzeuge, Figuren, Schlüssel und Modellzug nicht erneut beauftragen. Zusätzliche Varianten erst nach Prüfung ihrer tatsächlichen Perspektive/Anker konkretisieren.
+
+| Bereich | Material-/Rasterprüfung | Was programmatisch und fachlich unverändert bleibt |
+|---|---|---|
+| Halle / Prolog | Brief, Nüsse und Kiste glaubwürdig auf der Tischfläche montieren; vorhandene Öffnungszustände, Korpus und Deckel prüfen. Schatten und Vordergrundüberlagerung ergänzen. | Siegelbelegung, Inventarstatus, situative Hervorhebung und Raumübergänge. |
+| I1 Waage | Verbindliches neues Rasterset oben; keine weitere schematische Gesamtwaage als endgültige Grafik. | Massen, Münz-IDs, Nummern, Stern, Wägungszahl und Ergebnisprotokoll. |
+| I2/I3 Geheimschrift / Fotospur | Vorhandene Briefillustration und passende Papier-/Rahmenmaterialien nutzen; Schublade als Gegenstand inszenieren. Keine privaten Familienfotos als Repository-Asset. | Gemeinsame Pigpen-Glyphen, Zuordnung, lesbarer Klartext und lokal konfigurierter Fotohinweis. |
+| I4 Tresor | Vorhandenen Korpus, Tür und Griff ausrichten und als glaubwürdige Öffnung integrieren; sterilen Ersatzkasten im Erfolgsdialog ersetzen. | Walzen, vier logische Zeichen, Prüfung und Siegelvergabe. |
+| II1 Verwandlungen | Gelieferte Grundfigur und neun Kleidungs-Layer gemeinsam montieren; Konturen, Körperdeckung, Fußlinie und Licht prüfen. Auswahl als Teil der Kleiderkammer gestalten. | Slots, gewählte Teile, Anlasshinweise und Prüfung aller Kombinationen. |
+| II2 Meisterschützin | Zielscheiben auf Materialwirkung prüfen: Holzträger/Rand bei Bedarf handgemalt, vorhandene Einladung nutzen. Erst nach Sichtprüfung neuen Rasterbedarf festlegen. | Ringe, Zielzone, Marker, Bewegung, tatsächliche Trefferprüfung und Trefferzustände. |
+| II3 Maskenball | Vorhandene sieben Figuren erhalten; Fundstücke, Dialograhmen und Notizbuch als zusammengehörige Papier-/Spielweltansichten gestalten. | Aussagen, Sprecher, Belege und logische Beweisprüfung. |
+| II4 Kreativitätsvorgaben | Die drei Generatoren auf passende Gehäuse-/Papiermaterialien prüfen; keine fremdartigen Formularkästen. Neue Rahmen erst nach gestalterischer Abnahme spezifizieren. | Zufallsvorgaben, Text, einmaliges Neuwürfeln und reale Kreativität ohne Bewertung. |
+| II5 Märchentruhe | Bereits gelieferte Gesamtgrafik sowie Korpus/Deckel ausrichten und den generischen Kistenplatzhalter ersetzen. | Codewalzen, lokaler Code, Freischaltung und zweites Siegel. |
+| III1 Werkstatt | Vorhandene Werkzeuge/Musterbuch nutzen; leere Papiertextur und geplante Schatulle/Wachssiegel/Papierschlüssel nach bestehenden Verträgen prüfen. | Gemeinsame Stempelgeometrie, Farben, tatsächliche transparente Papiermasken, Kartenelemente, Undo und Mindestprüfung. Keine fertigen Lösungsbilder. |
+| III2 Kirche | Optionale Papier-, Holzleisten- und Glockenkörper aus dem bestehenden Phase-3B-Vertrag prüfen. Memory-Karten und Orgel als zusammenhängende Gegenstandsansichten gestalten. | Titelzuordnung, Symbole/Ziffern, Kartenordnung, Tonfolgen und synchrone Hervorhebung. |
+| III3 Sequencer | Malerische Materialwirkung des Retro-Pults verbessern; vorhandenen Modellzug und optionalen leeren Gehäuserahmen verwenden. | 32 echte Schalter, feste Kontakte, acht Schritte, Solo/Referenz und Klang-/Zielmatrix. Keine Zielschalter einbrennen. |
+| III4 Mensch-Maschine / Finale | **Nach funktionaler Fertigstellung:** Gehäuse, Steckermaterial, Handbuchrahmen, Kisten-/Tuchlayer und Gutscheinpapier gegen das bestehende Konzept prüfen; anschließend fehlende Materialdateien spezifizieren. | Regelzeichen, Codes, Transformationssymbole, Zustandsanzeigen, Handflächenbestätigung, Siegel-/Finalelogik und variable persönliche Texte. |
+
+Bei einer Neubearbeitung immer Dateipfad, Format, Leinwand, Alpha, Perspektive, Anker, Ebenen, bewegliche Teile und Varianten vor dem Generierungsauftrag festhalten. Die drei vorhandenen Stilreferenzen bleiben verbindlich. Körper und Materialien vermitteln das Weihnachtsmärchen; die variablen Rätselinformationen bleiben scharf, lesbar und programmatisch korrekt.
 

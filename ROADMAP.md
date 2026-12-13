@@ -2,6 +2,13 @@
 
 Stand 13.12.2026 · Phase 3B.
 
+## Verbindliche Priorität nach dem ersten praktischen Spieltest
+
+1. Zuerst Mensch-Maschine einschließlich Handbuch, drittem Siegel und anschließend Finale/Gutschein funktional fertigstellen.
+2. Danach die eigenständige **Überarbeitungsphase für Immersion, intuitive Spielführung und grafische Qualität** durchführen. Die Anforderungen und Asset-Verträge werden jetzt festgehalten; ihre Umsetzung zieht die funktionale Fertigstellung nicht nach hinten.
+
+Gestaltungsziel: Zwei Erwachsene sollen auf dem iPad im Querformat ein liebevoll gestaltetes Weihnachtsmärchen erleben. Navigation, Gegenstände und Rätsel sollen zur Spielwelt gehören; technische Bedienoberflächen dürfen die Atmosphäre nicht bestimmen. GAME-DESIGN.md und die fachlichen Rätselregeln bleiben maßgeblich.
+
 ## Erledigt
 
 - Technische Bestandsaufnahme und Architektur; Herkunft der gezielt übernommenen Logik dokumentiert.
@@ -33,20 +40,68 @@ Stand 13.12.2026 · Phase 3B.
 
 ## Noch vor dem Geschenkabend
 
-1. Verbleibende Rasterobjekte gemäß ASSETS.md integrieren: Ankleidefigur/Kleidung, Märchentruhe und Werkstattobjekte. Dorf und Spielfigur sind aktiv. Kiste, Nüsse und Tresor als Gesamtbilder aktiv; separate Öffnungslayer noch ausrichten.
+1. Mensch-Maschine und Finale funktional abschließen; anschließend die unten geplante Überarbeitungsphase einschließlich Prüfung/Integration der vorhandenen und noch fehlenden Materialillustrationen umsetzen. Bereits gelieferte Assets zuerst prüfen und wiederverwenden.
 2. GitHub Pages ist aktiv und der öffentliche Start geprüft. Nach jedem Release versionierte Importe/Manifest mit check:publish und anschließend tatsächlichen Pages-Deploymentstand sowie Spielstart kontrollieren.
 3. Echten iPad-Safari-Lauf durchführen: Finger-Drag, Scroll-/Pointer-Abbruch, Browserleisten, Audio nach Rückkehr und Speicherausfall.
 4. Probelauf mit zwei Erwachsenen und realen Umschlägen. Persönlichen Fotohinweis und Truhencode nur lokal auf dem Spielgerät konfigurieren.
 5. Zehn HymnKey-Aufnahmen tatsächlich hörprüfen, geeignete Einstiegspunkte und Klangbalance auf dem Spielgerät bestätigen. Bis dahin ausdrücklich der Fallback ab Dateianfang mit Vollwiedergabe; siehe docs/AUDIO-REVIEW.md.
 
-## Nächste Entwicklungsphase · noch nicht implementiert
+## Nächste Entwicklungsphase · funktionale Fertigstellung hat Vorrang
 
 - Kapitel III Rest: Kooperationsmaschine mit vier Handbuchmodulen, Abschlussbestätigung und drittem Siegel.
-- Werkstattobjekte und optionale Materialrahmen für Musikdialoge gemäß ASSETS.md ersetzen verbleibende Platzhalter.
-- Optionaler PNG-Kartenexport erst nach Fertigstellung des Kernspiels.
 - Druckhandbuch aus derselben Regelspezifikation; vorhandene print/HANDBUCH-SPEZIFIKATION.md erhalten und vor Umsetzung lesen.
 - Finale mit drei eingesetzten Siegeln und dauerhaftem Gutschein.
 - Hörabnahme der gelieferten Originalaufnahmen, realer Safari-Lauf und vollständiger Spieleabend-Test.
+
+Der optionale PNG-Kartenexport bleibt nachrangig. Der Austausch funktionierender Grafikplatzhalter und der Umbau der Spielführung erfolgen in der separaten Phase unten, nachdem Mensch-Maschine und Finale spielbar sind.
+
+<a id="ueberarbeitungsphase"></a>
+
+## Eigenständige Überarbeitungsphase · Immersion, Spielführung und grafische Qualität
+
+**Status: geplant, noch nicht umgesetzt.** Auslöser sind die Beobachtungen des ersten praktischen Spieltests. Beginn nach funktionaler Fertigstellung von Mensch-Maschine und Finale. Keine neuen Pflichtspiele, keine Änderungen an Lösungen, Gewichten, Codes oder Freischaltbedingungen.
+
+### 1. Räumliche Navigation innerhalb der Illustrationen
+
+- Alle Räume und ihre Ein-/Ausgänge erfassen: Herrenhaus, Halle, Arbeitszimmer, Schloss/Kleiderkammer, Waldlichtung, Ballsaal, Winterdorf, Werkstatt, Kirche, Maschinenhaus sowie die späteren Abschlussbereiche.
+- Gemalte Türen und Durchgänge unmittelbar antippbar machen. Wo die Illustration keinen passenden Durchgang zeigt, einen dezenten Pfeil mit gut lesbarem Zielnamen innerhalb des Bildrandes vorsehen. Keine neue Tür an eine räumlich unglaubwürdige Stelle setzen.
+- Rückwege ebenfalls in der Szene erkennbar anbieten; verfügbare und noch verschlossene Übergänge nachvollziehbar unterscheiden. Ein verschlossener Übergang gibt einen kurzen atmosphärischen Hinweis, ohne die Rätsellösung zu verraten.
+- Kleine Schaltflächen am oberen Bildschirmrand dürfen nicht der notwendige Weg zum nächsten Raum sein. Die bisherige Navigation bzw. direkte Ortsauswahl kann als zusätzliche barrierearme Alternative erhalten bleiben.
+- Pfeile und Übergänge dürfen weder Hinweise verdecken noch Gegenstandsanwendungen abfangen. Trefferflächen mit proportionalen Bildkoordinaten, auf dem Gerät ausreichend groß und ohne Hover bedienbar.
+
+### 2. Organischer Einstieg und nachvollziehbare nächste Handlung
+
+- Prolog als kurze, in die Geschichte eingebettete Lernfolge prüfen: Eingang → Brief → erste Nuss → Schlüssel in der Tasche → Anwendung am Arbeitszimmerzugang.
+- Nach einer Belohnung erkennbar machen, was gefunden wurde, wo es aufbewahrt wird und welche neue Handlung nun möglich ist. Tasche, passendes Gegenstück oder neuer Übergang dürfen einmalig und dezent hervorgehoben werden.
+- Für den ersten Schlüssel einen kurzen situationsbezogenen Hinweis auf Tasche und passenden Zugang vorsehen. Die Spieler sollen die Anwendung selbst ausführen und das Prinzip anschließend auf andere Gegenstände übertragen können.
+- Hervorhebungen nach erfolgreicher Handlung beenden; bereits gelesene Einführungen nicht bei jedem Raumwechsel wiederholen. Keine dauerhaft eingeblendeten Lösungen, erzwungenen Tutorialfenster oder überladenen Erklärtafeln.
+- Die freiwillige Laterne bleibt die gestufte Lösungshilfe. Atmosphärische Wegweisung und die Erklärung einer Bedienhandlung ersetzen keine Rätselentscheidung.
+- Anschließend dieselbe Nachvollziehbarkeit bei Sternmünze, Einladungen, Siegeln und allen Schlüsseln prüfen. Fehlanwendungen freundlich und innerhalb der Geschichte quittieren.
+
+### 3. Glaubwürdige Objektplatzierung in sämtlichen Szenen
+
+- Für jeden interaktiven Gegenstand Perspektive, Position, Größe, tatsächlichen Auflage-/Fußpunkt, Kontaktschatten, Licht und räumliche Überlagerung prüfen. Transparente Bildränder nicht mit dem sichtbaren Objekt verwechseln.
+- **Weihnachtshalle zuerst:** Weihnachtskiste, drei Haselnüsse und Brief gemeinsam auf der Tischfläche neu abstimmen. Keines der Objekte darf vor der Tischkante schweben, einsinken oder aufgrund unterschiedlicher Kamerawinkel wie aufgeklebt wirken.
+- Aktuelle Prozentkoordinaten sind ein technischer Iststand, keine gestalterische Abnahme. Endgültige Anker erst anhand der tatsächlichen Illustration und freigestellten Objektkonturen festlegen; die Prüfkriterien stehen in ASSETS.md.
+- Vordergrundkanten, Möbel und Figuren dürfen Objekte glaubwürdig verdecken, aber keine nötige Interaktion unauffindbar machen. Dekorative Ebenen fangen keine Eingaben ab.
+- Raumweise abnehmen und Befunde festhalten, einschließlich Inventarobjekten, Nahansichten, Freischaltungen und Finale. Vorhandene Illustrationen zuerst integrieren/ausrichten; neue Varianten nur bei belegtem Bedarf, Originale erhalten.
+
+### 4. Malerische Qualität der Rätsel und zusammenhängende Gestaltung
+
+- Die Balkenwaage erhält handgemalte Rasterebenen für Ständer, Balken und separate Schalen sowie ein gemeinsames Goldmünzenmotiv. Verbindlicher [Raster- und Animationsvertrag in ASSETS.md](ASSETS.md#waage-rastervertrag). Gewichtsvergleich, zwei gültige Wägungen, Neustart und Notizbuch bleiben unverändert.
+- Alle anderen Rätsel anhand der [Material-/Platzhalterprüfung](ASSETS.md#materialpruefung-ueberarbeitung) prüfen: Tresor/Truhen, Ankleidefigur und Kostüme, Zielscheiben, Fundstücke, Werkstattpapier, Glocken und Musikpult sowie später Mensch-Maschine und Finale.
+- Körper, Materialien und Rahmungen bei Bedarf durch passende Illustrationen ersetzen. Logische Symbole, Zahlen, Geheimzeichen, Stempel-/Stanzgeometrie, Schalter und variable Zustände bleiben programmatisch und aus den bestehenden Daten erzeugt.
+- Rätsel als Nahansicht eines Gegenstands inszenieren: Papier auf einem Tisch, Schloss an einer Truhe, Schalter an einem Instrument. Inventar, Notizbuch, Dialoge und Hinweise visuell zusammenführen; lesbare Beschriftungen und klare Bedienzustände erhalten.
+- Verbindliche Stilreferenzen unter assets/references/ berücksichtigen. Keine Sammlung voneinander unabhängiger Formular-, Tabellen- oder Minispieloberflächen entstehen lassen.
+
+### 5. iPad-Bedienung und Abnahme der Überarbeitungsphase
+
+- Zu kleine Knöpfe, Münzen, Schlosswalzen und Hotspots vergrößern. Primäre Touchziele mindestens 48×48 CSS px auf dem tatsächlich gerenderten iPad-Viewport; sichtbare Grafik und großzügige Trefferfläche dürfen getrennt sein, sich aber nicht gegenseitig blockieren.
+- Querformat bei 1024×768 und auf dem realen Ziel-iPad mit Safari-Leisten prüfen. Falls die Fläche nicht reicht, eine passende Nahansicht oder klaren Scrollbereich anbieten, statt die Steuerung immer kleiner zu skalieren.
+- Tap-Alternativen zu Drag, Fokusmarkierung, lesbare Schrift, Kontrast, reduzierte Bewegung und die bestehenden Abbruch-/Speicherregeln erhalten. Auffindbarkeit darf nicht ausschließlich von Farbe, Hover oder Animation abhängen.
+- Erneuter gemeinsamer Test mit zwei Erwachsenen: Prolog ohne mündliche Bedienungsanleitung bewältigen; nach dem ersten Gegenstand wissen, wie er eingesetzt wird; sämtliche Raumwechsel ohne obere Navigationsleiste finden.
+- Halle und anschließend jeden Raum bei Spielgröße visuell abnehmen. Waage in Gleichgewicht und beiden Neigungen prüfen; Münzen, Ketten und Schalen bleiben verbunden und bedienbar.
+- Bestehende fachliche Regressionstests, gespeicherte Spielstände und vollständigen Spielweg bis zum Finale erhalten. Auf GitHub Pages erneut tatsächlich veröffentlichte Dateien und Bedienbarkeit prüfen. Die Überarbeitungsphase gilt erst nach einem erneuten praktischen iPad-Spieltest als abgeschlossen.
 
 PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bilder und Planungsdateien werden vor jedem Commit gegen den aktuellen Branch abgeglichen. Keine Force-Pushes, keine Änderungen an den vier Quellrepositories.
 
