@@ -166,7 +166,7 @@ Fehler direkt auf https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/ rep
 |---|---|
 | JavaScript / Modulgraph | Fehlende Datei war die Ursache, keine neue Spiellogik nötig. Hotfix 67ecc0836e807c6dca5e6657ca9087a287a4d9a1 ergänzt das unveränderte Modul. |
 | Relative Pfade / Großschreibung | Alle erreichbaren Modulpfade bleiben im Repository-Unterpfad. Neuer Veröffentlichungscheck vergleicht exakte Pfade mit dem Git-Bestand statt nur lokalen Dateien. |
-| HTTP / MIME | Übrige Module im öffentlichen Browser mit 200/application-javascript geladen; fehlendes Modul zunächst 404/text-html. Nach Korrektur kein weiterer fehlgeschlagener Modulabruf beim Start. |
+| HTTP / MIME | Übrige Module im öffentlichen Browser mit HTTP 200 und application/javascript geladen; fehlendes Modul zunächst HTTP 404 mit text/html. Nach Korrektur kein weiterer fehlgeschlagener Modulabruf beim Start. |
 | Asset-Manifest | Alle darin genannten Pfade im tatsächlichen Repository-Bestand vorhanden. Keine Bilddatei oder Manifest-Zuordnung für den Hotfix geändert. |
 | Speicher / Migration | Bestehende Migrationstests und gesamter Spielweg weiterhin erfolgreich. Ursache trat vor Auswertung der Speicherverwaltung auf; kein Spielstand gelöscht oder zurückgesetzt. |
 | Tatsächliches Deployment | GitHub-Lauf „pages build and deployment“ für 67ecc0836e807c6dca5e6657ca9087a287a4d9a1 erfolgreich. Danach ausdrücklich die öffentliche Adresse neu geladen und bedient. |
@@ -176,3 +176,11 @@ Fehler direkt auf https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/ rep
 `npm test`: **44/44 bestanden**, alle bisherigen 40 erhalten. Neue Regressionen: erfolgreicher Szenenaufbau vor Freigabe der Menüknöpfe; fehlendes Modul/Initialisierungsfehler; Timeout mit späterer Erholung; Veröffentlichungscheck erkennt fehlende oder falsch geschriebene Modul- und Manifestpfade auch bei vorhandener lokaler Datei. Veröffentlichungscheck auf dem vorgesehenen Git-Dateibaum: 38 Module vollständig.
 
 Die Hörprüfung und realen iPad-Safari-Tests aus Phase 3B bleiben separat offen. Dieser Hotfix ändert weder Audio-/Rätselparameter noch das Spielstandschema.
+
+### Abschließende öffentliche Prüfung des Startschutzes
+
+- Pages-Deployment für a9f7b3f15c1281736d0bf6d7bf0b153cd77bb83e erfolgreich; tatsächlicher Live-Inhalt zusätzlich über Git-Blob-Hashes abgeglichen.
+- 76 öffentliche HTTP-Adressen geprüft: 38 JavaScript-Module, fünf Stylesheets, HTML-Einstieg, 22 Manifestgrafiken und zehn MP3s. Alle HTTP 200; alle Module mit JavaScript-MIME-Typ. Alle geprüften Textdateien bytegenau passend zum veröffentlichten Commit.
+- Auf der öffentlichen Adresse Modulabruf paper-rules.js vorübergehend nur in der Testtab blockiert: verständliche Startfehleranzeige mit technischem Detailbereich und Wiederholen-Knopf erschien. Anschließend Blockierung und Test-Cacheeinstellung vollständig aufgehoben.
+- „Erneut versuchen“ stellte die gespeicherte Halle mit erstem Schlüssel wieder her. Schlüssel angewendet, Arbeitszimmer/Waage geöffnet sowie Notizbuch, Laterne und Einstellungen bedient. Nach Reload blieb das Arbeitszimmer erhalten, data-startup=ready, keine Netzwerk-/JavaScript-Fehler im normalen Prüflauf.
+- Es wurden weder öffentliche Spielstände gelöscht noch Speicher-/Rätselmechaniken für die Reparatur verändert. Der im Testbrowser normal erspielte Fortschritt blieb auch über die simulierte Startstörung erhalten.
