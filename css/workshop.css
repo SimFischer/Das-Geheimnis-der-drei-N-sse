@@ -136,4 +136,14 @@ body[data-reduced=true] .gold-foil.revealed{animation:none;box-shadow:0 0 28px 6
  .desk-right{flex-direction:column}
  .workshop-ui .workshop-tabs button{font-size:12px}
 }
-@media(max-width:520px){.craft-desk{grid-template-columns:1fr}.workshop-ui{--sheet:88vw}}
+@media(max-width:520px){.craft-desk{grid-template-columns:1fr}.workshop-ui{--sheet:88vw}}/* Stanzrätsel: sechs Schablonen am Tischrand */
+.stencil-rack{--slot:min(calc(var(--sheet)*.25),108px);display:grid;grid-template-columns:repeat(var(--cols,1),var(--slot));justify-content:center;gap:16px 22px;padding:12px 0}
+.desk-right .stencil-rack{--cols:2}
+.stencil-slot{position:relative;width:var(--slot);aspect-ratio:1;transform:rotate(var(--tilt));transition:opacity .25s,filter .25s;touch-action:none}
+.stencil-slot .stencil-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 2px #2b170a99)}
+.stencil-slot.placed{opacity:.38;filter:grayscale(.5)}
+.stencil-slot.placed::after{content:"auf der Folie";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:1px 6px;border-radius:8px;background:#3b2412d9;color:#ffe6a8;font-size:11px;white-space:nowrap}
+.stencil-hit{position:absolute;inset:0;min-width:48px;min-height:48px;padding:0;border:0;background:transparent;color:transparent;font-size:0;cursor:grab;box-shadow:none}
+.stencil-hit:hover{background:#ffffff14}.stencil-hit:focus-visible{outline:3px solid #ffd56a;outline-offset:3px}
+.stencil-slot .turn-handle{position:absolute;right:-16px;top:-16px;z-index:2}
+.gold-foil .cut-paper.on-foil svg path:first-child{cursor:pointer}

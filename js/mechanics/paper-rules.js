@@ -1,8 +1,9 @@
-import {WREATH_GOAL,MASK_A,MASK_B,KEY_MASK,MOTIFS,PUNCHES,TEXTS,INKS} from '../../data/workshop.js';
+import {WREATH_GOAL,STENCILS,MAX_STENCILS,KEY_MASK,MOTIFS,PUNCHES,TEXTS,INKS} from '../../data/workshop.js';
 export const rotateMask=m=>m[0].split('').map((_,x)=>m.map(row=>row[x]).reverse().join(''));
 export function turned(m,n){for(let i=0;i<n;i++)m=rotateMask(m);return m;}
-export function overlap(rotation){const b=turned(MASK_B,rotation);return MASK_A.map((row,y)=>[...row].map((v,x)=>v==='1'&&b[y][x]==='1'?'1':'0').join(''));}
-export const layersCorrect=d=>d.a&&d.b&&overlap(d.rotation).join('')===KEY_MASK.join('');
+// Gold remains where every placed stencil has a hole; the layer order does not matter.
+export function overlap(d){const ms=d.placed.map(i=>turned(STENCILS[i].mask,d.rot[i]));return KEY_MASK.map((row,y)=>[...row].map((_,x)=>ms.length&&ms.every(m=>m[y][x]==='1')?'1':'0').join(''));}
+export const layersCorrect=d=>d.placed.length>0&&overlap(d).join('')===KEY_MASK.join('');
 // The wreath is a playful introduction to the tools: only the required motifs
 // in their colors count. Position, rotation and additional decoration are free.
 export function wreathMatch(elements){
@@ -16,7 +17,7 @@ export function cardRequirements(elements){const present=elements.filter(inside)
 export const cardCorrect=e=>{const c=cardRequirements(e);return c.motifs>=3&&c.colors>=2&&c.punch;};
 export function validDocument(d,task){
  if(!d||typeof d!=='object')return false;
- if(task==='layers')return typeof d.a==='boolean'&&typeof d.b==='boolean'&&[0,1,2,3].includes(d.rotation)&&['a','b'].includes(d.top);
+ if(task==='layers')return Array.isArray(d.placed)&&d.placed.length<=MAX_STENCILS&&new Set(d.placed).size===d.placed.length&&d.placed.every(i=>Number.isInteger(i)&&i>=0&&i<STENCILS.length)&&Array.isArray(d.rot)&&d.rot.length===STENCILS.length&&d.rot.every(r=>[0,1,2,3].includes(r));
  if(!['cream','red','green'].includes(d.paper)||!Number.isInteger(d.nextId)||d.nextId<1||d.nextId>100000||!Array.isArray(d.elements)||d.elements.length>60)return false;
  const seen=new Set();
  return d.elements.every(e=>{if(!e||!Number.isInteger(e.id)||e.id<1||e.id>=d.nextId||seen.has(e.id))return false;seen.add(e.id);

@@ -19,4 +19,3 @@
 @keyframes placed-glimmer{50%{filter:drop-shadow(0 0 9px #f4d18c)}}
 body[data-reduced=true] .placed-visual{animation:none}@media(prefers-reduced-motion:reduce){.placed-visual{animation:none!important}}
 .world-bells{position:relative;align-items:flex-start;padding-top:6px}.world-bells>svg{height:auto;aspect-ratio:100/110;flex:1;min-width:0}.world-bells::before{content:'';position:absolute;left:1%;right:1%;top:3px;height:5px;border-radius:2px;background:linear-gradient(#b2884d,#73502c);box-shadow:0 2px 2px #32180e66}
-.aim-target{background:radial-gradient(circle,#8f453a 0 18%,transparent 19% 34%,#d7c299 35% 39%,transparent 40%),url('../assets/objects/zielscheibe-holz.png') center/111% 111%;box-shadow:0 5px 9px #13211b66}

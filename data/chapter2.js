@@ -103,7 +103,7 @@ export const PROMPTS=[
 export const CREATIVE_TEXT='Nicht jedes Schloss braucht einen Schlüssel. Manche öffnen sich nur durch Fantasie. Sucht in eurem Zuhause drei Gegenstände, die auf den ersten Blick überhaupt nichts miteinander zu tun haben. Erfindet daraus gemeinsam eine Weihnachtsgeschichte, in der alle drei eine entscheidende Rolle spielen. Erzählt sie dem Hüter dieses Abenteuers.';
 export const C2_HINTS={
  wardrobe:['Öffnet den Brief neben dem Schrank. Beginnt mit dem Hinweis über die zweite Nuss: Welcher Kopfschmuck bleibt dort übrig?','In Nuss II liegt der silberne Haarschmuck, also gehört die Federkappe in Nuss I und der Schleier in Nuss III. Folgt nun den Paaren: Was gehört zur Federkappe, was zum Haarschmuck?','Nuss I: Federkappe, braungrünes Gewand, hohe Lederstiefel. Nuss II: silberner Haarschmuck, rosafarbenes Gewand, verzierte Schuhe. Nuss III: Schleier, weißes Gewand, helle Schuhe.'],
- aim:['Der Marker entscheidet über den Treffer.','Tippt auf ein Ziel und benutzt Schießen. Nach Fehlschüssen könnt ihr die Bewegung anhalten.','Ihr dürft beliebig oft schießen. Die Bewegung kann angehalten werden.'],
+ aim:['Beobachtet die Bahn des Fadenkreuzes, bevor ihr schießt. Nur die rote Mitte zählt.','Das Fadenkreuz kreuzt die Mitte immer an derselben Stelle seiner Bahn. Tippt kurz bevor es dort ankommt.','Ihr habt unbegrenzt viele Pfeile. Nach einigen Fehlschüssen könnt ihr das Fadenkreuz verlangsamen.'],
  investigation:['Sucht erst die beiden Spuren im Raum.','Wer besitzt einen Eiskristall? Wer war nach dem Glockenschlag draußen?','Eiskristall: Fuchs, Schwan, Eule. Terrasse: Hirsch, Eule, Schmetterling. Nur Eule passt zu beidem. Belegt dies mit C (Garderobe) und B oder F (Terrasse).'],
  creativity:['Wählt gemeinsam drei Haushaltsgegenstände.','Würfelt die drei Vorgaben und erzählt Simon eure Geschichte.','Es gibt keine automatische Bewertung. Bittet den Gastgeber um den Umschlag.'],
  fairytale:['Habt ihr den Umschlag beim Gastgeber erhalten?','Lest den vierstelligen Code auf der Karte.','Der Gastgeber kann den lokalen Code anzeigen oder die Truhe freigeben.']
@@ -116,13 +116,26 @@ export const freshChapter2=()=>({
  chest:[0,0,0,0]
 });
 export const C2_SCENES=['castle','wardrobe','clearing','ballroom'];
-export function targetLayout(round,t=0,motion='normal'){
- if(round===0)return [{id:'fixed',x:500,y:280,r:95}];
- if(round===1)return [{id:'pendulum',x:500+(motion==='still'?0:Math.sin(t*(motion==='slow'?.00025:.0005))*230),y:270,r:80}];
- return [{id:'left',x:220,y:280,r:80},{id:'middle',x:500,y:200,r:80},{id:'right',x:780,y:320,r:80}];
+// Meisterschützin: timing game in a 1000×600 field. The crosshair follows a fixed path that crosses the
+// active target's centre at phase 0 (and half a period later); only the inner circle (AIM_INNER × r) counts.
+// The UI advances the phase; "slow" only lowers that speed, so the path and the rule stay identical.
+export const AIM_INNER=.4;
+export const AIM_PERIOD=[4000,4400,2600];
+export function targetLayout(round){
+ if(round===0)return [{id:'fixed',x:500,y:250,r:92}];
+ if(round===1)return [{id:'pendulum',x:500,y:240,r:70}];
+ return [{id:'left',x:230,y:270,r:70},{id:'middle',x:500,y:220,r:70},{id:'right',x:770,y:285,r:70}];
 }
-export function shotTarget(aim,targets){
- return targets.find(t=>!aim.hits.includes(t.id)&&Math.hypot(aim.marker.x-t.x,aim.marker.y-t.y)<=t.r+18)?.id||null;
+export const activeTarget=(round,hits)=>targetLayout(round).find(t=>!hits.includes(t.id))||null;
+export function crosshair(round,phase,hits=[]){
+ const r=Math.min(round,2),w=2*Math.PI/AIM_PERIOD[r]*phase,t=activeTarget(r,hits)||targetLayout(r).at(-1);
+ if(r===0)return {x:t.x+320*Math.sin(w),y:t.y};
+ if(r===1)return {x:t.x+300*Math.sin(w),y:t.y+120*Math.sin(2*w)};
+ return {x:t.x+200*Math.sin(w),y:t.y+80*Math.sin(2*w)};
+}
+export function shotTarget(aim,phase){
+ const t=activeTarget(aim.round,aim.hits),p=crosshair(aim.round,phase,aim.hits);
+ return t&&Math.hypot(p.x-t.x,p.y-t.y)<=t.r*AIM_INNER?t.id:null;
 }
 export function prove(suspect,evidence,heard,found){
  if(!found.includes('wardrobe')||!found.includes('terrace'))return {ok:false,message:'Untersucht Garderobenbuch und Terrassenbrief.'};

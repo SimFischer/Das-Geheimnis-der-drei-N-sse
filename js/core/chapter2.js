@@ -1,4 +1,4 @@
-import {freshChapter2,GUESTS,PROMPTS,C2_SCENES,prove,targetLayout,shotTarget,WARDROBE_SOLUTION,WARDROBE_WRONG,emptyNuts,wardrobeSolved,wardrobeFull} from '../../data/chapter2.js';
+import {freshChapter2,GUESTS,PROMPTS,C2_SCENES,prove,crosshair,shotTarget,WARDROBE_SOLUTION,WARDROBE_WRONG,emptyNuts,wardrobeSolved,wardrobeFull} from '../../data/chapter2.js';
 const add=(a,x)=>{if(!a.includes(x))a.push(x);};
 export function finishChapter2(s,id){
  if(s.solved.includes(id))return;
@@ -49,19 +49,19 @@ export function chapter2Action(s,a,config={}){
   if(!wardrobeFull(c.wardrobe.nuts))return fail('Legt zuerst alle neun Kleidungsstücke in die Nüsse.');
   if(!wardrobeSolved(c.wardrobe.nuts))return fail(WARDROBE_WRONG);
   finishChapter2(s,'wardrobe');break;}
- case 'c2.marker':
-  if(!Number.isFinite(a.x)||!Number.isFinite(a.y))return fail('Ungültige Zielposition.');
-  c.aim.marker={x:Math.max(0,Math.min(1000,a.x)),y:Math.max(0,Math.min(600,a.y))};break;
  case 'c2.motion':
-  if(!['normal','slow','still'].includes(a.value))return fail('Ungültige Bewegung.');
+  if(!['normal','slow'].includes(a.value))return fail('Ungültige Bewegung.');
   c.aim.motion=a.value;break;
  case 'c2.shoot':{
+  // time = phase of the automatic crosshair path; there is no free placement.
   if(!s.solved.includes('wardrobe'))return fail('Findet zuerst die drei Gewänder.');
   if(s.solved.includes('aim'))break;
-  const hit=shotTarget(c.aim,targetLayout(c.aim.round,Number.isFinite(a.time)?a.time:0,c.aim.motion));
+  if(!Number.isFinite(a.time))return fail('Ungültiger Schuss.');
+  const p=crosshair(c.aim.round,a.time,c.aim.hits);c.aim.marker={x:Math.max(0,Math.min(1000,p.x)),y:Math.max(0,Math.min(600,p.y))};
+  const hit=shotTarget(c.aim,a.time);
   if(!hit){c.aim.misses++;break;}
   add(c.aim.hits,hit);
-  if(c.aim.hits.length===(c.aim.round===2?3:1)){c.aim.round++;c.aim.hits=[];}
+  if(c.aim.hits.length===(c.aim.round===2?3:1)){c.aim.round++;c.aim.hits=[];c.aim.misses=0;}
   if(c.aim.round===3)finishChapter2(s,'aim');break;}
  case 'c2.hear':
   if(!s.solved.includes('aim'))return fail('Die Einladung zum Ball fehlt noch.');

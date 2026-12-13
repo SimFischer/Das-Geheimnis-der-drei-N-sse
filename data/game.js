@@ -1,4 +1,4 @@
-export const CONTENT_VERSION = 'phase3c-1';
+export const CONTENT_VERSION = 'phase3c-2';
 export const LETTER = 'Liebe Mama, lieber Papa, in alten Märchen heißt es, dass drei Haselnüsse genügen, um das Schicksal zu verändern. Ganz so einfach möchte ich es euch dieses Weihnachten allerdings nicht machen. Vor euch liegt eine Kiste, die ein besonderes Geheimnis birgt. Drei Nüsse weisen euch den Weg. Wissen allein wird euch nicht ans Ziel bringen: Ihr braucht Einfallsreichtum, ein gutes Auge, gegenseitiges Vertrauen und vielleicht ein wenig Weihnachtsmagie. Manche Hinweise findet ihr hier. Andere befinden sich näher, als ihr denkt. Viel Erfolg! Euer Simon';
 export const MESSAGE = 'WO ERINNERUNGEN AN DER WAND HAENGEN';
 export const SYMBOLS = [{id:'key',label:'Schlüssel'},{id:'star',label:'Stern'},{id:'compass',label:'Zirkel'},{id:'square',label:'Winkel'}];

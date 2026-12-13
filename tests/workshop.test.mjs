@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import {fresh,transition,VERSION} from '../js/core/state.js';
 import {valid,createPersistence,KEY} from '../js/core/save.js';
 import {CONTENT_VERSION} from '../data/game.js';
-import {WREATH,blankDocument} from '../data/workshop.js';
+import {WREATH,blankDocument,STENCILS,STENCIL_SOLUTION} from '../data/workshop.js';
 import {wreathMatch,layersCorrect,overlap,cardRequirements,cardCorrect} from '../js/mechanics/paper-rules.js';
 import {VILLAGE,DESTINATIONS} from '../data/village.js';
 import {route,free,lineFree} from '../js/core/navigation.js';
-import {maskPath,layersArt} from '../js/ui/paper-art.js';
-import {targetLayout} from '../data/chapter2.js';
+import {maskPath} from '../js/ui/paper-art.js';
 import {CAROLS,shuffleCards,ORGAN_CODE,BELL_SEQUENCES,TRACKS} from '../data/music.js';
 const act=(s,a)=>{const r=transition(s,a);assert.ok(r.ok,r.message);assert.ok(valid(r.state),'reachable state validates: '+a.type);return r.state;};
 function begin(){let s=act(fresh(),{type:'hostChapter2',id:'fairytale'});s=act(s,{type:'nut3'});return act(s,{type:'scene',id:'workshop'});}
@@ -33,12 +32,15 @@ test('freely arranged wreath completes through the ordinary state path; incomple
  s=edit(s,'wreath',loose);s=act(s,{type:'w.check',task:'wreath'});assert.deepEqual(s.workshop.done,['wreath']);assert.ok(valid(s));
  s=act(s,{type:'w.task',task:'wreath'});assert.equal(s.workshop.task,'wreath');assert.ok(valid(s),'staying on the finished page remains a valid save');
 });
-test('all four actual AND masks have exactly one solution; both transparent layers are required',()=>{
- assert.deepEqual([0,1,2,3].map(rotation=>!!layersCorrect({a:true,b:true,rotation})),[false,true,false,false]);
- assert.deepEqual(overlap(1),['01110','01010','01110','00100','00110']);
- assert.equal(layersCorrect({a:false,b:true,rotation:1}),false);assert.equal(layersCorrect({a:true,b:false,rotation:1}),false);
+test('six stencils: exactly one selection and orientation leaves the key, two correct ones nearly do',()=>{
+ const found=[];
+ for(let mask=1;mask<64;mask++){const placed=[0,1,2,3,4,5].filter(i=>mask>>i&1);if(placed.length>3)continue;
+  for(let r=0;r<4**placed.length;r++){const rot=[0,0,0,0,0,0];placed.forEach((id,q)=>rot[id]=Math.floor(r/4**q)%4);if(layersCorrect({placed,rot}))found.push(placed.map(i=>i+'@'+rot[i]).join(' '));}}
+ assert.deepEqual(found,['0@1 2@2 4@3']);
+ assert.ok(layersCorrect(STENCIL_SOLUTION)&&layersCorrect({...STENCIL_SOLUTION,placed:[4,0,2]}),'order is irrelevant');
+ const pair=overlap({placed:[0,2],rot:STENCIL_SOLUTION.rot}).join('').split('').filter(v=>v==='1').length;assert.equal(pair,12);
+ assert.equal(new Set(STENCILS.map(s=>s.mask.join(''))).size,6);
  assert.ok(maskPath(['10000','00000','00000','00000','00000']).includes('M0 0h20v20h-20Z'));
- assert.equal((layersArt({a:true,b:true,rotation:1,top:'a'}).match(/fill-rule="evenodd"/g)||[]).length,2);
 });
 test('free card checks present, inside elements; ribbons, paper and punch colors do not count as ink',()=>{
  const d=card();assert.ok(cardCorrect(d.elements));
@@ -49,9 +51,9 @@ test('free card checks present, inside elements; ribbons, paper and punch colors
 });
 test('ordinary workshop workflow, isolated reset/undo/redo, save at every stage, idempotent key',()=>{
  let s=begin();s=edit(s,'wreath',wreath());s=act(s,{type:'w.undo'});assert.equal(s.workshop.documents.wreath.present.elements.length,0);s=act(s,{type:'w.redo'});assert.equal(s.workshop.documents.wreath.present.elements.length,9);
- s=act(s,{type:'w.check'});s=edit(s,'layers',{a:true,b:true,rotation:1,top:'b'});
+ s=act(s,{type:'w.check'});s=edit(s,'layers',STENCIL_SOLUTION);
  let stored='';const p=createPersistence(()=>({setItem:(k,v)=>stored=v,getItem:()=>stored}));p.save(s);assert.deepEqual(p.load().state,s);
- s=act(s,{type:'w.reset'});assert.equal(s.workshop.documents.layers.present.a,false);assert.equal(s.workshop.documents.wreath.present.elements.length,9);s=act(s,{type:'w.undo'});s=act(s,{type:'w.check'});
+ s=act(s,{type:'w.reset'});assert.deepEqual(s.workshop.documents.layers.present.placed,[]);assert.equal(s.workshop.documents.wreath.present.elements.length,9);s=act(s,{type:'w.undo'});s=act(s,{type:'w.check'});
  s=edit(s,'card',card());p.save(s);s=p.load().state;assert.ok(cardCorrect(s.workshop.documents.card.present.elements));s=act(s,{type:'w.check'});assert.equal(s.flags.includes('churchOpen'),false);
  p.save(s);s=p.load().state;s=act(s,{type:'w.collect'});s=act(s,{type:'w.collect'});assert.equal(s.inventory.filter(x=>x==='paperKey').length,1);assert.deepEqual(s.seals.earned,['seal1','seal2']);assert.ok(s.flags.includes('churchOpen'));
  s=act(s,{type:'scene',id:'village'});p.save(s);assert.deepEqual(p.load().state,s);
@@ -79,10 +81,10 @@ test('connected ordinary state path from prologue through chapters I/II to churc
  for(let i=0;i<4;i++)while(s.lock[i]!==i)s=act(s,{type:'wheel',index:i,delta:1});s=act(s,{type:'safeCheck'});
  s=act(s,{type:'scene',id:'hall'});s=act(s,{type:'insert',id:'seal1'});s=act(s,{type:'nut2'});s=act(s,{type:'scene',id:'wardrobe'});
  for(let nut=0;nut<3;nut++)for(let kind=0;kind<3;kind++)s=act(s,{type:'c2.place',kind,value:nut,nut});s=act(s,{type:'c2.transform'});
- s=act(s,{type:'scene',id:'clearing'});while(s.chapter2.aim.round<3){const a=s.chapter2.aim,t=targetLayout(a.round,0,a.motion).find(t=>!a.hits.includes(t.id));s=act(s,{type:'c2.marker',x:t.x,y:t.y});s=act(s,{type:'c2.shoot',time:0});}
+ s=act(s,{type:'scene',id:'clearing'});while(s.chapter2.aim.round<3)s=act(s,{type:'c2.shoot',time:0});
  s=act(s,{type:'scene',id:'ballroom'});for(const id of ['wardrobe','terrace'])s=act(s,{type:'c2.find',id});for(const [guest,topic] of [['C','wardrobe'],['B','terrace']]){s=act(s,{type:'c2.hear',guest,topic});s=act(s,{type:'c2.evidence',guest,topic});}s=act(s,{type:'c2.suspect',id:'D'});s=act(s,{type:'c2.prove'});for(let index=0;index<3;index++)s=act(s,{type:'c2.roll',index,value:index});for(const [index,value] of [2,4,1,2].entries())for(let i=0;i<value;i++)s=act(s,{type:'c2.chestWheel',index,delta:1});s=act(s,{type:'c2.chestCheck'});
  s=act(s,{type:'scene',id:'hall'});s=act(s,{type:'insert',id:'seal2'});s=act(s,{type:'nut3'});s=act(s,{type:'scene',id:'village'});s=act(s,{type:'village.position',position:DESTINATIONS[0].entrance});s=act(s,{type:'scene',id:'workshop'});
- s=edit(s,'wreath',wreath());s=act(s,{type:'w.check'});s=edit(s,'layers',{a:true,b:true,rotation:1,top:'a'});s=act(s,{type:'w.check'});s=edit(s,'card',card());s=act(s,{type:'w.check'});s=act(s,{type:'w.collect'});s=act(s,{type:'scene',id:'village'});assert.ok(s.flags.includes('churchOpen'));assert.equal(s.finale.completed,false);
+ s=edit(s,'wreath',wreath());s=act(s,{type:'w.check'});s=edit(s,'layers',{...STENCIL_SOLUTION,placed:[4,2,0]});s=act(s,{type:'w.check'});s=edit(s,'card',card());s=act(s,{type:'w.check'});s=act(s,{type:'w.collect'});s=act(s,{type:'scene',id:'village'});assert.ok(s.flags.includes('churchOpen'));assert.equal(s.finale.completed,false);
  // Extend the existing full path through phase 3B without skipping any puzzle.
  s=act(s,{type:'scene',id:'church'});for(const [index,song] of CAROLS.entries())s=act(s,{type:'music.assign',index,id:song.id});s=act(s,{type:'music.assignCheck'});
  s=act(s,{type:'music.memoryStart',order:shuffleCards(()=>.3)});for(let i=0;i<5;i++){s=act(s,{type:'music.memoryFlip',id:i*2});s=act(s,{type:'music.memoryFlip',id:i*2+1});}

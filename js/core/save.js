@@ -6,6 +6,7 @@ import {freshMusic,validMusic} from './music.js';
 import {MUSIC_HINTS} from '../../data/music.js';
 import {freshMachine,validMachine} from './machine.js';
 import {MACHINE_HINTS} from '../../data/machine.js';
+import {STENCIL_SOLUTION,blankDocument} from '../../data/workshop.js';
 export const KEY='drei-nuesse.save.v1';
 // Validation + injectable storage adapted from Spurenleser js/save.js (292d668).
 const ids=(a,allowed)=>Array.isArray(a)&&a.length<=100&&new Set(a).size===a.length&&a.every(x=>allowed.includes(x));
@@ -83,7 +84,13 @@ export function migrateEnvelope(e){
   }
  }
  if(e.schemaVersion===4&&e.contentVersion==='phase3b-2'){
-  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;e.state.machine=freshMachine();
+  e=structuredClone(e);e.contentVersion='phase3c-1';e.state.machine=freshMachine();
+ }
+ if(e.schemaVersion===4&&e.contentVersion==='phase3c-1'){
+  // Two-layer puzzle became six stencils; a finished page keeps its solved state, open work starts fresh.
+  e=structuredClone(e);e.contentVersion=CONTENT_VERSION;const w=e.state?.workshop,h=w?.documents?.layers;
+  if(h)w.documents.layers={present:w.done?.includes('layers')?structuredClone(STENCIL_SOLUTION):blankDocument('layers'),past:[],future:[]};
+  const aim=e.state?.chapter2?.aim;if(aim?.motion==='still')aim.motion='slow';
  }
  return e;
 }

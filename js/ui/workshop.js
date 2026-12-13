@@ -1,4 +1,4 @@
-import {TASKS,INKS,MOTIFS,PUNCHES,TEXTS,WREATH,WREATH_GOAL,WREATH_DONE,WREATH_STAMPS,MASK_A,MASK_B} from '../../data/workshop.js';
+import {TASKS,INKS,MOTIFS,PUNCHES,TEXTS,WREATH,WREATH_GOAL,WREATH_DONE,WREATH_STAMPS,STENCILS,MAX_STENCILS} from '../../data/workshop.js';
 import {cardRequirements,wreathMatch,layersCorrect,dimensions} from '../mechanics/paper-rules.js';
 import {documentArt,svgPaper,motifArt,maskPath,keyTarget,paperColor} from './paper-art.js';
 import {button,esc} from './dom.js';
@@ -40,7 +40,7 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
  }
  function guidance(task,done){
   if(done)return task==='wreath'?WREATH_DONE:task==='layers'?LAYER_DONE:'Eure Karte ist im Musterbuch bewahrt.';
-  if(task==='layers')return 'Tippt ein Papier an, um es auf die Goldfolie zu legen oder wieder abzuheben. Der goldene Griff dreht die grüne Lage.';
+  if(task==='layers')return 'Tippt oder zieht eine Schablone auf die Goldfolie (höchstens drei). Papier auf der Folie antippen hebt sie ab, ↻ dreht sie.';
   if(selected)return 'Verschiebt den Abdruck mit dem Finger. Der goldene Griff dreht ihn, das rote ✕ entfernt ihn.';
   if(!tool)return looseInk?'Das Stempelkissen '+INKS[looseInk][0]+' ist geöffnet. Nehmt nun einen Stempel aus der Kiste.':'Nehmt einen Holzstempel aus der Kiste'+(task==='card'?' oder ein Papiermotiv vom Tisch.':'.');
   if(inkTools.includes(tool.kind)&&!tool.color)return 'Tupft den Stempel nun auf ein Stempelkissen.';
@@ -97,7 +97,7 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
   const tb=(label,fn,disabled,cls='')=>{const b=button(label,fn,bar,cls);b.disabled=!!disabled;return b;};
   for(const [icon,label,type,empty] of [['↶','Rückgängig','w.undo',!h.past.length],['↷','Wiederholen','w.redo',!h.future.length]]){const b=tb(icon,()=>{selected=null;action(type);},done||empty,'icon-tool');b.setAttribute('aria-label',label);b.title=label;}
   tb('Neu beginnen',()=>{if(confirm('Nur diese Arbeit zurücksetzen? Die übrigen Arbeiten bleiben erhalten.')){selected=null;action('w.reset');}},done);
-  if(!done)moreMenu(bar,task,h.present);
+  if(!done&&task!=='layers')moreMenu(bar,task,h.present);
  }
  function drawBook(right,task,h,done){
   const book=make('div','desk-book',right);book.innerHTML='<img class="book-img" src="'+BOOK_IMG+'" alt="" draggable="false">';
@@ -108,7 +108,7 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
    const list=make('ul','book-list',rp);for(const p of m.parts){const li=make('li',p.have>=p.count?'met':'',list);li.innerHTML=motifSvg(p.motif,INKS[p.color][1])+'<span>'+p.have+' / '+p.count+'</span>';li.setAttribute('aria-label',p.have+' von '+p.count+' '+p.label);}
    make('p','book-small',rp,'Anordnung frei');
   }else if(task==='layers'){
-   lp.innerHTML=keyTarget();make('p','book-title',rp,'Dieses Zeichen soll im Gold erscheinen.');make('p','book-small',rp,'Gold leuchtet nur, wo beide Papiere ein Loch haben.');
+   lp.innerHTML=keyTarget();make('p','book-title',rp,'Dieses Zeichen soll im Gold erscheinen.');make('p','book-small',rp,'Nur drei der sechs Schablonen gehören zusammen.');
   }else{
    const c=cardRequirements(h.present.elements);make('p','book-title',lp,'Eure Karte');
    const list=make('ul','book-checks',lp);for(const [ok,text] of [[c.motifs>=3,Math.min(c.motifs,3)+'/3 Stempelmotive'],[c.colors>=2,Math.min(c.colors,2)+'/2 Kissenfarben'],[c.punch,'1 Papiermotiv']])make('li',ok?'met':'',list,(ok?'✓ ':'○ ')+text);
@@ -190,41 +190,47 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
   svg.addEventListener('pointercancel',cancel,{signal:rs});window.addEventListener('blur',cancel,{signal:rs});
  }
  function drawLayers(left,center,right,d,done,rs){
-  const color={a:INKS.red[1],b:INKS.green[1]},name={a:'Rote Lage',b:'Grüne Lage'};
-  const paper=id=>{
-   const el=make('div','cut-paper paper-'+id+(d[id]?' on-foil':' resting'));el.dataset.layer=id;
-   // A paper margin around the 5×5 grid makes each layer read as one cut sheet.
-   const path='M-5 -5H105V105H-5Z'+maskPath(id==='a'?MASK_A:MASK_B).replace('M0 0H100V100H0Z','');
-   el.innerHTML='<svg viewBox="-5 -5 110 110" style="transform:rotate('+(id==='b'?d.rotation*90:0)+'deg)"><path d="'+path+'" fill-rule="evenodd" fill="'+color[id]+'"/><path d="'+path+'" fill-rule="evenodd" fill="url(#paper-fibre)" opacity=".3" pointer-events="none"/><path d="'+path+'" fill-rule="evenodd" fill="none" stroke="#0004" stroke-width=".6" pointer-events="none"/></svg>';
-   const sheet=el.querySelector('path');sheet.setAttribute('aria-hidden','true');
-   // Resting sheets react anywhere; on the foil only the paper itself, so the lower sheet stays reachable through holes.
-   if(!done){el.addEventListener('click',e=>{if(e.target.closest('button'))return;edit(doc=>{doc[id]=!doc[id];if(doc[id])doc.top=id;}).ok&&afterEdit();},{signal:rs});
-    const toggle=button(name[id]+(d[id]?' abheben':' auflegen'),()=>edit(doc=>{doc[id]=!doc[id];if(doc[id])doc.top=id;}).ok&&afterEdit(),el,'sr-only');toggle.tabIndex=0;
-    if(id==='b'){const turn=button('↻',()=>edit(doc=>doc.rotation=(doc.rotation+1)%4).ok&&afterEdit(),el,'turn-handle');turn.setAttribute('aria-label','Grüne Lage im Uhrzeigersinn drehen');}}
-   return el;
+  // Six stencils stay on the desk as slots; up to three lie on the gold foil. Tap or drag a slot onto the foil,
+  // tap paper on the foil to lift that stencil, ↻ turns a stencil wherever it lies.
+  const sheetSvg=(i,cls='')=>{const path='M-5 -5H105V105H-5Z'+maskPath(STENCILS[i].mask).replace('M0 0H100V100H0Z','');
+   return '<svg class="'+cls+'" viewBox="-5 -5 110 110" style="transform:rotate('+d.rot[i]*90+'deg)"><path d="'+path+'" fill-rule="evenodd" fill="'+STENCILS[i].color+'"/><path d="'+path+'" fill-rule="evenodd" fill="url(#paper-fibre)" opacity=".3" pointer-events="none"/><path d="'+path+'" fill-rule="evenodd" fill="none" stroke="#0005" stroke-width=".7" pointer-events="none"/></svg>';};
+  const toggle=i=>{
+   if(!d.placed.includes(i)&&d.placed.length>=MAX_STENCILS){say('Höchstens drei Schablonen passen übereinander. Hebt zuerst eine ab.');nudge('.gold-foil');return;}
+   edit(doc=>{doc.placed=doc.placed.includes(i)?doc.placed.filter(x=>x!==i):[...doc.placed,i];}).ok&&afterEdit();
   };
-  const restA=make('div','layer-rest',left);make('span','desk-label',restA,name.a+' · bleibt gerade');
-  const foilWrap=make('div','paper-wrap',center),foil=raster(make('div','gold-foil'+(done?' revealed':''),foilWrap),'goldfolie.png');foil.setAttribute('role','img');foil.setAttribute('aria-label','Goldfolie. Aufgelegt: '+(['a','b'].filter(id=>d[id]).map(id=>name[id]).join(' und ')||'nichts')+'. Grüne Lage um '+d.rotation*90+' Grad gedreht.');
+  const turn=i=>edit(doc=>doc.rot[i]=(doc.rot[i]+1)%4).ok&&afterEdit();
+  const foilWrap=make('div','paper-wrap',center),foil=raster(make('div','gold-foil'+(done?' revealed':''),foilWrap),'goldfolie.png');foil.setAttribute('role','img');foil.setAttribute('aria-label','Goldfolie. Aufgelegt: '+(d.placed.map(i=>STENCILS[i].name+' um '+d.rot[i]*90+' Grad gedreht').join(', ')||'nichts')+'.');
   foil.innerHTML='<svg class="foil-art" viewBox="-5 -5 110 110" aria-hidden="true"><defs><linearGradient id="foil-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D58E"/><stop offset=".45" stop-color="#C99436"/><stop offset=".6" stop-color="#F6DC9B"/><stop offset="1" stop-color="#B07C28"/></linearGradient><filter id="paper-fibre-f"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .88  0 0 0 .9 0"/></filter><pattern id="paper-fibre" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" filter="url(#paper-fibre-f)"/></pattern></defs><rect x="-5" y="-5" width="110" height="110" fill="url(#foil-sheen)"/></svg>';
-  const restB=make('div','layer-rest',right);make('span','desk-label',restB,name.b+' · drehbar');
-  const order=d.top==='a'?['b','a']:['a','b'];
-  for(const id of order){const p=paper(id);(d[id]?foil:id==='a'?restA:restB).append(p);}
-  // Small transitions after re-render: the green sheet turns, a sheet settles on the foil.
-  if(lastLayers){const bEl=root.querySelector('.paper-b svg');if(bEl&&lastLayers.rotation!==d.rotation){const from=(d.rotation===(lastLayers.rotation+1)%4?d.rotation-1:d.rotation+1)*90;services.animate(bEl,[{transform:'rotate('+from+'deg)'},{transform:'rotate('+d.rotation*90+'deg)'}],{duration:380,signal:rs});}
-   for(const id of ['a','b'])if(d[id]&&!lastLayers[id]){const el=root.querySelector('.paper-'+id);if(el)services.animate(el,[{transform:'scale(1.08) translateY(-10px)',opacity:.6},{transform:'none',opacity:1}],{duration:320,signal:rs});}}
-  lastLayers={...d};
+  for(const i of d.placed){const el=make('div','cut-paper on-foil',foil);el.dataset.stencil=i;el.innerHTML=sheetSvg(i);
+   if(!done)el.querySelector('path').addEventListener('click',()=>toggle(i),{signal:rs});}
+  const racks=[make('div','stencil-rack',left),make('div','stencil-rack',right)];
+  let drag=null;
+  STENCILS.forEach((s,i)=>{
+   const on=d.placed.includes(i),slot=make('div','stencil-slot'+(on?' placed':''),racks[i<3?0:1]);slot.dataset.slot=i;slot.style.setProperty('--tilt',[-4,3,-2,4,-3,2][i]+'deg');
+   slot.innerHTML=sheetSvg(i,'stencil-art');slot.querySelector('svg').setAttribute('aria-hidden','true');
+   if(done)return;
+   const b=button(s.name+(on?' von der Goldfolie abheben':' auf die Goldfolie legen'),()=>toggle(i),slot,'stencil-hit');b.setAttribute('aria-pressed',on);
+   const t=button('↻',()=>turn(i),slot,'turn-handle');t.setAttribute('aria-label',s.name+' im Uhrzeigersinn drehen');
+   // Dragging a slot onto the foil places it; dragging a placed slot away lifts it.
+   b.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{b.setPointerCapture(e.pointerId);}catch{}},{signal:rs});
+   b.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>10)drag.moved=true;if(drag.moved)slot.style.transform='translate('+dx+'px,'+dy+'px) scale(1.05)';},{signal:rs});
+   b.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const moved=drag.moved;drag=null;slot.style.transform='';if(!moved)return;
+    b.dataset.dragged='1';const f=foil.getBoundingClientRect(),over=e.clientX>=f.left&&e.clientX<=f.right&&e.clientY>=f.top&&e.clientY<=f.bottom;if(over!==on)toggle(i);},{signal:rs});
+   b.addEventListener('pointercancel',()=>{drag=null;slot.style.transform='';},{signal:rs});
+   b.addEventListener('click',e=>{if(b.dataset.dragged){e.stopImmediatePropagation();delete b.dataset.dragged;}},{capture:true,signal:rs});
+  });
+  // Small transitions after re-render: a stencil turns or settles on the foil.
+  if(lastLayers)d.placed.concat([0,1,2,3,4,5]).forEach(i=>{
+   const el=foil.querySelector('[data-stencil="'+i+'"]');
+   if(el&&!lastLayers.placed.includes(i))services.animate(el,[{transform:'scale(1.08) translateY(-10px)',opacity:.6},{transform:'none',opacity:1}],{duration:320,signal:rs});
+   if(lastLayers.rot[i]!==d.rot[i])for(const svg of root.querySelectorAll('[data-stencil="'+i+'"] svg,[data-slot="'+i+'"] svg'))services.animate(svg,[{transform:'rotate('+(d.rot[i]*90-90)+'deg)'},{transform:'rotate('+d.rot[i]*90+'deg)'}],{duration:340,signal:rs});
+  });
+  lastLayers=structuredClone(d);
  }
  function moreMenu(bar,task,d){
   const menu=make('details','more-tools',bar);menu.open=menuOpen;menu.addEventListener('toggle',()=>menuOpen=menu.open);
   make('summary','',menu,'Weitere Bedienung');const panel=make('div','more-panel',menu);
   const mb=(label,fn,disabled)=>{const b=button(label,fn,panel);b.disabled=!!disabled;return b;};
-  if(task==='layers'){
-   const flip=id=>edit(doc=>{doc[id]=!doc[id];if(doc[id])doc.top=id;}).ok&&afterEdit();
-   mb('Rote Lage '+(d.a?'abheben':'auflegen'),()=>flip('a'));mb('Grüne Lage '+(d.b?'abheben':'auflegen'),()=>flip('b'));
-   mb('Grüne Lage 90° nach rechts',()=>edit(doc=>doc.rotation=(doc.rotation+1)%4).ok&&afterEdit());mb('Grüne Lage 90° nach links',()=>edit(doc=>doc.rotation=(doc.rotation+3)%4).ok&&afterEdit());
-   mb((d.top==='a'?'Grüne':'Rote')+' Lage nach oben',()=>edit(doc=>doc.top=doc.top==='a'?'b':'a'));
-   return;
-  }
   const label=e=>(e.kind==='text'?'»'+e.motif+'«':e.kind==='ribbon'?'Schleife':(e.kind==='punch'?'Papier-':'')+(MOTIFS[e.motif]||PUNCHES[e.motif]))+' '+e.id;
   make('p','more-heading',panel,'Abdruck auswählen');const list=make('div','more-list',panel);
   for(const e of d.elements){const b=button(label(e),()=>{selected=e.id;draw();},list);b.setAttribute('aria-pressed',selected===e.id);}

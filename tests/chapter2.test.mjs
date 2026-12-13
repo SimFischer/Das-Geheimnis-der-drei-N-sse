@@ -2,11 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fresh,transition} from '../js/core/state.js';
 import {valid,createPersistence,KEY} from '../js/core/save.js';
-import {GUESTS,prove,targetLayout,shotTarget,CLOTHES,WARDROBE_CLUES,WARDROBE_SOLUTION,WARDROBE_WRONG,wardrobeClues,wardrobeSolved} from '../data/chapter2.js';
+import {GUESTS,prove,crosshair,shotTarget,AIM_PERIOD,CLOTHES,WARDROBE_CLUES,WARDROBE_SOLUTION,WARDROBE_WRONG,wardrobeClues,wardrobeSolved} from '../data/chapter2.js';
 function act(s,a,config){const r=transition(s,a,config);assert.ok(r.ok,r.message);assert.ok(valid(r.state),'reachable chapter-II state validates');return r.state;}
 function start(){return act(act(fresh(),{type:'hostComplete',id:'safe'}),{type:'nut2'});}
 function dress(s){for(let nut=0;nut<3;nut++)for(let kind=0;kind<3;kind++)s=act(s,{type:'c2.place',kind,value:nut,nut});return act(s,{type:'c2.transform'});}
-function aim(s){while(s.chapter2.aim.round<3){const a=s.chapter2.aim,t=targetLayout(a.round,0,a.motion).find(t=>!a.hits.includes(t.id));s=act(s,{type:'c2.marker',x:t.x,y:t.y});s=act(s,{type:'c2.shoot',time:0});}return s;}
+function aim(s){while(s.chapter2.aim.round<3)s=act(s,{type:'c2.shoot',time:0});return s;}
 function investigate(s){for(const id of ['wardrobe','terrace'])s=act(s,{type:'c2.find',id});for(const [guest,topic] of [['C','wardrobe'],['F','terrace']]){s=act(s,{type:'c2.hear',guest,topic});s=act(s,{type:'c2.evidence',guest,topic});}s=act(s,{type:'c2.suspect',id:'D'});return act(s,{type:'c2.prove'});}
 test('ordinary chapter II through second seal and third nut, repeated rewards idempotent',()=>{
  let s=start();s=act(s,{type:'scene',id:'castle'});s=act(s,{type:'scene',id:'wardrobe'});s=dress(s);
@@ -77,16 +77,17 @@ test('partial arrangement survives save and load; old dropdown saves migrate wit
  raw=legacy(true,[0,1,2]);let l=p.load();assert.equal(l.status,'loaded');assert.ok(l.state.solved.includes('wardrobe'));assert.deepEqual(l.state.chapter2.wardrobe.nuts,WARDROBE_SOLUTION);
  raw=legacy(false,[0]);l=p.load();assert.equal(l.status,'loaded');assert.deepEqual(l.state.chapter2.wardrobe.nuts,[[0,0,0],[-1,-1,-1],[-1,-1,-1]]);
  raw=legacy(false,[]);l=p.load();assert.equal(l.status,'loaded');assert.deepEqual(l.state.chapter2.wardrobe.nuts,[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]]);
-});test('aim uses actual overlap, moving target, unlimited misses, persisted multi-target hits',()=>{
+});test('aim is timing-only: inner circle at path phase, unlimited misses, sequential targets persist',()=>{
  let s=dress(start());
- assert.notEqual(targetLayout(1,0)[0].x,targetLayout(1,2000)[0].x);
- assert.equal(targetLayout(1,2000,'still')[0].x,500);
- s=act(s,{type:'c2.marker',x:0,y:0});
- for(let i=0;i<20;i++)s=act(s,{type:'c2.shoot',time:0});
+ assert.equal(transition(s,{type:'c2.marker',x:500,y:250}).ok,false);
+ assert.notEqual(crosshair(1,0).y,crosshair(1,AIM_PERIOD[1]/8).y);
+ for(let i=0;i<20;i++)s=act(s,{type:'c2.shoot',time:AIM_PERIOD[0]/4});
  assert.equal(s.chapter2.aim.round,0);assert.equal(s.chapter2.aim.misses,20);
- while(s.chapter2.aim.round<2){const target=targetLayout(s.chapter2.aim.round)[0];s=act(s,{type:'c2.marker',x:target.x,y:target.y});s=act(s,{type:'c2.shoot',time:0});}
- s=act(s,{type:'c2.marker',x:220,y:280});s=act(s,{type:'c2.shoot',time:0});assert.deepEqual(s.chapter2.aim.hits,['left']);
- assert.equal(shotTarget(s.chapter2.aim,targetLayout(2)),null);
+ assert.equal(shotTarget({round:0,hits:[]},AIM_PERIOD[0]/40),null);
+ while(s.chapter2.aim.round<2)s=act(s,{type:'c2.shoot',time:0});
+ assert.equal(s.chapter2.aim.misses,0);
+ s=act(s,{type:'c2.shoot',time:0});assert.deepEqual(s.chapter2.aim.hits,['left']);
+ assert.equal(crosshair(2,0,['left']).x,500);
  const restored=JSON.parse(JSON.stringify(s));assert.ok(valid(restored));assert.deepEqual(restored.chapter2.aim.hits,['left']);
 });
 test('creativity never evaluates story, once-only reroll persists, configured leading-zero code',()=>{

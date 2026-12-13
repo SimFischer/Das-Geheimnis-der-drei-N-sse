@@ -118,10 +118,10 @@ Zielzeit 12–18 Minuten (Entwurf). Zweite Nuss öffnet das Schlossportal; Schlo
 **Migration:** Spielstände bis `phase3b-1` (Dropdown) werden zu `phase3b-2`: vollendete Verwandlungen bleiben vollendet (Lösung eingetragen); einzelne bereits abgeschlossene Runden füllen ihre Nuss.
 ### II2 – Die Meisterschützin
 **Spieltext:** „Die Einladung zum Ball liegt hinter einem alten Zauber. Trefft die drei Ziele, damit er sich löst.“
-Stilisiertes digitales Zielspiel auf winterlicher Waldlichtung, ausschließlich unbelebte Holz-Zielscheiben. Kein realistischer Waffensimulator. Ein sichtbarer Zielmarker wird per Finger verschoben; separate Taste „Schießen“ oder Loslassen nach aktivem Ziehen löst eine kurze dekorative Fluganimation aus. Trefferprüfung allein über Überlappung Zielmarker/Zielzone zum Auslösezeitpunkt. Keine Ballistik, kein Wind, keine realistischen Waffendaten.
-Runde 1: großes festes Ziel. Runde 2: langsam horizontal pendelndes Ziel. Runde 3: drei feste Ziele nacheinander in beliebiger Reihenfolge. Unbegrenzte Versuche; getroffene Ziele bleiben markiert; keine Zeitwertung. Große Zielbereiche (mindestens ca. 64 CSS px auf iPad), Trefferzonen großzügig. Nach mehreren Fehlschüssen Option, Bewegung zu verlangsamen oder anzuhalten. Alternative Tap-Steuerung.
+Stilisiertes Timing-Geschicklichkeitsspiel auf winterlicher Waldlichtung, ausschließlich unbelebte Holz-Zielscheiben auf hölzernen Ständern. Kein realistischer Waffensimulator, keine Ballistik, kein Wind. Das Fadenkreuz bewegt sich automatisch auf einer festen Bahn; es kann nicht frei platziert werden. Tippen auf „Schießen“ (oder auf das Spielfeld bzw. Leertaste) löst einen kurzen stilisierten Pfeilflug aus. Ein Treffer zählt nur, wenn das Fadenkreuz in diesem Moment im inneren roten Zielkreis (40 % des Scheibenradius) liegt; die Prüfung erfolgt im Spielzustand anhand der Bahnphase.
+Runde 1: langsame horizontale Bewegung über eine große Scheibe. Runde 2: horizontale und vertikale Schleifenbahn über eine kleinere Scheibe. Runde 3: drei Scheiben erscheinen nacheinander, schnelleres Fadenkreuz. Die Schwierigkeit ergibt sich allein aus der Runde; kein Auswahlmenü. Unbegrenzte Pfeile, kein Zeitlimit; getroffene Scheiben behalten ihren Pfeil. Treffer: leichtes Erschüttern der Scheibe und dezenter Lichtfunke. Nach drei Fehlschüssen einer Runde wird freiwillig „Langsamer“ angeboten (halbe Geschwindigkeit, umkehrbar). Spielstand speichert Runde, Treffer und Tempo; ältere Stände mit angehaltener Bewegung werden auf „langsamer“ umgestellt.
 **Erfolg:** Eine Schriftrolle fällt vom letzten Ziel und entfaltet sich: „Einladung zum königlichen Maskenball – heute Abend im großen Saal.“ Einladung ins Inventar, Ballsaal zugänglich.
-**Assets:** Waldlichtung, stilisierte Zielscheibe (intakt/getroffen), Einladung, dekoratives Armbrustmotiv optional.
+**Assets:** Waldlichtung, Holz-Zielscheibe (zielscheibe-holz.png) mit programmatisch gezeichnetem Zielkreis und Ständer, Einladung.
 
 ### II3 – Das Geheimnis des Maskenballs
 **Rahmen:** Sechs Gäste tragen Masken. Einer von ihnen ist Aschenbrödel, die Hüterin der zweiten Nuss. Sie möchte erkannt werden, ohne ihre Verkleidung offen preiszugeben. Niemand ist Täter; alle Aussagen über die Beobachtungen sind wahr. Die Aufgabe lautet, die unbekannte Person anhand zweier voneinander unabhängiger Merkmale eindeutig zu bestimmen. Das Rätsel ist eine eigenständige Geschichte, nicht Filmtrivia.
@@ -242,22 +242,23 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 #### III1b – Die Kunst des Stanzens: Das Geheimnis der Papierlagen
 
 **Aufgabenstellung:**
-> Zwei ausgestanzte Papiere verbergen gemeinsam ein Zeichen. Legt sie auf die Goldfolie, bis das Motiv aus dem Musterbuch durch die Löcher leuchtet.
+> Sechs ausgestanzte Schablonen liegen bereit, doch nur drei verbergen gemeinsam ein Zeichen. Dreht und legt sie auf die Goldfolie, bis das Motiv aus dem Musterbuch durch die Löcher leuchtet.
 
-**Konzept:** Kein gewöhnliches Tangram. Zwei echte digitale Papierschablonen mit Fenstern werden über einen goldfarbenen Grundkarton gelegt. Nur dort, wo beide Aussparungen übereinstimmen, ist Gold sichtbar. Die Spieler können beide Papierlagen jederzeit anheben, drehen und über die andere legen.
+**Konzept:** Sechs farbige Papierschablonen (5×5-Raster, 1 = Aussparung) über einer festen Goldfolie. Gold ist nur dort sichtbar, wo alle aufgelegten Schablonen ein Loch haben (logisches AND). Höchstens drei Schablonen gleichzeitig; Ebenenreihenfolge unerheblich. Jede Schablone ist in 90°-Schritten im Uhrzeigersinn drehbar.
+- Bordeaux: 01000 / 11111 / 11111 / 11101 / 10001
+- Winterblau: 01110 / 00100 / 01110 / 01111 / 11111
+- Tannengrün: 11100 / 00110 / 11110 / 01111 / 11110
+- Kupfer: 11000 / 11111 / 11111 / 11000 / 01001
+- Pflaume: 00000 / 11111 / 11101 / 10111 / 11011
+- Eisgrün: 10100 / 01111 / 11100 / 11111 / 01001
+- Gesuchtes Goldmotiv (unverändert): 01110 / 01010 / 01110 / 00100 / 00110.
+- Einzige Lösung: Bordeaux 90°, Tannengrün 180°, Pflaume 270°. Rechnerisch geprüft über alle Auswahlen von ein bis drei Schablonen und alle Drehungen (tests/workshop.test.mjs). Bordeaux und Tannengrün allein ergeben den Schlüssel plus genau eine überzählige Zelle. Ablenkungen: Winterblau enthält in einer Drehung den ganzen Schlüssel, passt aber mit keiner Kombination; Kupfer und Eisgrün verdecken in jeder Drehung eine Schlüsselzelle.
+- Lösungsweg: Jede passende Schablone muss alle elf Schlüsselzellen freilassen. Das grenzt Schablonen und Drehungen ein; danach verdeckt die dritte Schablone die letzte überzählige Zelle.
 
-**Konkrete Geometrie:** Ein quadratisches 5×5-Raster, Zeilen/Spalten je 1–5. Raster ist eine dezente Orientierungshilfe im Bastelbuch, keine sichtbare Zahlenmatrix auf der fertigen Karte. Beide Schablonen haben identische quadratische Außenmaße; sie werden durch Antippen oder Ziehen auf die Arbeitsfläche gelegt und rasten zentriert ein. Drehung hier in 90°-Schritten. Jede Rasterzelle ist entweder eine Aussparung (1) oder Papier (0). Kanten der Aussparungen leicht abrunden; geometrische Masken exakt aus den Daten erzeugen.
-- Goldener Grundkarton bleibt fest.
-- Rote Schablone A, Ausgangsrotation 0°: 01110 / 11011 / 01110 / 00100 / 00111
-- Grüne Schablone B, Ausgangsrotation 0°: 10100 / 11111 / 10111 / 11110 / 10101
-- Gesuchtes Goldmotiv (Schlüssel mit rundlichem Kopf, Schaft und Bart): 01110 / 01010 / 01110 / 00100 / 00110.
-- Sollzustand: A bei 0°, B bei 90° im Uhrzeigersinn. A wird im Musterbuch bereits ausgerichtet gezeigt und nach dem Auflegen fixiert; nur B muss gedreht werden. Spieler können A anheben/zurücklegen, aber nicht drehen. In dieser Aufgabe keine freien Translationen nach Einrasten.
-- Sollmotiv als kleine goldene Zeichnung neben dem Arbeitsplatz zeigen (keine Lösungsausrichtung anzeigen). Beide Masken müssen tatsächlich aufgelegt sein. Prüfe sichtbar gewordene Goldzellen durch logisches AND, nicht bloß eine gespeicherte Drehzahl. Nur Sollmotiv vollständig korrekt.
-
-**Interaktion (Basteltisch):** Die beiden Papiere liegen als ausgeschnittene Bögen mit schmalem Papierrand, Fasertextur und Schatten links (rot, leicht schräg) und rechts (grün) neben einer Goldfolie in der Tischmitte. Ein ruhendes Papier antippen → es legt sich passgenau auf die Folie, das zuletzt aufgelegte liegt oben. Ein aufgelegtes Papier antippen (auf das Papier selbst, nicht in ein Loch) → es wird wieder abgehoben; durch die Löcher der oberen Lage bleibt die untere erreichbar. Die grüne Lage trägt an ihrer Ecke einen goldenen **Drehgriff ↻**; Antippen dreht sie sichtbar animiert um 90° im Uhrzeigersinn, auch wenn sie neben der Folie liegt. Die rote Lage bleibt gerade (Beschriftung „bleibt gerade“ bzw. „drehbar“ an den Ablageplätzen). Die Goldform verändert sich unmittelbar. Keine Schaltflächenleiste mehr; Alternativen im Untermenü „Weitere Bedienung“.
-**Prüfung:** Unverändert das logische AND der beiden Masken (layersCorrect). Automatisch nach jeder Änderung; kein „Prüfen“-Knopf.
-**Hinweise:** 1. „Gold seht ihr nur dort, wo beide Papierlagen ein Loch haben.“ 2. „Legt beide Papiere auf die Goldfolie. Die rote Lage bleibt gerade, die grüne dreht ihr am goldenen Drehgriff.“ 3. „Dreht die grüne Lage aus ihrer Anfangsstellung einmal im Uhrzeigersinn.“
-**Erfolg:** Die Goldfolie leuchtet (bei reduzierter Bewegung statisch), Meldung „Aus den gemeinsamen Löchern leuchtet der goldene Schlüssel. Das Geheimnis der Papierlagen ist gelüftet!“. Dies ist ein Motiv, noch kein Inventarschlüssel. „Nächste Seite →“ öffnet die dritte Aufgabe.
+**Interaktion (Basteltisch):** Drei Schablonen links, drei rechts unter dem Musterbuch, alle gleichzeitig sichtbar. Antippen oder Ziehen auf die Folie legt eine Schablone auf; Antippen ihres Platzes oder ihres Papiers auf der Folie hebt sie ab (Zurückziehen ebenfalls). Goldener Drehgriff ↻ an jeder Schablone dreht sie animiert, auch wenn sie aufliegt. Eine vierte Schablone wird abgewiesen. Rückgängig, Wiederholen und Neu beginnen bleiben; kein Untermenü.
+**Prüfung:** Automatisch nach jeder Änderung über layersCorrect (AND der aufgelegten, gedrehten Masken).
+**Hinweise:** 1. Gold nur, wo alle aufgelegten Schablonen ein Loch haben; jede passende ist an allen Schlüsselstellen offen. 2. Jede Schablone einzeln in allen Drehungen prüfen; zwei passende ergeben fast das Zeichen. 3. Bordeaux einmal, Tannengrün zweimal, Pflaume dreimal drehen und auflegen.
+**Spielstände:** Ältere Zwei-Lagen-Stände werden migriert: erledigte Seite bleibt gelöst, offene beginnt neu.
 
 #### III1c – Die Kunst der Gestaltung: Eure Weihnachtskarte
 

@@ -1,4 +1,4 @@
-import {freshWorkshop,blankDocument,TASKS,WREATH} from '../../data/workshop.js';
+import {freshWorkshop,blankDocument,TASKS,WREATH,STENCIL_SOLUTION} from '../../data/workshop.js';
 import {cardCorrect,layersCorrect,wreathMatch,validDocument} from '../mechanics/paper-rules.js';
 import {free} from './navigation.js';
 import {VILLAGE} from '../../data/village.js';
@@ -46,7 +46,7 @@ export function workshopAction(s,a){
   // Host follows the same final check/reward path. Only an explicit host action
   // supplies a valid document; ordinary checks never silently solve a puzzle.
   if(task==='wreath')h.present={elements:structuredClone(WREATH),paper:'cream',nextId:10};
-  if(task==='layers')h.present={a:true,b:true,rotation:1,top:'b'};
+  if(task==='layers')h.present=structuredClone(STENCIL_SOLUTION);
   if(task==='card'&&!cardCorrect(h.present.elements))h.present={paper:'cream',nextId:5,elements:[
    ...['tree','heart','gift'].map((motif,i)=>({id:i+1,kind:'stamp',motif,color:i===1?'red':'green',x:25+i*25,y:35,rotation:0,size:1})),
    {id:4,kind:'punch',motif:'star',color:'gold',x:50,y:70,rotation:0,size:1}]};

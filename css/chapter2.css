@@ -28,10 +28,28 @@ select{display:block;width:100%;max-width:100%;padding:12px 8px;min-height:48px;
 option{background:#243c34;color:#fff4db}
 fieldset{border:1px solid #8e825a;border-radius:8px;margin:18px 0;padding:16px;min-width:0}
 .rhyme{font-style:italic;color:#d9c7a4}
-.aim-field{position:relative;aspect-ratio:5/3;min-height:250px;overflow:hidden;touch-action:none;border-radius:10px;background:url("../assets/scenes/waldlichtung.webp") center/cover}
-.aim-target{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:repeating-radial-gradient(circle,#9c4c3a 0 15%,#dfcb9f 16% 35%,#79603a 36% 45%);border:4px solid #825d36;box-shadow:0 5px 9px #13211b66;pointer-events:none}
-.aim-target.hit{opacity:.22}.aim-target.hit::after{content:"";position:absolute;left:50%;top:50%;width:50%;height:5px;background:#533d29;transform:rotate(-30deg)}
-.aim-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff9d8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#fff;font-size:32px;line-height:1;text-shadow:0 0 3px #000;box-shadow:0 0 0 2px #37493b;pointer-events:none}
+.aim-field{position:relative;aspect-ratio:5/3;width:min(100%,calc((var(--play-height,100svh) - 290px)*5/3));margin:0 auto;min-height:250px;overflow:hidden;touch-action:manipulation;border-radius:10px;background:url("../assets/scenes/waldlichtung.webp") center 70%/cover;cursor:crosshair;box-shadow:inset 0 -40px 60px #ffffff33}
+.aim-intro{margin:0 0 6px}.aim-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.aim-bar .aim-status{margin:0;flex:1}.aim-bar .actions{margin:0;flex-wrap:nowrap}
+.aim-shoot{min-width:150px;font-size:1.1em}
+.aim-stand{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .4s}
+.aim-stand.waiting{opacity:0}.aim-stand.hit{filter:saturate(.75) brightness(.92)}
+.aim-legs{position:absolute;left:50%;top:50%;width:90%;height:calc(var(--legs,1)*165%);transform:translateX(-50%);z-index:-1}
+.aim-legs::before,.aim-legs::after{content:"";position:absolute;top:0;width:9%;height:100%;border-radius:3px;background:linear-gradient(90deg,#4a2f18,#8a5a30 45%,#5c3a1d);box-shadow:3px 4px 6px #1d140c55}
+.aim-legs::before{left:22%;transform:rotate(13deg);transform-origin:50% 0}.aim-legs::after{right:22%;transform:rotate(-13deg);transform-origin:50% 0}
+.aim-disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 calc(var(--inner) / 2 + 9%),#f0e3c0 calc(var(--inner) / 2 + 9.5%) calc(var(--inner) / 2 + 15%),transparent calc(var(--inner) / 2 + 15.5%) calc(var(--inner) / 2 + 26%),#f0e3c0aa calc(var(--inner) / 2 + 26.5%) calc(var(--inner) / 2 + 29%),transparent 0),url('../assets/objects/zielscheibe-holz.png') center/111% 111%;box-shadow:0 8px 14px #13211b77}
+.aim-bull{position:absolute;left:50%;top:50%;width:var(--inner);height:var(--inner);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f4d98a 0 16%,#b3261e 17% 100%);box-shadow:0 0 0 3px #f0e3c0,inset 0 0 0 2px #7a1712}
+.aim-stand.active .aim-bull{animation:aim-glow 1.6s ease-in-out infinite alternate}
+@keyframes aim-glow{to{box-shadow:0 0 0 3px #f0e3c0,0 0 14px 4px #ffe9a8,inset 0 0 0 2px #7a1712}}
+.aim-bolt,.aim-flight{position:absolute;width:44%;height:auto;line-height:0;transform:translate(-100%,-50%) rotate(-8deg);transform-origin:100% 50%;pointer-events:none}
+.aim-bolt svg,.aim-flight svg{width:100%;height:auto;filter:drop-shadow(1px 2px 1px #0007)}
+.aim-bolt{left:50%;top:50%}.aim-flight{width:11%}
+.aim-cross{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:2.5px solid #fff9d8;border-radius:50%;box-shadow:0 0 0 1.5px #1d2b22,inset 0 0 0 1.5px #1d2b22;pointer-events:none;z-index:2}
+.aim-cross::before,.aim-cross::after{content:"";position:absolute;left:50%;top:50%;background:#fff9d8;box-shadow:0 0 0 1px #1d2b22;transform:translate(-50%,-50%)}
+.aim-cross::before{width:76px;height:2px}.aim-cross::after{width:2px;height:76px}
+.aim-cross i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff3b2f}
+.aim-fx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.aim-spark{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0 12%,#ffd45c88 13% 40%,transparent 62%)}
+body[data-reduced=true] .aim-stand.active .aim-bull{animation:none}
 .creative-dice{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .creative-dice section{padding:14px;border:1px solid #9a8559;border-radius:10px;background:#152b25}
 .prompt-value{font-size:22px;min-height:80px;color:#ebcb88}

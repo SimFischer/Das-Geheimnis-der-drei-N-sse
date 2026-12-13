@@ -1,5 +1,4 @@
-import {INKS,MASK_A,MASK_B,KEY_MASK} from '../../data/workshop.js';
-import {turned} from '../mechanics/paper-rules.js';
+import {INKS,KEY_MASK} from '../../data/workshop.js';
 import {esc} from './dom.js';
 const star=n=>Array.from({length:n*2},(_,i)=>{const a=i*Math.PI/n-Math.PI/2,r=i%2?4:10;return Math.cos(a)*r+','+Math.sin(a)*r;}).join(' ');
 let artSequence=0;
@@ -31,9 +30,4 @@ export function documentArt(doc,{wreath=false,selected=null,helper=false,targets
 }
 export const svgPaper=(doc,options={})=>'<svg class="paper-canvas" viewBox="0 0 100 100" role="img" aria-label="Gestaltetes Papier">'+documentArt(doc,options)+'</svg>';
 export function maskPath(m){let p='M0 0H100V100H0Z';m.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1')p+='M'+(x*20)+' '+(y*20)+'h20v20h-20Z';}));return p;}
-export function layersArt(d){
- const masks={a:MASK_A,b:turned(MASK_B,d.rotation)},colors={a:INKS.red[1],b:INKS.green[1]};
- const order=d.top==='a'?['b','a']:['a','b'];
- return '<svg class="paper-canvas layer-paper" viewBox="0 0 100 100" role="img" aria-label="Überlagerte Papierlagen"><rect width="100" height="100" fill="#D9AC63"/>'+order.filter(id=>d[id]).map(id=>'<path d="'+maskPath(masks[id])+'" fill="'+colors[id]+'" fill-rule="evenodd"/>').join('')+'</svg>';
-}
 export const keyTarget=()=>'<svg viewBox="0 0 100 100" aria-label="Gesuchtes Schlüsselmotiv" role="img"><rect width="100" height="100" fill="#192b28"/>'+KEY_MASK.flatMap((row,y)=>[...row].map((v,x)=>v==='1'?'<rect x="'+(x*20)+'" y="'+(y*20)+'" width="20" height="20" fill="#D9AC63"/>':'')).join('')+'</svg>';
