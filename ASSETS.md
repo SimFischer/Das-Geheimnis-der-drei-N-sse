@@ -1,6 +1,6 @@
 # Asset-Spezifikation · Implementierungsphase 3B
 
-Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Layerverträge bleiben erhalten; aktuelle Phase-3A/3B-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bild-/Audiodateien bleiben unverändert.
+Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Layerverträge bleiben erhalten; aktuelle Phase-3A/3B/3B+-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bild-/Audiodateien bleiben unverändert.
 
 Phase 3B+ ist vorgezogen und wird vor Phase 3C abgenommen. Die historischen Tabellen bleiben Herkunfts-/Austauschvertrag; der aktuelle Integrationsstand steht am Ende. Die Hallenkoordinaten wurden neu montiert, die sechs gelieferten Waagenbilder integriert. Originaldateien bleiben unverändert.
 
@@ -52,16 +52,16 @@ Für den finalen Storybook-Look werden diese Materialobjekte als Rasterillustrat
 
 | Exakter Dateipfad | Empfohlene Größe | Transparenz / Perspektive | Bewegliche Teile und Zustände | Spielposition / technische Besonderheit |
 |---|---|---|---|---|
-| assets/objects/weihnachtskiste.png | 1200×800 | Alpha; leicht erhöhte Frontalansicht, passend zur Tischplatte der Halle | geschlossener Korpus als Phase-2-Gesamtzustand, drei leere Siegelvertiefungen | Halle 67,57,24,16. Aktueller Renderer lädt diesen Pfad automatisch bei Manifest-Eintrag. Keine fest eingezeichneten Siegel oder Texte. |
-| assets/objects/weihnachtskiste-deckel.png | 1200×800 | Alpha; identische Leinwand/Kamera zum Gesamtzustand | separater Deckel, Scharnierlinie horizontal hinten | Für spätere Finale-Layerintegration; Laufzeit in Phase 2 noch nicht verdrahtet. Geschlossene Referenz und offener Deckel müssen pixelgenau ausgerichtet sein. |
-| assets/objects/weihnachtskiste-korpus.png | 1200×800 | Alpha; gleiche Kamera und Leinwand | Korpus ohne Deckel, dunkler Innenraum | Späteres Finale; zusätzlich zum aktuellen geschlossenen Gesamtzustand. Raster-Layer enthält keine dynamischen Lichter. |
+| assets/objects/weihnachtskiste.png | 1200×800 | Alpha; leicht erhöhte Frontalansicht, passend zur Tischplatte der Halle | geschlossener Korpus als Phase-2-Gesamtzustand, drei leere Siegelvertiefungen | Historischer Phase-2-Gesamtzustand. Seit 3B+ Korpus/Deckel bei 65,48,22,20; Gesamtgrafik bleibt unverändert erhalten. Keine fest eingezeichneten Siegel oder Texte. |
+| assets/objects/weihnachtskiste-deckel.png | 1200×800 | Alpha; identische Leinwand/Kamera zum Gesamtzustand | separater Deckel, Scharnierlinie horizontal hinten | Seit Phase 3B+ zusammen mit Korpus montiert; Finale noch nicht implementiert. Geschlossene Referenz und offener Deckel müssen pixelgenau ausgerichtet sein. |
+| assets/objects/weihnachtskiste-korpus.png | 1200×800 | Alpha; gleiche Kamera und Leinwand | Korpus ohne Deckel, dunkler Innenraum | Seit Phase 3B+ aktiver Korpus unter dem separaten Deckel. Raster-Layer enthält keine dynamischen Lichter. |
 | assets/objects/haselnuss-geschlossen.png | 512×512 | Alpha; leicht von oben, warme Beleuchtung | geschlossene Schale, unbeschriftet | Drei Instanzen auf dem Hallentisch; Pfad bereits als Option vorgesehen. Randabstände identisch zur offenen Variante. |
 | assets/objects/haselnuss-offen.png | 512×512 | Alpha; gleiche Kamera/Leinwand | zwei geöffnete Schalenhälften, leer | Geöffneter Zustand der ersten/zweiten Nuss. Schlüssel und Portal bleiben separate Spielinformationen. |
-| assets/objects/tresor.png | 800×1000 | Alpha; historisches Metall, frontal/leicht erhöhte Sicht | geschlossene Tür, keine eingebrannten Codes | Arbeitszimmer 74,35,16,22; aktuelle optionale Gesamtgrafik. Symbolwalzen bleiben SVG/HTML im Nahdialog. |
-| assets/objects/tresor-korpus.png | 800×1000 | Alpha; gleiche Kamera | offener Korpus ohne Tür, Innenraum frei | Für spätere Ersetzung der derzeitigen CSS-Öffnung. Keine fest eingezeichnete Siegelbelohnung. |
+| assets/objects/tresor.png | 800×1000 | Alpha; historisches Metall, frontal/leicht erhöhte Sicht | geschlossene Tür, keine eingebrannten Codes | Arbeitszimmer 74,35,16,22; erhaltener Gesamtzustand, seit 3B+ aktiver Layeraufbau. Symbolwalzen bleiben SVG/HTML im Nahdialog. |
+| assets/objects/tresor-korpus.png | 800×1000 | Alpha; gleiche Kamera | offener Korpus ohne Tür, Innenraum frei | Seit Phase 3B+ aktive illustrierte Öffnung mit separater Tür und Griff. Keine fest eingezeichnete Siegelbelohnung. |
 | assets/objects/tresor-tuer.png | 800×1000 | Alpha; gleiche Leinwand | Tür mit Scharnier links, Griff separat bevorzugt | Gesondertes Türlayer für rotateY-Öffnung. Integration zusätzlich zum Gesamtpfad nötig. |
 | assets/objects/tresor-griff.png | 256×256 | Alpha; frontal | neutraler drehbarer Griff | Im Türlayer mittig verankern; Drehpunkt bei 50/50, nicht perspektivisch vorverzerrt. |
-| assets/characters/ankleidefigur.png | 1024×1536 | Alpha; neutrale frontale Ganzfigur | identische Figur/Pose für alle drei Anlässe | Kleidungsdialog links, Szenenvorschau in Kleiderkammer. Aktuell SVG. Grundfigur und sämtliche Kleidung müssen dieselbe Leinwand haben. |
+| assets/characters/ankleidefigur.png | 1024×1536 | Alpha; neutrale frontale Ganzfigur | identische Figur/Pose für alle drei Anlässe | Kleidungsdialog links, Szenenvorschau in Kleiderkammer. Seit Phase 3B+ Grundfigur und neun PNG-Kleidungslayer auf gemeinsamer Leinwand. |
 | assets/costumes/jagd-kopf.png | 1024×1536 | Alpha; exakt passend zur Grundfigur | gefiederte Kappe | Kopf-Slot Jagd, Anker im gemeinsamen Koordinatensystem; keine automatische Skalierung einzelner Teile. |
 | assets/costumes/jagd-gewand.png | 1024×1536 | Alpha; frontal, gleiche Pose | braungrünes Gewand mit Hose | Gewand-Slot Jagd; Arme/Handlage mit Grundfigur abstimmen. |
 | assets/costumes/jagd-schuhe.png | 1024×1536 | Alpha; gleiche Pose | hohe Lederstiefel | Fuß-Slot Jagd; Fußlinie bei allen Varianten identisch. |
@@ -71,11 +71,11 @@ Für den finalen Storybook-Look werden diese Materialobjekte als Rasterillustrat
 | assets/costumes/hochzeit-kopf.png | 1024×1536 | Alpha; gleiche Pose | Brautschleier | Kopf-Slot Hochzeit; Schleier über oder hinter Körper getrennt planen, feste Ebenenreihenfolge. |
 | assets/costumes/hochzeit-gewand.png | 1024×1536 | Alpha; gleiche Pose | weißes Brautgewand | Gewand-Slot Hochzeit. |
 | assets/costumes/hochzeit-schuhe.png | 1024×1536 | Alpha; gleiche Pose | helle Brautschuhe | Fuß-Slot Hochzeit. |
-| assets/objects/maerchentruhe.png | 900×650 | Alpha; erhöhte Frontalansicht, warmes Holz | geschlossene Truhe ohne Ziffern | Ballsaal 81,79,16,14. Eigener Pfad; künftig in objectFiles nach Sichtprüfung ergänzen. Aktuell Kisten-SVG. |
+| assets/objects/maerchentruhe.png | 900×650 | Alpha; erhöhte Frontalansicht, warmes Holz | geschlossene Truhe ohne Ziffern | Ballsaal 79,75,18,16. Seit Phase 3B+ eigener Raster-Layeraufbau mit Korpus und Deckel. |
 | assets/objects/maerchentruhe-korpus.png | 900×650 | Alpha; gleiche Kamera/Leinwand | Korpus mit Innenraum ohne Deckel | Nahdialog II5, Licht und Siegel separat. |
-| assets/objects/maerchentruhe-deckel.png | 900×650 | Alpha; gleiche Kamera/Leinwand | beweglicher Deckel, Scharnier hinten | Nahdialog II5; aktueller SVG-Deckel bewegt sich bereits über denselben Layergedanken. |
+| assets/objects/maerchentruhe-deckel.png | 900×650 | Alpha; gleiche Kamera/Leinwand | beweglicher Deckel, Scharnier hinten | Nahdialog II5; seit Phase 3B+ aktiver PNG-Deckel auf gemeinsamer Leinwand. |
 
-Alle Kleidungsdateien sind ein geplanter Austauschvertrag; derzeit rendert wardrobe.js die sichtbaren Teile als SVG. Keine unnötigen 27 Ganzfigurenkombinationen generieren: eine Grundfigur plus neun Teile reicht. Erst nach Sichtprüfung und Anpassung des Layer-Renderers PNG-Layer aktivieren. Vor Freigabe müssen alle 27 Auswahlkombinationen in jedem Anlass visuell plausibel bleiben.
+Grundfigur und alle neun Kleidungsdateien sind geliefert, auf exakt 1024×1536 geprüft und seit Phase 3B+ in wardrobe.js aktiv. Keine unnötigen 27 Ganzfigurenkombinationen generieren: eine Grundfigur plus neun Teile reicht. Die drei vollständigen Montagen wurden visuell geprüft; die PNG-Layer sind aktiviert. Vor Freigabe müssen alle 27 Auswahlkombinationen in jedem Anlass visuell plausibel bleiben.
 
 ## Programmatische Elemente und heutige Platzhalter
 
@@ -150,14 +150,14 @@ Die beiden vorhandenen 4:3-Hintergründe sind unverändert integriert. Die Orgel
 
 ### Optionale noch fehlende Materialillustrationen
 
-Für die Funktionsfähigkeit von Phase 3B wird keine weitere Rasterdatei benötigt. Diese optionalen Dateien verbessern ausschließlich die Materialwirkung; die aktuelle Anwendung fordert sie noch nicht an. Nach Lieferung erst Sicht-/Ankerprüfung und kleine Rendereranpassung, dann Manifest ergänzen. Keine Lösungen, Titel, Notenfolgen, Schalter oder Beschriftungen einbrennen.
+Die folgenden fünf Dateien sind seit Lieferung 103ada0 geprüft und in Phase 3B+ aktiv. Sie verbessern die Materialwirkung; die zugrunde liegenden Rätsel bleiben unverändert. Keine Lösungen, Titel, Notenfolgen, Schalter oder Beschriftungen einbrennen.
 
 | Exakter künftiger Dateipfad | Format / Empfehlung | Alpha / Perspektive | Bewegliche Teile / Zustandsvarianten | Spielposition / Vertrag |
 |---|---|---|---|---|
 | assets/objects/notenblatt-leer.png | PNG, 600×800 | Alpha, frontal flach, warmes leeres Papier | eine neutrale Papiertextur genügt | Fünf Notenblatt-Kacheln im Musikdialog. Symbole, Titelwahl und enthüllte Ziffer immer HTML/SVG darüber. Dekorative Notenlinien sind keine Melodietranskription. |
 | assets/objects/orgelleiste-leer.png | PNG, 1400×280 | Alpha, frontal, geschnitztes Holz | eine statische Leiste ohne Zeichen | Orgelcode-Nahdialog, fünf gleichmäßig verteilte freie Symbolplätze; Symbole aus ORGAN_SYMBOLS dynamisch darüber. Keine feste Ziffernfolge. |
 | assets/objects/kirchenglocke.png | PNG, 512×640 | Alpha, frontal, Messingkörper, Aufnahme mittig oben | generischer Glockenkörper, neutral; fünf Instanzen unterschiedlich skalieren | Fünf Glockentaster in der Nahansicht; gemeinsame lokale Fläche 100×110. Aufhängung bei 50%/5,5%; Körper schwingt um oberen Mittelpunkt. Symbole und Tonhöhen separat programmatisch. Kein eigener Rasterauftrag pro Glocke nötig. |
-| assets/objects/kirchenglocke-kloeppel.png | PNG, 512×640 | Alpha, gleiche Kamera/Leinwand | separater Klöppel, neutral; Bewegung über Transform | Optional zur Glocke, identischer Anker; keine fest gerenderten Leucht-/Schwungzustände nötig. Aktuell vollständig SVG. |
+| assets/objects/kirchenglocke-kloeppel.png | PNG, 512×640 | Alpha, gleiche Kamera/Leinwand | separater Klöppel, neutral; Bewegung über Transform | Optional zur Glocke, identischer Anker; keine fest gerenderten Leucht-/Schwungzustände nötig. Seit Phase 3B+ Raster-Klöppel hinter dem Glockenkörper; Symbole bleiben SVG. |
 | assets/objects/sequencer-rahmen.png | PNG, 1800×900 | Alpha, exakt frontal, flach | statisches Retro-Metall-/Holzgehäuse; Innenfläche frei | Optionaler Rahmen um die 4×8-Matrix im Dialog. Dynamische Schalterfläche bleibt rechteckig, frei skalierbar und getrennt. Keine Schalter, LEDs, Zahlen, Logos oder Kabelprüfung im Raster. |
 
 ### Weiterhin programmatisch, keine Rastergenerierung
@@ -196,7 +196,7 @@ Tür-/Übergangsflächen ebenfalls raumweise prüfen. Gemalte Türen bevorzugen;
 
 ### Geltung, Stil und gemeinsame Zeichenfläche
 
-Die handgemalte Waage ersetzt in der späteren Überarbeitungsphase die sterile Nahansicht aus js/mechanics/balance.js. **Keine aktuelle Implementierungsänderung.** Der heutige SVG-Raum 600×130 mit Drehpunkt (300,35) ist ein Platzhalter; er wird für die neue Darstellung durch die folgende eigene Nahansicht ersetzt. Die kleine gemalte Waage im Arbeitszimmer und ihre Szenenkoordinaten werden dadurch nicht automatisch verändert.
+Die handgemalte Waage hat in Phase 3B+ die schematische Nahansicht vollständig ersetzt. Der frühere SVG-Raum 600×130 mit Drehpunkt (300,35) wird nicht mehr verwendet; aktiv ist die folgende Montagefläche 1600×1000. Die kleine gemalte Waage im Arbeitszimmer und ihre Szenenkoordinaten werden dadurch nicht automatisch verändert.
 
 - Logische Montagefläche: **1600×1000**, Ursprung links oben; x nach rechts, y nach unten. Alle folgenden Montagekoordinaten beziehen sich darauf und werden gemeinsam proportional skaliert.
 - Einheitliche leicht erhöhte Frontalansicht ohne seitliche perspektivische Flucht. Historische Messing-/Holzwaage, handgemalte Oberflächen, warme Lichtführung von links oben, passend zu Schatzmeister und vorhandenen Stilreferenzen. Beide gleich langen Hebelarme müssen auch perspektivisch gleichwertig erscheinen.
