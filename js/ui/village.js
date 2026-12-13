@@ -1,0 +1,33 @@
+import {VILLAGE as M,DESTINATIONS,VILLAGE_ART} from '../../data/village.js';
+import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
+import {route} from '../core/navigation.js';
+import {bindSurface} from '../core/input.js';
+import {button} from './dom.js';
+export function mountVillage({root,getState,dispatch,onDestination}){
+ const c=new AbortController(),stage=root.querySelector('.stage'),ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+M.w+' '+M.h);svg.classList.add('village-surface');svg.setAttribute('aria-label','Winterdorf: Tippt einen freien Weg oder einen Eingang an.');
+ svg.innerHTML='<g class="village-destinations">'+DESTINATIONS.map(d=>'<g><circle cx="'+d.entrance.x+'" cy="'+d.entrance.y+'" r="28" fill="#d9ac6377" stroke="#73542b" stroke-width="3"/><text x="'+d.entrance.x+'" y="'+(d.entrance.y+66)+'" text-anchor="middle" font-size="25" fill="#243b35">'+d.label+'</text></g>').join('')+'</g><path class="walk-route" fill="none" stroke="#557C9A" stroke-dasharray="7 12" stroke-width="4"/><g class="walker"><ellipse cy="12" rx="19" ry="10" fill="#182c3544"/><path d="M-13 9L-8-16H8L13 9Z" fill="#8C3945" stroke="#e9d8b8" stroke-width="3"/><circle cy="-20" r="10" fill="#dfc29b"/><path d="M-11-24q11-17 22 0" fill="#294d3d" stroke="#d9ac63" stroke-width="3"/></g>';
+ stage.append(svg);const actor=svg.querySelector('.walker'),trail=svg.querySelector('.walk-route');
+ if(AVAILABLE_ASSETS.includes(VILLAGE_ART.sprite))actor.innerHTML='<image href="'+VILLAGE_ART.sprite+'" x="-24" y="-42" width="48" height="64"/>';
+ let position={...getState().village.position},points=[],destination=null,last=0,raf=0,stopped=false,lastSaved=0;
+ const draw=()=>actor.setAttribute('transform','translate('+position.x+' '+position.y+')');draw();
+ const persist=()=>dispatch({type:'village.position',position});
+ const clear=()=>{points=[];destination=null;trail.setAttribute('d','');persist();};
+ const walk=(target,id=null)=>{points=route(position,target);destination=points.length?id:null;trail.setAttribute('d',points.length?'M'+position.x+','+position.y+'L'+points.map(p=>p.x+','+p.y).join(' '):'');};
+ bindSurface(svg,{width:M.w,height:M.h,signal:c.signal,onTap:p=>{const d=DESTINATIONS.find(d=>Math.hypot(d.entrance.x-p.x,d.entrance.y-p.y)<75);walk(d?.entrance||p,d?.id);}});
+ const shortcuts=document.createElement('details');shortcuts.className='village-shortcuts';shortcuts.innerHTML='<summary>Direkte Ortsauswahl</summary>';root.append(shortcuts);
+ for(const d of DESTINATIONS)button(d.label,()=>{clear();position={...d.entrance};draw();persist();onDestination(d.id);},shortcuts);
+ const instruction=root.querySelector('.scene-instruction');instruction.textContent='Tippt einen Weg oder einen goldenen Eingang an. Alternativ: direkte Ortsauswahl.';
+ function tick(time){
+  if(stopped)return;
+  const dt=Math.min(.05,(time-(last||time))/1000);last=time;
+  if(!document.hidden&&points.length){const target=points[0],distance=Math.hypot(target.x-position.x,target.y-position.y),step=180*dt;
+   if(distance<=step){position={...target};points.shift();}else{position.x+=(target.x-position.x)/distance*step;position.y+=(target.y-position.y)/distance*step;}draw();
+   if(time-lastSaved>750){persist();lastSaved=time;}
+   if(!points.length){persist();trail.setAttribute('d','');const id=destination;destination=null;if(id){onDestination(id);if(stopped)return;}}
+  }raf=requestAnimationFrame(tick);
+ }
+ const pause=()=>{last=0;clear();};window.addEventListener('blur',pause,{signal:c.signal});document.addEventListener('visibilitychange',pause,{signal:c.signal});
+ raf=requestAnimationFrame(tick);
+ return {destroy(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);c.abort();svg.remove();shortcuts.remove();},pause};
+}

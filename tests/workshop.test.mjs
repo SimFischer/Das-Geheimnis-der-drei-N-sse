@@ -1,0 +1,75 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,transition,VERSION} from '../js/core/state.js';
+import {valid,createPersistence,KEY} from '../js/core/save.js';
+import {CONTENT_VERSION} from '../data/game.js';
+import {WREATH,blankDocument} from '../data/workshop.js';
+import {wreathMatch,layersCorrect,overlap,cardRequirements,cardCorrect} from '../js/mechanics/paper-rules.js';
+import {VILLAGE,DESTINATIONS} from '../data/village.js';
+import {route,free,lineFree} from '../js/core/navigation.js';
+import {maskPath,layersArt} from '../js/ui/paper-art.js';
+import {targetLayout} from '../data/chapter2.js';
+const act=(s,a)=>{const r=transition(s,a);assert.ok(r.ok,r.message);assert.ok(valid(r.state),'reachable state validates: '+a.type);return r.state;};
+function begin(){let s=act(fresh(),{type:'hostChapter2',id:'fairytale'});s=act(s,{type:'nut3'});return act(s,{type:'scene',id:'workshop'});}
+const edit=(s,task,document)=>act(s,{type:'w.edit',task,document});
+const wreath=()=>({elements:structuredClone(WREATH),paper:'cream',nextId:10});
+const card=()=>({elements:[
+ ...['tree','heart','gift'].map((motif,i)=>({id:i+1,kind:'stamp',motif,color:i===1?'red':'green',x:25+i*25,y:30,rotation:0,size:1})),
+ {id:4,kind:'punch',motif:'star',color:'gold',x:50,y:70,rotation:0,size:1}],paper:'cream',nextId:5});
+test('wreath matching respects tolerance, rotation, exact count, color and one-to-one assignment',()=>{
+ assert.ok(wreathMatch(WREATH).ok);
+ const near=structuredClone(WREATH);near[0].x+=8;near[0].rotation=15;near[4].rotation=45;near[8].rotation=90;assert.ok(wreathMatch(near).ok);
+ for(const change of [e=>e[0].x+=8.01,e=>e[0].rotation=16,e=>e[0].color='red',e=>e.pop(),e=>e.push({...e[8],id:10}),e=>Object.assign(e[5],e[4])]){const e=structuredClone(WREATH);change(e);assert.equal(wreathMatch(e).ok,false);}
+ const wrap=structuredClone(WREATH);wrap[0].rotation=359;assert.ok(wreathMatch(wrap).ok);
+});
+test('all four actual AND masks have exactly one solution; both transparent layers are required',()=>{
+ assert.deepEqual([0,1,2,3].map(rotation=>!!layersCorrect({a:true,b:true,rotation})),[false,true,false,false]);
+ assert.deepEqual(overlap(1),['01110','01010','01110','00100','00110']);
+ assert.equal(layersCorrect({a:false,b:true,rotation:1}),false);assert.equal(layersCorrect({a:true,b:false,rotation:1}),false);
+ assert.ok(maskPath(['10000','00000','00000','00000','00000']).includes('M0 0h20v20h-20Z'));
+ assert.equal((layersArt({a:true,b:true,rotation:1,top:'a'}).match(/fill-rule="evenodd"/g)||[]).length,2);
+});
+test('free card checks present, inside elements; ribbons, paper and punch colors do not count as ink',()=>{
+ const d=card();assert.ok(cardCorrect(d.elements));
+ assert.equal(cardCorrect(d.elements.filter(e=>e.id!==4)),false);
+ const oneColor=structuredClone(d.elements);oneColor.filter(e=>e.kind==='stamp').forEach(e=>e.color='green');oneColor.push({...d.elements[0],id:7,kind:'ribbon',motif:'bow',color:'red'});assert.equal(cardRequirements(oneColor).colors,1);assert.equal(cardCorrect(oneColor),false);
+ const outside=structuredClone(d.elements);outside[0].x=0;assert.equal(cardRequirements(outside).motifs,2);assert.equal(cardCorrect(outside),false);
+ const overlap=structuredClone(d.elements);overlap.forEach(e=>{e.x=50;e.y=50;});assert.ok(cardCorrect(overlap));
+});
+test('ordinary workshop workflow, isolated reset/undo/redo, save at every stage, idempotent key',()=>{
+ let s=begin();s=edit(s,'wreath',wreath());s=act(s,{type:'w.undo'});assert.equal(s.workshop.documents.wreath.present.elements.length,0);s=act(s,{type:'w.redo'});assert.equal(s.workshop.documents.wreath.present.elements.length,9);
+ s=act(s,{type:'w.check'});s=edit(s,'layers',{a:true,b:true,rotation:1,top:'b'});
+ let stored='';const p=createPersistence(()=>({setItem:(k,v)=>stored=v,getItem:()=>stored}));p.save(s);assert.deepEqual(p.load().state,s);
+ s=act(s,{type:'w.reset'});assert.equal(s.workshop.documents.layers.present.a,false);assert.equal(s.workshop.documents.wreath.present.elements.length,9);s=act(s,{type:'w.undo'});s=act(s,{type:'w.check'});
+ s=edit(s,'card',card());p.save(s);s=p.load().state;assert.ok(cardCorrect(s.workshop.documents.card.present.elements));s=act(s,{type:'w.check'});assert.equal(s.flags.includes('churchOpen'),false);
+ p.save(s);s=p.load().state;s=act(s,{type:'w.collect'});s=act(s,{type:'w.collect'});assert.equal(s.inventory.filter(x=>x==='paperKey').length,1);assert.deepEqual(s.seals.earned,['seal1','seal2']);assert.ok(s.flags.includes('churchOpen'));
+ s=act(s,{type:'scene',id:'village'});p.save(s);assert.deepEqual(p.load().state,s);
+});
+test('migration of phase-II progress preserves seals, clues, position schema; corrupt workshop blocked',()=>{
+ const old=act(fresh(),{type:'hostChapter2',id:'fairytale'});delete old.workshop;delete old.village;
+ let raw=JSON.stringify({gameId:'drei-nuesse',schemaVersion:2,contentVersion:'phase2-1',state:old});const p=createPersistence(()=>({getItem:()=>raw,setItem:(k,v)=>raw=v}));const loaded=p.load();assert.equal(loaded.status,'loaded');assert.deepEqual(loaded.state.chapter2,old.chapter2);assert.deepEqual(loaded.state.seals,old.seals);assert.ok(valid(loaded.state));p.save(loaded.state);assert.equal(JSON.parse(raw).schemaVersion,VERSION);assert.equal(JSON.parse(raw).contentVersion,CONTENT_VERSION);
+ const corrupt=begin();corrupt.workshop.documents.card.present.elements=[{id:1,kind:'text',motif:'<script>'}];assert.equal(valid(corrupt),false);
+ const impossible=begin();impossible.flags.push('churchOpen');assert.equal(valid(impossible),false);
+});
+test('village destinations reachable in every direction; no segments cross inflated colliders',()=>{
+ const starts=[VILLAGE.start,...DESTINATIONS.map(d=>d.entrance)];
+ for(const start of starts)for(const d of DESTINATIONS){const path=route(start,d.entrance);assert.ok(path.length,d.id);let previous=start;for(const p of path){assert.ok(free(p));assert.ok(lineFree(previous,p));previous=p;}assert.deepEqual(path.at(-1),d.entrance);}
+ assert.equal(free({x:200,y:300}),false);assert.deepEqual(route({x:200,y:300},VILLAGE.start),[]);assert.ok(route(VILLAGE.start,{x:200,y:300}).every(free));
+});
+test('locked access, out of order tasks, invalid position and premature collection rejected',()=>{
+ assert.equal(transition(fresh(),{type:'nut3'}).ok,false);assert.equal(transition(fresh(),{type:'scene',id:'village'}).ok,false);
+ const s=begin();for(const a of [{type:'w.task',task:'card'},{type:'w.collect'},{type:'village.position',position:{x:200,y:300}},{type:'w.edit',task:'wreath',document:card()}])assert.equal(transition(s,a).ok,false);
+ assert.deepEqual(s.workshop.documents.layers.present,blankDocument('layers'));
+});
+test('connected ordinary state path from prologue through chapters I/II to church without host grants',()=>{
+ let s=fresh();for(const a of [{type:'letter'},{type:'nut'},{type:'use',item:'studyKey',target:'studyDoor'},{type:'scene',id:'study'}])s=act(s,a);
+ for(const [zone,coins] of [['left',[1,2,3]],['right',[4,5,6]]])for(const coin of coins)s=act(s,{type:'move',zone,coin});s=act(s,{type:'weigh'});
+ s=act(s,{type:'move',coin:7,zone:'left'});s=act(s,{type:'move',coin:8,zone:'right'});s=act(s,{type:'weigh'});s=act(s,{type:'guess',coin:8});s=act(s,{type:'use',item:'starCoin',target:'drawer'});s=act(s,{type:'cipherText',value:'WO ERINNERUNGEN AN DER WAND HAENGEN'});s=act(s,{type:'cipherCheck',mode:'full'});
+ for(let i=0;i<4;i++)while(s.lock[i]!==i)s=act(s,{type:'wheel',index:i,delta:1});s=act(s,{type:'safeCheck'});
+ s=act(s,{type:'scene',id:'hall'});s=act(s,{type:'insert',id:'seal1'});s=act(s,{type:'nut2'});s=act(s,{type:'scene',id:'wardrobe'});
+ for(let value=0;value<3;value++){for(let slot=0;slot<3;slot++)s=act(s,{type:'c2.clothing',slot,value});s=act(s,{type:'c2.transform'});}
+ s=act(s,{type:'scene',id:'clearing'});while(s.chapter2.aim.round<3){const a=s.chapter2.aim,t=targetLayout(a.round,0,a.motion).find(t=>!a.hits.includes(t.id));s=act(s,{type:'c2.marker',x:t.x,y:t.y});s=act(s,{type:'c2.shoot',time:0});}
+ s=act(s,{type:'scene',id:'ballroom'});for(const id of ['wardrobe','terrace'])s=act(s,{type:'c2.find',id});for(const [guest,topic] of [['C','wardrobe'],['B','terrace']]){s=act(s,{type:'c2.hear',guest,topic});s=act(s,{type:'c2.evidence',guest,topic});}s=act(s,{type:'c2.suspect',id:'D'});s=act(s,{type:'c2.prove'});for(let index=0;index<3;index++)s=act(s,{type:'c2.roll',index,value:index});for(const [index,value] of [2,4,1,2].entries())for(let i=0;i<value;i++)s=act(s,{type:'c2.chestWheel',index,delta:1});s=act(s,{type:'c2.chestCheck'});
+ s=act(s,{type:'scene',id:'hall'});s=act(s,{type:'insert',id:'seal2'});s=act(s,{type:'nut3'});s=act(s,{type:'scene',id:'village'});s=act(s,{type:'village.position',position:DESTINATIONS[0].entrance});s=act(s,{type:'scene',id:'workshop'});
+ s=edit(s,'wreath',wreath());s=act(s,{type:'w.check'});s=edit(s,'layers',{a:true,b:true,rotation:1,top:'a'});s=act(s,{type:'w.check'});s=edit(s,'card',card());s=act(s,{type:'w.check'});s=act(s,{type:'w.collect'});s=act(s,{type:'scene',id:'village'});assert.ok(s.flags.includes('churchOpen'));assert.equal(s.finale.completed,false);
+});

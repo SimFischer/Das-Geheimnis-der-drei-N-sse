@@ -28,3 +28,15 @@ export function bindDrag(root,{onTap,onDrop,signal}){
  document.addEventListener('visibilitychange',cancel,{signal});
  signal.addEventListener('abort',cancel,{once:true});
 }
+// Logical SVG coordinates shared by paper editing and village walking.
+// A tap and a drag commit the same action; temporary previews never enter saves.
+export function bindSurface(svg,{width=100,height=100,onTap,onMove,onDrop,onCancel,signal}){
+ let drag=null;
+ const point=e=>{const r=svg.getBoundingClientRect();return {x:Math.max(0,Math.min(width,(e.clientX-r.left)/r.width*width)),y:Math.max(0,Math.min(height,(e.clientY-r.top)/r.height*height))};};
+ svg.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;drag={pointer:e.pointerId,start:point(e),id:Number(e.target.closest('[data-element]')?.dataset.element)||null,px:e.clientX,py:e.clientY,moved:false};svg.setPointerCapture(e.pointerId);},{signal});
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-drag.px,e.clientY-drag.py)>8)drag.moved=true;if(drag.moved)onMove?.(drag.id,point(e));},{signal});
+ svg.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;const d=drag;drag=null;if(d.moved&&d.id)onDrop?.(d.id,point(e));else onTap(point(e),d.id);},{signal});
+ const cancel=()=>{if(drag)onCancel?.();drag=null;};
+ for(const name of ['pointercancel','lostpointercapture'])svg.addEventListener(name,cancel,{signal});
+ window.addEventListener('blur',cancel,{signal});document.addEventListener('visibilitychange',cancel,{signal});signal.addEventListener('abort',cancel,{once:true});
+}

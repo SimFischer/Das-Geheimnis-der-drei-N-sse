@@ -1,6 +1,7 @@
 // Geometric stand-ins; replace with transparent assets at the same bounds.
 export function objectArt(kind){
  const paths={
+ paperChest:'<rect x="12" y="38" width="96" height="48" rx="4" fill="#765331" stroke="#d3ae69" stroke-width="3"/><path class="object-lid" d="M12 38Q60 8 108 38v8H12Z" fill="#976e3f" stroke="#d3ae69" stroke-width="3"/><path d="M25 42v40m70-40v40" stroke="#bca365" stroke-width="4"/><rect x="55" y="51" width="10" height="15" rx="3" fill="#d3ae69"/>',
  book:'<path d="M15 16q20-6 44 6 24-12 46-6v67q-20-5-46 6-24-11-44-6Z" fill="#e3d2ac" stroke="#67472f" stroke-width="3"/><path d="M59 22v67M24 33l26 4m-26 9 26 4m-26 9 26 4m18-26 26-4m-26 17 26-4m-26 17 26-4" stroke="#a88e60" stroke-width="2"/>',
  chest:'<path d="M12 38h96V86H12Z" fill="#765331" stroke="#d3ae69" stroke-width="3"/><path d="M30 38v48m60-48v48" stroke="#bca365" stroke-width="5"/><path class="object-lid" d="M12 38Q60 5 108 38v7H12Z" fill="#976e3f" stroke="#d3ae69" stroke-width="3"/><g fill="#382a20" stroke="#dbc080"><circle cx="43" cy="61" r="8"/><circle cx="62" cy="61" r="8"/><circle cx="81" cy="61" r="8"/></g>',
  nut:'<path d="M33 25Q60 2 87 25L94 56Q93 84 60 94Q27 84 26 56Z" fill="#79502b" stroke="#c6a066" stroke-width="2"/><path d="M35 32q25-12 50 0M47 35l-5 40m18-43v51m13-48 5 40" fill="none" stroke="#ad854e" stroke-width="2"/>',

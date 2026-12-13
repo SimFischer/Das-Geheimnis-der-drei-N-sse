@@ -1,11 +1,14 @@
 import {GUESTS} from './chapter2.js';
 const spot=(id,label,x,y,w,h,action=id,art=null)=>({id,label,x,y,w,h,action,art});
 export const SCENES={
+ village:{title:'Die Nacht der Geheimnisse',background:'assets/maps/winterdorf-layout.svg',spots:[]},
+ workshop:{title:'Die verzauberte Papierwerkstatt',background:'assets/scenes/papierwerkstatt.webp',links:[['Zum Winterdorf','village']],spots:[
+ spot('workbench','Am Tisch arbeiten',29,49,47,30),spot('patternBook','Das Musterbuch',76,59,15,12,'workbench'),spot('workshopChest','Die Schatulle',82,9,13,12)]},
  exterior:{title:'Ein Licht im Schnee',background:'assets/scenes/herrenhaus.webp',spots:[spot('entrance','Eintreten',35,50,14,24)]},
  hall:{title:'Die Weihnachtshalle',background:'assets/scenes/weihnachtshalle.webp',links:[['Arbeitszimmer','studyDoor']],spots:[
  spot('letter','Simons Brief',24,64,12,10,'letter','letter'),
  spot('nut1','Erste Haselnuss',39,64,7,9,'nut1','nut'),spot('nut2','Zweite Haselnuss',49,64,7,9,'nut2','nut'),spot('nut3','Dritte Haselnuss',59,64,7,9,'nut3','nut'),
- spot('chest','Weihnachtskiste',67,61,24,16,'chest','chest')]},
+ spot('chest','Weihnachtskiste',67,57,24,16,'chest','chest')]},
  study:{title:'Das Geheimnis des Schatzmeisters',background:'assets/scenes/schatzmeister.webp',spots:[
  spot('alphabet','Gerahmtes Alphabet',65,16,15,19,'alphabet','alphabet'),spot('balance','Münzen & Waage',46,33,9,11),
  spot('drawer','Stern-Schublade',45,78,21,10),spot('safe','Tresor',74,35,16,22,'safe','safe'),spot('photo','Die Fotospur',33,35,12,9)]},
@@ -18,3 +21,4 @@ export const SCENES={
  spot('wardrobeBook','Garderobenbuch',2,69,9,9,'wardrobeBook','book'),spot('terraceLetter','Terrassenbrief',49,47,7,7,'terraceLetter','letter'),
  spot('case','Vermutung vortragen',88,65,10,9,'case','letter'),spot('fairytale','Märchentruhe',81,79,16,14,'fairytale','chest')]}
 };
+

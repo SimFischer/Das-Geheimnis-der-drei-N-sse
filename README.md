@@ -1,6 +1,6 @@
 # Das Geheimnis der drei Nüsse
 
-Phase 2: spielbarer Prolog und Kapitel I–II mit vorhandenen Storybook-Hintergründen und Gästeillustrationen. Fehlende Materialobjekte bleiben austauschbare Vektorplatzhalter. HTML, CSS, SVG und Vanilla JavaScript; keine Installation von Laufzeitpaketen, kein Backend und keine externen Assets.
+Phase 3A: spielbarer Prolog, Kapitel I–II und Beginn von Kapitel III bis zur geöffneten Kirchentür. Mit begehbarem Winterdorf und vollständiger Papierwerkstatt. HTML, CSS, SVG und Vanilla JavaScript; keine Laufzeitpakete, kein Backend und keine externen Assets.
 
 ## Lokal starten
 
@@ -30,7 +30,9 @@ GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind rel
 
 Kapitel II ist vollständig spielbar: drei Kostümverwandlungen, drei Zielrunden, sechs befragbare Gäste mit zwölf gespeicherten Aussagen, zwei Grundspuren und kategorienweise Beweisführung, drei Kreativitätsvorgaben mit je einem Neuwurf sowie Märchentruhe/Siegel II. Alle sieben Gäste-PNGs inklusive enttarnter Eule sind eingebunden. Vorgaben, Teilfortschritt und Eingaben bleiben beim Neuladen erhalten.
 
-Kapitel III und das Geschenkfinale sind noch nicht implementiert. Die dritte Nuss ist nach Siegel II als Ausblick freigeschaltet.
+Nach Siegel II öffnet die dritte Nuss das Winterdorf. Antippen eines Weges startet die automatische Bewegung; goldene Eingangspunkte führen zu Gebäuden. „Direkte Ortsauswahl“ bietet dieselben Zugänge ohne Gehbedienung. Die Werkstatt enthält Kranzstempeln, geometrische Papierüberlagerung und freie Kartengestaltung. Vollendete Karte → Schatulle → Papierschlüssel → Kirche zugänglich. Kircheninnenraum, Musikstationen, Maschinenhaus und Finale folgen später.
+
+In der Werkstatt: Motiv wählen, Stempelkissen antippen, auf dem Papier eine Position setzen und „Abdruck bestätigen“. Vorhandenen Abdruck antippen und danach ein neues Ziel antippen oder ziehen. Große Dreh-/Bewegungstasten, Elementliste, Rückgängig/Wiederholen und bestätigtes Zurücksetzen je Arbeit ergänzen die Bedienung. Am iPad stehen Papier, scrollbare Werkzeuge und Musterbuch nebeneinander. Die Karte wird ohne Schönheitsbewertung geprüft und lokal als JSON gespeichert; das Notizbuch zeigt sie später erneut. Kein Upload. PNG-Export ist aufgeschoben.
 
 ## GitHub Pages veröffentlichen
 
@@ -58,13 +60,17 @@ Dies entspricht der [GitHub-Anleitung zur Veröffentlichungsquelle](https://docs
 
 Der Gastgeber kann einzelne Stationen einschließlich ihrer Voraussetzungen freigeben. Reset löscht nach Bestätigung nur den Spielstand; der lokale Fotohinweis bleibt erhalten. Zum Entfernen den Hinweis leeren und erneut speichern.
 
-Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Schema 2 ergänzt Kapitel II. Bestehende Phase-1-Spielstände (Schema 1, contentVersion phase1-1) werden automatisch um die neuen Teilzustände erweitert. Der bestehende Storage-Schlüssel bleibt für diese Migration gleich. Unbekannte zukünftige Versionen werden weiter geschützt.
+Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Schema 3/contentVersion phase3a-1 ergänzt Dorfposition und Werkstattdokumente samt bis zu 25 Rückgängig-Schritten je Arbeit. Schema 1/phase1-1 und Schema 2/phase2-1 werden automatisch erweitert, ohne bestehende Rätsel, Inventar oder Hinweise zu verlieren. Der Storage-Schlüssel bleibt gleich. Belohnung und Animation sind getrennt: Nach Neuladen einer fertigen Karte wartet der Schlüssel weiter in der Schatulle.
 
 ## Inhalte und Grafiken austauschen
 
 - data/game.js und data/chapter2.js: Texte, sämtliche Dialoge, Rätselparameter, Hinweise und Gegenstände.
 - data/scenes.js: Hintergründe, Hotspots und Aktionen. Bildbasis 1200×900, Hotspots in Prozent derselben Fläche.
-- assets/scenes/: sieben vorhandene WebP-Hintergründe aktiv, drei für Kapitel III erhalten. Die ursprünglichen SVG-Platzhalter bleiben unverändert im Repository. Hintergrund und Trefferfläche bleiben getrennt.
+- assets/scenes/: acht vorhandene WebP-Hintergründe aktiv; Kirche und Maschinenhaus bleiben für später erhalten. Die ursprünglichen SVG-Platzhalter bleiben unverändert. Hintergrund und Trefferfläche bleiben getrennt.
+- data/workshop.js: Muster, Masken, Motive, Farben, Texte und Hinweise. js/mechanics/paper-rules.js: Matching/Masken/Kartenprüfung; js/ui/paper-art.js: gemeinsame SVG-Definitionen für Vorlage und Werkstück.
+- data/village.js: Wege, Grundrisse, Kollisionen, Eingänge und Startposition. js/core/navigation.js: isolierte Wegfindung; js/ui/village.js: Bewegung mit Abbruch/Cleanup. Finale Dorfillustration und Figur über VILLAGE_ART + Manifest austauschbar.
+- js/core/workshop.js: zentrale Freigaben, Dokumenthistorie und einmaliger Schlüssel. js/ui/workshop.js: Atelier/Animation; js/ui/chapter3.js: Szenenanschluss und Journal.
+- [docs/WINTERDORF.md](docs/WINTERDORF.md) und [grafische Layoutvorlage](docs/winterdorf-layout.svg): verbindlicher räumlicher Bildvertrag; `node scripts/village-layout.mjs` regeneriert beide SVG-Karten aus demselben Datensatz.
 - js/mechanics/: Waage, Chiffre, Walzenschloss, Kostüme, Zielspiel, Beweise, Kreativität. js/core/: Zustand, Speicherung, Eingabe, Szenen und Dienste.
 - data/asset-manifest.js: tatsächlich vorhandene optionale PNG-Assets; nach neuen Uploads mit Sichtprüfung aktualisieren.
 - [ASSETS.md](ASSETS.md): genaue Dateipfade, Layerverträge und Positionen. [ROADMAP.md](ROADMAP.md) und [TESTPLAN.md](TESTPLAN.md): nächster Umfang und Abnahme.
@@ -81,12 +87,13 @@ Die Quellen wurden für diese Implementierung erneut gelesen:
 | js/core/save.js | Spurenleser js/save.js: injizierbarer Storage, Typ-/ID-Validierung und Fehlerfallback; dasselbe Commit, neues Gesamtschema |
 | js/ui/dom.js | Spurenleser js/app.js: ein Dialog mit Fokus-Rückgabe; dasselbe Commit |
 | js/mechanics/lock.js | Rettet-das-Krippenspiel js/engine.js STEP.dial und js/acts.js act3Rings: zyklische Auf/Ab-Walzen; Commit 467bd9261122b44cd2fe191ed8954771ee32b859, nun konfigurierbare ID-Listen |
+| js/core/navigation.js | Rettet-das-Krippenspiel js/walk.js Walk.create: Raster-Breitensuche mit acht Nachbarn, Eckprüfung und Sichtlinienglättung; gleicher Commit. Als reines Modul ohne alte Engine extrahiert. Nächstes freies Rasterfeld per minimaler Entfernung statt begrenzter Ringsuche. |
 
 Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REUSE.md neue Bausteine. Keine alte Engine oder ganze Anwendung wurde importiert. Die bestehenden vier Quellrepositories wurden nicht verändert.
 
 ## Validierung
 
-17 automatisierte Tests bestanden. Zusätzlich zur Kapitel-I-Regression: vollständiger Kapitel-II-Zustandspfad, 81 Kostümprüfungen, 216 Maskenball-Kombinationen, beide gültigen Zeugenpaare, wortgetreue Dialoge, Ziele/Überlappung, Neuwürfeln, konfigurierter Code, Migration und Speicher-Roundtrip. Siehe TESTPLAN.md für genaue Grenzen.
+26 automatisierte Tests bestanden. Einschließlich unveränderter Kapitel-I/II-Regression, zusammenhängendem Zustandspfad vom frischen Prolog bis zur Kirche ohne Gastgeberfreigabe, Stempeltoleranzen, eindeutiger Maskenlösung, Kartenbedingungen, Migration beider Altversionen, Rückgängig/Wiederholen, Speicher-Roundtrip, Touch-Pointer-Vertrag und Erreichbarkeit aller Dorfziele. Siehe TESTPLAN.md für genaue Grenzen.
 
 Im Browser wurden alle Kapitel-II-Stationen bis zum zweiten Siegel durchgespielt, einschließlich Wiederaufnahme mitten in Verwandlungen, Zielrunden und Kreativitätsvorgaben. Alle sechs Gäste wurden zu beiden Themen befragt. Fehlerhafte Belege wurden abgewiesen, gültige Beweise enthüllten die Hüterin. Nach erneutem Laden blieb die dritte Nuss freigeschaltet. Die Kapitel-I-Hotspots und das Layout bei 1024×768 wurden nach Bildintegration erneut geprüft.
 

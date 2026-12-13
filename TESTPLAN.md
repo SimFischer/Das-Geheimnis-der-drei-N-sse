@@ -1,6 +1,6 @@
-# Testplan und Prüfergebnisse · Phase 2
+# Testplan und Prüfergebnisse · Phase 3A
 
-Stand 12.12.2026. Neu angelegt, da TESTPLAN.md im Ausgangsstand fehlte.
+Stand 13.12.2026. Die folgenden Phase-2-Prüfungen bleiben als Regression erhalten; ergänzende Phase-3A-Ergebnisse stehen weiter unten.
 
 ## Automatisierte Abnahme
 
@@ -66,4 +66,46 @@ Die Viewportsimulation ersetzt diese Schritte nicht:
 9. Speicherverweigerung/Quota simulieren; sichtbarer RAM-Fallback. Unbekannte Save-Version nicht unbemerkt überschreiben.
 10. Vollständiger gemeinsamer Test bis zum zweiten Siegel mit echter Fotospur und erzählter Geschichte. Keine automatische Kreativitätsbewertung.
 
-Kapitel III und Finale sind in dieser Phase keine spielbaren Abnahmeziele.
+Kircheninnenraum, Musikstationen, Maschinenhaus und Finale sind auch in Phase 3A keine spielbaren Abnahmeziele. Der neue Abnahmeweg endet mit dem Papierschlüssel an der Kirchentür.
+
+## Phase 3A · durchgeführt am 13.12.2026
+
+`npm test`: **26/26 bestanden**, einschließlich sämtlicher 17 bisheriger Tests; keine Tests entfernt oder deaktiviert.
+
+| Prüfbereich | Automatisch überprüft |
+|---|---|
+| Zusammenhängender Spielweg | Frischer Prolog → tatsächliche Münzwägungen → Chiffre → Tresor → alle Verwandlungen/Zielrunden/Beweise/Vorgaben/Code → dritte Nuss → Werkstatt a/b/c → einmaliger Schlüssel → Dorf. Keine Gastgeberfreigabe in diesem Test. |
+| Kranz | Richtige Anordnung; Positionsgrenze 8 inklusive / 8,01 falsch; Zweigrotation 15° inklusive / 16° falsch; 359° um Null; falsche Farbe, fehlender/zusätzlicher Abdruck und doppelte Zuordnung werden abgewiesen. Beeren-/Sternrotation ohne Bedeutung. |
+| Papierlagen | Alle vier B-Drehstellungen bei A=0. Genau B=90° ergibt das originale Ziel-AND. Fehlende Lage ungültig. SVGs besitzen tatsächliche evenodd-Aussparungen. |
+| Freie Karte | Drei verschiedene vorhandene Stempelmotive, zwei tatsächliche Stempelfarben, ein Stanzmotiv. Gelöschtes/außerhalb liegendes Motiv zählt nicht; Schleifen-/Papierfarbe ersetzt keine Tinte; Überlagerung erlaubt. |
+| Dokumente | Rückgängig/Wiederholen, isolierter Teilreset, abgeschlossene andere Arbeit unverändert, Reload/Roundtrip in b und c sowie vor Schlüsselaufnahme. |
+| Migration / Zugriff | Schema 1 und 2 werden in 3 übernommen; bestehende Kapitel/Inventare erhalten. Beschädigte Dokumente, verfrühte Kirche, fehlende Voraussetzungen und Hindernispositionen abgewiesen. |
+| Dorf | Alle drei Ziele von Start und jedem Ziel erreichbar. Sämtliche geglätteten Segmente kollisionsfrei. Ungültiger Start und Antippen eines Gebäudeinneren ohne Eindringen. |
+| Pointer | Touch-Pointer-Tap und Drag, Koordinatenumrechnung, pointercancel, Capture-Verlust, Fokusverlust und Abort. Abgebrochene Vorschau wird visuell zurückgesetzt; kein Commit der Vorschau. |
+
+### Browserlauf
+
+Chromium, lokale statische App, temporärer Viewport **1024×768** (anschließend zurückgesetzt):
+
+- Bestehender Phase-II-Spielstand automatisch übernommen; dritte Nuss geöffnet und ins Dorf gewechselt.
+- Dorf-Eingang angetippt: Figur lief automatisch zur Papierwerkstatt und betrat sie. Direkte Ortsauswahl ebenfalls benutzt.
+- Alle neun Kranzabdrücke von Hand über Motiv/Kissen/Papiertap/Bestätigung gesetzt, Zweige mit 45°-Tasten gedreht; normale Prüfung schaltete b frei.
+- Beide Papierlagen aufgelegt. Falsche 0°-Überlagerung wurde abgewiesen; B auf 90° gedreht, neu geladen, beide Lagen samt Drehstellung erhalten. Prüfung öffnete c.
+- Karte mit Baum/Herz/Geschenk und drei Tinten sowie Stanzstern frei gestaltet. Motiv per Auswahl→Zieltap verschoben, vergrößert, Ebene geändert und gelöscht. Abschlussknopf nach Löschen gesperrt, nach Rückgängig wieder aktiv.
+- Reload in der unfertigen Karte: vier Elemente, Größen/Positionen und Historie erhalten. Karte vollendet; Erfolgsdialog zeigte Faltung/Schatulle/Schlüssel. Schlüssel aufgenommen, Kirchentür meldete geöffnet.
+- Notizbuch zeigte die gespeicherte Karte. Keine Warnungen oder Fehler in den Browserlogs dieses Laufs.
+- Direkte Ortsauswahl zur Kirche, danach Reload: Figur exakt bei der gespeicherten Ankunftsposition (1200,530) wiederhergestellt.
+- Neue Kisten-/Nuss-/Tresor-Gesamtbilder einzeln gesichtet und Manifest ergänzt. Halle und Arbeitszimmer bei 1024×768 erneut geprüft, keine fehlgeschlagenen Bildladungen oder Browserfehler. Kistenlayer oben im Hotspot verankert; Siegel relativ zu den Bildvertiefungen positioniert.
+
+Der Browserlauf benutzt Maus-Pointer für die Tap-Alternative. Touch-Pointer-Abbruch wird zusätzlich automatisiert geprüft; dies ist keine Behauptung eines realen Finger-/Safari-Tests.
+
+### Noch abzunehmen
+
+- [ ] Auf echtem iPad/Safari Kranz und freie Karte per Finger ziehen, zweiten Finger aufsetzen, Fläche verlassen, Scrollen der Werkzeugpalette, Capture-Abbruch und Tabwechsel prüfen.
+- [ ] Dorfposition nach Sperren, Browserkill und Wiederaufnahme prüfen. Figur auf freiem Grund, keine weiterlaufende Route im Hintergrund.
+- [ ] Browserleisten/Querformat/Split View: Papier, scrollbare Werkzeuge und Musterbuch erreichbar; kein unbeabsichtigtes Seitenscrollen beim Bearbeiten. `dvh`, `:has()` und SVG-evenodd auf Ziel-Safari bestätigen.
+- [ ] Reduzierte Bewegung: Erfolg verständlich ohne Faltung/Partikel; Schlüsselaufnahme unabhängig von Animationsdauer und bei übersprungener/geschlossener Animation.
+- [ ] Speicherquota/Privatmodus bei langer Karte und Historie; maximal 60 Elemente, je 25 Rückgängig-Schritte, kein Bild im Save. Bei Speicherverweigerung nur RAM und klare Meldung.
+- [ ] Gemeinsamer Probelauf einschließlich realer Umschläge bis zur Kirche; tatsächliche Werkstattspielzeit (Ziel 7–10 Minuten) und Verständlichkeit der Masken prüfen.
+- [ ] Endgültige Dorfillustration gegen [Layoutvertrag](docs/WINTERDORF.md) und alle Laufwege abnehmen, sobald geliefert.
+- [ ] Öffentlichen GitHub-Pages-Unterpfad nach manueller Aktivierung testen. Lokaler Erfolg bestätigt noch kein Deployment.

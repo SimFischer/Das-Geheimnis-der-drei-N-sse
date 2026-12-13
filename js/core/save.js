@@ -1,15 +1,16 @@
 import {fresh, VERSION} from './state.js';
 import {freshChapter2,GUESTS,C2_SCENES} from '../../data/chapter2.js';
 import {CONTENT_VERSION} from '../../data/game.js';
+import {freshVillage,freshWorkshop,validWorkshop} from './workshop.js';
 export const KEY='drei-nuesse.save.v1';
 // Validation + injectable storage adapted from Spurenleser js/save.js (292d668).
 const ids=(a,allowed)=>Array.isArray(a)&&a.length<=100&&new Set(a).size===a.length&&a.every(x=>allowed.includes(x));
 const record=r=>r&&Number.isInteger(r.attempt)&&r.attempt>0&&ids(r.left,[1,2,3,4,5,6,7,8,9])&&ids(r.right,[1,2,3,4,5,6,7,8,9])&&r.left.length>0&&r.left.length===r.right.length&&!r.left.some(x=>r.right.includes(x))&&[-1,0,1].includes(r.result);
 export function valid(s){
  try{
- if(!s||!['exterior','hall','study',...C2_SCENES].includes(s.scene)||![0,1,2,3].includes(s.chapter))return false;
- if(!ids(s.flags,['letterRead','studyOpen','drawerOpen','clearingOpen','ballroomOpen','guardianKnown'])||!ids(s.solved,['balance','cipher','safe','wardrobe','aim','investigation','fairytale'])||!ids(s.inventory,['studyKey','starCoin','seal1','seal2','crossbowToken','invitation'])||!ids(s.clues,['letter','coin','message','seal','seal2']))return false;
- if(s.nuts.length!==3||!['closed','open'].includes(s.nuts[0])||!['locked','available','open'].includes(s.nuts[1])||!['locked','available'].includes(s.nuts[2]))return false;
+ if(!s||!['exterior','hall','study','village','workshop',...C2_SCENES].includes(s.scene)||![0,1,2,3].includes(s.chapter))return false;
+ if(!ids(s.flags,['letterRead','studyOpen','drawerOpen','clearingOpen','ballroomOpen','guardianKnown','churchOpen'])||!ids(s.solved,['balance','cipher','safe','wardrobe','aim','investigation','fairytale'])||!ids(s.inventory,['studyKey','starCoin','seal1','seal2','crossbowToken','invitation','paperKey'])||!ids(s.clues,['letter','coin','message','seal','seal2']))return false;
+ if(s.nuts.length!==3||!['closed','open'].includes(s.nuts[0])||!['locked','available','open'].includes(s.nuts[1])||!['locked','available','open'].includes(s.nuts[2]))return false;
  if(!ids(s.seals.earned,['seal1','seal2'])||!ids(s.seals.inserted,['seal1','seal2'])||s.seals.inserted.some(x=>!s.seals.earned.includes(x)))return false;
  if(s.scene==='study'&&!s.flags.includes('studyOpen'))return false;
  if(s.solved.includes('cipher')&&!s.flags.includes('drawerOpen'))return false;
@@ -21,8 +22,8 @@ export function valid(s){
  if(!Array.isArray(s.journal)||s.journal.length>10000||!s.journal.every(record))return false;
  if(s.lock.length!==4||!s.lock.every(x=>Number.isInteger(x)&&x>=0&&x<4))return false;
  if(typeof s.cipher.text!=='string'||s.cipher.text.length>200||!s.cipher.mapping||Array.isArray(s.cipher.mapping)||!Object.entries(s.cipher.mapping).every(([k,v])=>/^[A-Z]$/.test(k)&&/^([A-Z]|)$/.test(v)))return false;
- if(!s.hints||!Object.entries(s.hints).every(([k,v])=>['prologue','balance','cipher','photo','safe','wardrobe','aim','investigation','creativity','fairytale'].includes(k)&&Number.isInteger(v)&&v>=0&&v<=3))return false;
- if(!validChapter2(s))return false;
+ if(!s.hints||!Object.entries(s.hints).every(([k,v])=>['prologue','balance','cipher','photo','safe','wardrobe','aim','investigation','creativity','fairytale','village','wreath','layers','card'].includes(k)&&Number.isInteger(v)&&v>=0&&v<=3))return false;
+ if(!validChapter2(s)||!validWorkshop(s))return false;
  return typeof s.settings.muted==='boolean'&&typeof s.settings.reducedMotion==='boolean'&&Number.isFinite(s.settings.volume)&&s.settings.volume>=0&&s.settings.volume<=1&&typeof s.finale.completed==='boolean';
  }catch{return false;}
 }
@@ -45,7 +46,7 @@ export function validChapter2(s){
  for(const [id,flag] of [['wardrobe','clearingOpen'],['aim','ballroomOpen'],['investigation','guardianKnown']])if(s.solved.includes(id)!==s.flags.includes(flag))return false;
  const order=['safe','wardrobe','aim','investigation','fairytale'];
  if(order.some((id,i)=>i>0&&s.solved.includes(id)&&!s.solved.includes(order[i-1])))return false;
- if(s.solved.includes('aim')!==(c.aim.round===3)||s.solved.includes('fairytale')!==s.seals.earned.includes('seal2')||s.solved.includes('fairytale')!==(s.nuts[2]==='available'))return false;
+ if(s.solved.includes('aim')!==(c.aim.round===3)||s.solved.includes('fairytale')!==s.seals.earned.includes('seal2')||s.solved.includes('fairytale')!==(s.nuts[2]!=='locked'))return false;
  if(s.inventory.includes('seal2')!==(s.seals.earned.includes('seal2')&&!s.seals.inserted.includes('seal2')))return false;
  if(C2_SCENES.includes(s.scene)&&s.nuts[1]!=='open')return false;
  if(s.scene==='clearing'&&!s.solved.includes('wardrobe'))return false;
@@ -54,8 +55,12 @@ export function validChapter2(s){
 }
 export function migrateEnvelope(e){
  if(e.schemaVersion===1&&e.contentVersion==='phase1-1'){
-  e=structuredClone(e);e.schemaVersion=VERSION;e.contentVersion=CONTENT_VERSION;
+  e=structuredClone(e);e.schemaVersion=2;e.contentVersion='phase2-1';
   e.state.chapter2=freshChapter2();
+ }
+ if(e.schemaVersion===2&&e.contentVersion==='phase2-1'){
+  e=structuredClone(e);e.schemaVersion=VERSION;e.contentVersion=CONTENT_VERSION;
+  e.state.village=freshVillage();e.state.workshop=freshWorkshop();
  }
  return e;
 }

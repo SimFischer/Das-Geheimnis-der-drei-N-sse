@@ -9,15 +9,20 @@ import {mount as cipher,legend} from './mechanics/cipher.js';
 import {mount as lock} from './mechanics/lock.js';
 import {createChapter2} from './ui/chapter2.js';
 import {C2_HINTS} from '../data/chapter2.js';
+import {WORKSHOP_HINTS,TASKS} from '../data/workshop.js';
+import {createChapter3} from './ui/chapter3.js';
+import {mountVillage} from './ui/village.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
-let selectedItem=null,context='prologue',hostUnlocked=false;
+let selectedItem=null,context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task})[state.scene]||'prologue',hostUnlocked=false;
 const services=createServices(()=>state.settings);
 const configKey='drei-nuesse.host.local.v1';let photoHint='';
 let chestCode='2412';
 try{photoHint=localStorage.getItem(configKey)||'';hostUnlocked=sessionStorage.getItem('drei-nuesse.host')==='open';}catch{}
 try{const code=localStorage.getItem('drei-nuesse.chestCode');if(/^\d{4}$/.test(code))chestCode=code;}catch{}
 const c2=createChapter2({getState:()=>state,dispatch,scene,render,mechanic,services,setContext:value=>context=value,paragraph,journal});
+const c3=createChapter3({getState:()=>state,dispatch,scene,render,mechanic,services,setContext:value=>context=value,paragraph});
+let villageInstance=null;
 function save(){
  const ok=persistence.save(state);$('#save-status').textContent=ok?'Auf diesem Gerät gespeichert':'Nur in dieser Sitzung · Speichern nicht möglich';return ok;
 }
@@ -26,10 +31,11 @@ function dispatch(action){
  if(!result.ok){notify(result.message);return result;}
  state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
-function render(){document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate);$('#bag-count').textContent=state.inventory.length;}
-function scene(id){if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation'})[id]||'prologue';render();$('#main').focus();}}
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate);if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;}
+function scene(id){villageInstance?.pause();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
+ villageInstance?.pause();
  openDialog(title,root=>{
   const controller=new AbortController();
   const instance=mount({root,getState:()=>state,dispatch,services,signal:controller.signal,...extra});
@@ -93,6 +99,7 @@ function rewardSafe(animate){
  });
 }
 function activate(id){
+ if(c3.activate(id))return;
  if(c2.activate(id))return;
  if(id==='entrance')return scene('hall');
  if(id==='hall')return scene('hall');
@@ -145,18 +152,19 @@ function journal(){
   if(state.journal.length){const h=document.createElement('h3');h.textContent='Wägungsprotokoll';root.append(h);}
   for(const r of state.journal)paragraph(root,'Versuch '+r.attempt+': '+r.left.join(', ')+' gegen '+r.right.join(', ')+' – '+relation(r.result)+'.');
   c2.journal(root);
+  c3.journal(root);
  });
 }
 function hints(){
  const id=context,level=state.hints[id]||0;
- const hintsFor={...HINTS,...C2_HINTS};
- openDialog('Die Laterne · '+({prologue:'Prolog',balance:'Waage',cipher:'Geheimschrift',photo:'Fotospur',safe:'Tresor',wardrobe:'Verwandlungen',aim:'Meisterschützin',investigation:'Maskenball',creativity:'Geschichte',fairytale:'Märchentruhe'}[id]),root=>{
+ const hintsFor={...HINTS,...C2_HINTS,...WORKSHOP_HINTS};
+ openDialog('Die Laterne · '+({prologue:'Prolog',balance:'Waage',cipher:'Geheimschrift',photo:'Fotospur',safe:'Tresor',wardrobe:'Verwandlungen',aim:'Meisterschützin',investigation:'Maskenball',creativity:'Geschichte',fairytale:'Märchentruhe',village:'Winterdorf',...Object.fromEntries(Object.entries(TASKS).map(([id,t])=>[id,t[0]]))}[id]),root=>{
   paragraph(root,'Hinweise sind freiwillig. Ihr könnt jederzeit selbst weiterdenken.');
   for(let i=0;i<level;i++)paragraph(root,(i+1)+'. '+hintsFor[id][i]);
   if(level<3)button(level?'Nächsten Hinweis zeigen':'Sanften Hinweis zeigen',()=>{dispatch({type:'hint',id});hints();},root);
   if(level===3){
    if(id==='photo')button('Umschlagkarten anzeigen',()=>openDialog('Die Tresorkarten',b=>paragraph(b,CARDS)),root);
-   else if(!C2_HINTS[id])button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
+   else if(!C2_HINTS[id]&&!WORKSHOP_HINTS[id])button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
    else paragraph(root,'Bei Bedarf kann Simon die Station im Gastgebermodus freigeben.');
   }
  });
@@ -167,7 +175,7 @@ function settings(){
   $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#reduce',root).checked=state.settings.reducedMotion;
   const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
-  paragraph(root,'Prolog und Kapitel I–II · Kapitel III folgt später.');
+  paragraph(root,'Prolog, Kapitel I–II und Winterdorf mit Papierwerkstatt · Spielbar bis zum Kirchentürschlüssel.');
  });
  let taps=0;$('#dialog-title').onclick=()=>{if(++taps===5){$('#dialog-title').onclick=null;host();}};
 }
@@ -188,6 +196,7 @@ function host(){
   button('Truhencode lokal speichern',()=>{if(!/^\d{4}$/.test(codeInput.value))return notify('Bitte genau vier Ziffern eingeben.');chestCode=codeInput.value;try{localStorage.setItem('drei-nuesse.chestCode',chestCode);notify('Code gespeichert. Den Umschlag bitte mit demselben Code vorbereiten.');}catch{notify('Code nur für diese Sitzung gesetzt.');}},root);
   for(const [id,title] of [['wardrobe','Verwandlungen freigeben'],['aim','Einladung freigeben'],['investigation','Hüterin enthüllen'],['fairytale','Kapitel II abschließen']])button(title,()=>{dispatch({type:'hostChapter2',id});render();notify('Freigabe gespeichert.');},root);
   for(const [id,title] of [['prologue','Arbeitszimmer öffnen'],['balance','Waage lösen'],['cipher','Botschaft lösen'],['safe','Kapitel I abschließen / zweite Nuss freischalten']])button(title,()=>{dispatch({type:'hostComplete',id});render();notify('Freigabe gespeichert.');},root);
+  c3.host(root);
   button('Spiel zurücksetzen',()=>{if(confirm('Den gesamten Spielfortschritt wirklich löschen? Der lokale Fotohinweis bleibt erhalten.')){persistence.reset();state=fresh();selectedItem=null;context='prologue';save();closeDialog();render();}},root,'danger');
   button('Gastgeberbereich sperren',()=>{hostUnlocked=false;try{sessionStorage.removeItem('drei-nuesse.host');}catch{}closeDialog();},root);
  });
@@ -195,7 +204,8 @@ function host(){
 initDialog();$('#bag').onclick=inventory;$('#journal').onclick=journal;$('#hint').onclick=hints;$('#settings').onclick=settings;
 $('#brand').onclick=()=>scene(state.scene==='exterior'?'exterior':'hall');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)services.stop();});
-window.addEventListener('pagehide',()=>{save();services.stop();});
+document.addEventListener('game:dialog-open',()=>villageInstance?.pause());
+window.addEventListener('pagehide',()=>{villageInstance?.pause();save();services.stop();});
 window.addEventListener('hashchange',()=>{if(location.hash==='#gastgeber')host();});
 render();save();
 if(loaded.status==='blocked')notify('Ein vorhandener Spielstand konnte nicht geladen werden. Er bleibt unverändert. Im Gastgebermodus könnt ihr ihn nach Bestätigung zurücksetzen.');

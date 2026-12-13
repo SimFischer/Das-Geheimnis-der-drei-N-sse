@@ -79,7 +79,6 @@ export function createChapter2(api){
     if(getState().nuts[1]==='open'){scene('castle');return true;}
     if(dispatch({type:'nut2'}).ok){render();reward('Die zweite Nuss öffnet sich','Ein winterliches Schlossportal erscheint.',objectArt('nut'),()=>scene('castle'));}return true;
    }
-   if(id==='nut3'){notify(getState().nuts[2]==='available'?'Die dritte Nuss leuchtet. Kapitel III folgt in einer späteren Entwicklungsphase.':'Die dritte Nuss wartet auf das zweite Siegel.');return true;}
    if(id==='castleDoor'){scene('wardrobe');return true;}
    if(['castle','wardrobe','clearing','ballroom'].includes(id)){scene(id);return true;}
    if(id==='dress'){dress();return true;}if(id==='aim'){shooting();return true;}

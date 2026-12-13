@@ -5,6 +5,7 @@ export function button(text,fn,root,cls=''){const b=document.createElement('butt
 let origin=null,cleanup=()=>{};
 export function closeDialog(){const d=$('#dialog');if(d.open)d.close();}
 export function openDialog(title,build){
+ document.dispatchEvent(new Event('game:dialog-open'));
  const d=$('#dialog');cleanup();cleanup=()=>{};
  if(!d.open)origin=document.activeElement;
  $('#dialog-title').onclick=null;$('#dialog-title').textContent=title;const body=$('#dialog-body');body.replaceChildren();

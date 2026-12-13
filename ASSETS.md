@@ -1,6 +1,6 @@
-# Asset-Spezifikation · Implementierungsphase 2
+# Asset-Spezifikation · Implementierungsphase 3A
 
-Stand 12.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten in data/scenes.js und den Mechaniken. Dieses Dokument wurde neu angelegt, weil im geprüften Ausgangsstand noch kein ASSETS.md vorhanden war. Vorhandene Bilddateien bleiben unverändert.
+Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Phase-2-Layerverträge bleiben erhalten; aktuelle Phase-3A-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bilddateien bleiben unverändert.
 
 ## Vorhandene Illustrationen und Integration
 
@@ -9,14 +9,14 @@ Alle zehn WebP-Hintergründe unter assets/scenes/ bleiben erhalten. Aktiv verwen
 | Szene | Exakter Bildpfad | Interaktive Positionen in Prozent (x, y, Breite, Höhe) |
 |---|---|---|
 | Eingang | assets/scenes/herrenhaus.webp | Gemalte Eingangstür: 35,50,14,24 |
-| Halle | assets/scenes/weihnachtshalle.webp | Tisch: Brief 24,64,12,10; Nüsse 39/49/59,64,7,9; Kiste 67,61,24,16 |
+| Halle | assets/scenes/weihnachtshalle.webp | Tisch: Brief 24,64,12,10; Nüsse 39/49/59,64,7,9; Kiste 67,57,24,16 |
 | Arbeitszimmer | assets/scenes/schatzmeister.webp | Gemalte Waage 46,33,9,11; mittlere Schublade 45,78,21,10; Rahmen/Fotospur 33,35,12,9; zusätzlicher Alphabetrahmen 65,16,15,19; zusätzlicher Tresor 74,35,16,22 |
 | Schloss | assets/scenes/maerchenschloss.webp | Gemaltes Tor 83,44,7,11 |
 | Kleiderkammer | assets/scenes/kleiderkammer.webp | Gemalter Schrank 3,8,24,58; Vorschaufigur 42,29,17,50 |
 | Lichtung | assets/scenes/waldlichtung.webp | Einstieg Zielspiel 38,35,24,35; Minispiel verwendet dieselbe Illustration |
 | Ballsaal | assets/scenes/ballsaal.webp | Gäste bei x=8/22/36/50/64/78, abwechselnd y=39/44, w=14, h=45; Garderobenbuch 2,69,9,9; Terrassenbrief 49,47,7,7; Beweisformular 88,65,10,9; Truhe 81,79,16,14 |
 
-papierwerkstatt.webp, kirche.webp und maschinenhaus.webp sind vorhanden, werden in Phase 2 aber noch nicht als begehbare Szenen verwendet. Kapitel III ist nicht implementiert.
+papierwerkstatt.webp ist seit Phase 3A aktiv. Arbeitstisch 29,49,47,30; gemalte Musterkarte 76,59,15,12; Schatullenplatz 82,9,13,12 (jeweils Prozent x,y,w,h). Die vorhandene Hintergrunddatei bleibt unverändert. Kirche und Maschinenhaus sind als Dorfziele vorhanden; ihre Innenräume folgen später.
 
 Die drei unveränderten Referenzen referenz-herrenhaus.png, referenz-weihnachtshalle.png und referenz-papierwerkstatt.png unter assets/references/ definieren Material, Pinselstruktur, Perspektive und Licht. Keine weiteren endgültigen Illustrationen wurden erzeugt.
 
@@ -38,7 +38,7 @@ Alle sieben Figuren sind eingebunden, einschließlich der parallel hochgeladenen
 
 Figuren werden unbeschnitten mit object-fit: contain in der Spielwelt sowie in Dialogen angezeigt. Maskiert/enttarnt sind getrennte Zustände, keine Bildbearbeitung. Die vollständige Freistellung und eine einheitliche Fußlinie sind bei weiteren Varianten beizubehalten. Transparenz wird direkt vom PNG übernommen.
 
-assets/objects/brief-versiegelt.png ist auf dem Hallentisch und für Briefplatzhalter eingebunden. Andere bereits vorhandene Objekte (Tasche, Notizbücher, Laterne, Schlüssel, Modellzug, Holzstempel, Stempelkissen) bleiben erhalten. Sie müssen für Phase 2 nicht erneut generiert werden. Ihre Verwendung in späteren UI-/Kapitel-III-Layern ist separat zu integrieren.
+assets/objects/brief-versiegelt.png ist auf dem Hallentisch und für Briefplatzhalter eingebunden. Andere bereits vorhandene Objekte (Tasche, Notizbücher, Laterne, Schlüssel, Modellzug, Holzstempel, Stempelkissen) bleiben erhalten und müssen nicht erneut generiert werden. Holzstempel, Kissen und offenes Notizbuch sind in Phase 3A aktiv; weitere UI-Layer bleiben separat integrierbar.
 
 data/asset-manifest.js enthält den zuletzt abgeglichenen Bestand optionaler Figuren/Objekte. Ein späterer Upload allein aktualisiert dieses Manifest nicht: nach Sichtprüfung den Pfad ergänzen. So fordert das Spiel keine fehlenden PNGs an und produziert keine 404-Serie. Die SVG-Platzhalter bleiben Fallback, nicht endgültige Art Direction.
 
@@ -48,7 +48,7 @@ Für den finalen Storybook-Look werden diese Materialobjekte als Rasterillustrat
 
 | Exakter Dateipfad | Empfohlene Größe | Transparenz / Perspektive | Bewegliche Teile und Zustände | Spielposition / technische Besonderheit |
 |---|---|---|---|---|
-| assets/objects/weihnachtskiste.png | 1200×800 | Alpha; leicht erhöhte Frontalansicht, passend zur Tischplatte der Halle | geschlossener Korpus als Phase-2-Gesamtzustand, drei leere Siegelvertiefungen | Halle 67,61,24,16. Aktueller Renderer lädt diesen Pfad automatisch bei Manifest-Eintrag. Keine fest eingezeichneten Siegel oder Texte. |
+| assets/objects/weihnachtskiste.png | 1200×800 | Alpha; leicht erhöhte Frontalansicht, passend zur Tischplatte der Halle | geschlossener Korpus als Phase-2-Gesamtzustand, drei leere Siegelvertiefungen | Halle 67,57,24,16. Aktueller Renderer lädt diesen Pfad automatisch bei Manifest-Eintrag. Keine fest eingezeichneten Siegel oder Texte. |
 | assets/objects/weihnachtskiste-deckel.png | 1200×800 | Alpha; identische Leinwand/Kamera zum Gesamtzustand | separater Deckel, Scharnierlinie horizontal hinten | Für spätere Finale-Layerintegration; Laufzeit in Phase 2 noch nicht verdrahtet. Geschlossene Referenz und offener Deckel müssen pixelgenau ausgerichtet sein. |
 | assets/objects/weihnachtskiste-korpus.png | 1200×800 | Alpha; gleiche Kamera und Leinwand | Korpus ohne Deckel, dunkler Innenraum | Späteres Finale; zusätzlich zum aktuellen geschlossenen Gesamtzustand. Raster-Layer enthält keine dynamischen Lichter. |
 | assets/objects/haselnuss-geschlossen.png | 512×512 | Alpha; leicht von oben, warme Beleuchtung | geschlossene Schale, unbeschriftet | Drei Instanzen auf dem Hallentisch; Pfad bereits als Option vorgesehen. Randabstände identisch zur offenen Variante. |
@@ -99,4 +99,38 @@ Die genannten SVG-Pfade sind optionale externe Exporte der heutigen Inline-Defin
 - Bilder zum Betrachten wiederverwenden, nicht erneut als Data-URLs im Save ablegen. Lokaler Spielstand enthält nur IDs und Rätselwerte.
 - Figuren bei Szenenwechsel laden; keine Vorladung sämtlicher Kapitel-III-Assets.
 - Nach jedem neuen Asset: Manifest/Renderer, Sichtprüfung bei 1024×768, Hitboxen, Transparenz und Wiederaufnahme prüfen. Herkunft/Version ergänzen.
-- Kapitel-III-Layer und Finale haben noch keine implementierten Positionen. Keine zusätzlichen endgültigen Rasterbilder aufgrund vorläufiger Koordinaten erzeugen.
+- Weitere Kapitel-III-Layer und Finale außerhalb der Werkstatt haben noch keine implementierten Positionen.
+
+## Phase 3A · tatsächlicher Bestand und neue Verträge (13.12.2026)
+
+Parallel eingetroffen und unverändert erhalten: Weihnachtskiste (Gesamtbild, Korpus, Deckel), beide Nusszustände und Tresor (Gesamtbild, Korpus, Tür, Griff). Die vier Gesamt-/Nussbilder wurden einzeln visuell geprüft und im Manifest aktiviert. Der Szenenrenderer nutzt sie direkt; Kisten-Siegel liegen proportional in den drei Bildvertiefungen. Einzelne Kisten-/Tresorlayer sind erhalten, aber noch nicht animiert verdrahtet und benötigen eine eigene Ausrichtungsprüfung. Die früheren Tabellenzeilen bleiben als Layervertrag bestehen; diese Dateien sind jetzt keine fehlenden Generierungsaufträge mehr.
+
+Im weiteren parallelen Upload kamen ankleidefigur.png, alle neun unter assets/costumes/ genannten Kleidungslayer und maerchentruhe.png samt Korpus/Deckel hinzu. Diese Dateien sind ebenfalls bereits geliefert und werden erhalten. Ihre gemeinsame Leinwand-/Ankerprüfung und die Umstellung des Layer-Renderers bleiben für die nächste Asset-Integration offen; dafür keine erneute Generierung beauftragen. Auch die neu hinzugekommene AUDIO-SOURCES.md bleibt unverändert erhalten; Audioinhalte gehören zur folgenden Phase.
+
+Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch werden unverändert als Werkzeugillustrationen im Musterbuch verwendet. Sie sind Dekoration zu den beschrifteten Touchwerkzeugen; logische Abdrücke sind ausschließlich SVG.
+
+### Noch benötigte Rasterillustrationen
+
+| Exakter Dateipfad | Format / Auflösung | Transparenz / Perspektive | Bewegliche Teile / Zustände | Spielposition / technische Besonderheiten |
+|---|---|---|---|---|
+| assets/scenes/winterdorf.webp | WebP, exakt 1600×1200 | deckend; orthografische Vogelperspektive, Norden oben | statische Karte, ohne Spielfigur oder freischaltabhängige Lichter | gesamtes Dorf; verbindliche Gebäude-/Wegekoordinaten in [docs/WINTERDORF.md](docs/WINTERDORF.md), grafische Referenz [docs/winterdorf-layout.svg](docs/winterdorf-layout.svg). Nach Sichtprüfung Manifest ergänzen; Renderer ersetzt automatisch den SVG-Platzhalter. Kein Beschnitt. |
+| assets/characters/dorf-figur.png | PNG, 384×512 | echtes Alpha; Vogelperspektive passend zur Karte | zunächst stehende Winterfigur; optional später Geh-Sprite als eigener Auftrag | SVG-Bildfläche in der Karte x=-24,y=-42,w=48,h=64 relativ zur gespeicherten Position. Bodenkontaktpunkt auf Rasterbild bei 50%/65,625%; Rest darunter frei für Schatten. Kollisionsradius unabhängig 16 Weltpixel. Manifest aktiviert den Austausch. |
+| assets/objects/papierwerkstatt-schatulle-korpus.png | PNG, 900×650 | Alpha; erhöhte Frontalansicht passend zur Werkbank | Korpus ohne Deckel, leeres dunkles Inneres | Erfolgsdialog, zentriert unten in 330 CSS px hoher Animationsfläche; 190×160 CSS px contain. Gemeinsame Leinwand mit Deckel. Nicht die Weihnachtskiste mit drei Siegelplätzen verwenden. Aktuell eigenes schlichtes SVG. |
+| assets/objects/papierwerkstatt-schatulle-deckel.png | PNG, 900×650 | Alpha; exakt gleiche Kamera/Leinwand | separater Deckel; geschlossen / durch CSS angehoben | gleicher Layercontainer; Scharnier bei 50%/38% der lokalen Objektfläche. Keine fest eingezeichneten Partikel oder Schlüssel. Renderer vor Aktivierung auf PNG-Layer umstellen. |
+| assets/objects/wachssiegel.png | PNG, 256×256 | Alpha; frontal, leicht plastisch | neutraler roter Wachsfleck, ohne Text oder Lösung | Kartenmitte (43%/43%, 30×30 CSS px) während Faltung; optionaler Materialtausch der bereits funktionierenden CSS-Form. Keine zusätzliche Spielprüfung. |
+| assets/objects/papierschluessel.png | PNG, 800×300 | Alpha; frontal/leicht erhöhte Sicht, waagerecht | separater papierartiger Schlüssel mit Messingglanz | Erfolgsdialog mittig, 160 CSS px breit, top185; geschlossen verborgen / nach Öffnung sichtbar. Nicht das 5×5-Maskenmotiv als Belohnungsbild verwenden. Aktuell SVG. PNG benötigt kleine Rendereranpassung. |
+
+Karte und Figur sind Pflicht-Rasteraufträge für den finalen malerischen Look; Schatulle/Schlüssel ebenfalls für die passende Materialwirkung. Das Wachssiegel kann als CSS bleiben, falls kein eigener Rasterauftrag gewünscht ist. Alle derzeitigen Platzhalter sind funktional und ohne endgültige Illustrationsgenerierung erstellt.
+
+### Bewusst programmatisch
+
+| Quelle / möglicher Exportpfad | Format / Auflösung | Transparenz / Perspektive | Zustände / Position | Technischer Vertrag |
+|---|---|---|---|---|
+| js/ui/paper-art.js; optional assets/ui/stempelmotive.svg | SVG, lokale Motivfläche bis 32×20, Papier viewBox 0 0 100 100 | transparent, exakt frontal | acht Stempelmotive, vier Tinten; Bewegung/Drehung/Größe in Dokumentdaten | Vorlage und Werkstück verwenden dieselben Formen. Kein Rastermuster, keine eingebrannte Lösung. |
+| js/ui/paper-art.js; optional assets/ui/papiermasken.svg | SVG, viewBox 0 0 100 100, fünf Zellen je Achse | echte Löcher durch evenodd-Pfade | A gerade; B 0/90/180/270°, beide anhebbar, Ebene tauschbar | Exakte Daten aus PUZZLES.md. Goldbasis sichtbar nur durch gemeinsame Löcher; Prüfung berechnet das AND. |
+| js/ui/paper-art.js; optional assets/ui/stanzmotive.svg | SVG, lokale 20×20 | transparent, frontal | Stern, Baum, Herz, Schneeflocke, Rahmen | Frei bewegliche Papiermotive, keine Lösungspositionen. |
+| js/ui/workshop.js + css/workshop.css | SVG/HTML/CSS, skalierend | frontal; Faltung als dekorative Perspektivbewegung | Kartonfarben, Schleifen rot/gold, drei Schriftzüge, Partikel, Wachssiegel-Fallback | Karte bleibt JSON, Text bleibt Text. Keine Rasterisierung im Save, kein Upload. |
+| assets/maps/winterdorf-layout.svg; docs/winterdorf-layout.svg | SVG 1600×1200 | deckend, orthografisch | funktionale Karte / annotierte Art-Vorlage | Aus data/village.js generiert. Gestrichelte Flächen im Dokument sind Gebäude/Hindernisse plus 16 px Abstand; keine endgültige Illustration. |
+
+Die optional genannten Exportdateien sind keine fehlenden Laufzeitdateien. Inline-SVGs vermeiden zusätzliche Downloads und garantieren identische Logik-/Vorlagengeometrie.
+
