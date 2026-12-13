@@ -11,19 +11,24 @@ import {guestPath} from '../core/scenes.js';
 import {materialArt,assetOr} from './materials.js';
 export function createChapter2(api){
  const {getState,dispatch,scene,render,mechanic,services,setContext,paragraph}=api;
- function reward(title,text,art,next){
+ // Chest rewards: the illustrated chest rises, its lid opens, then the reward floats up out of the warm light.
+ function reward(title,text,art,next,item=''){
   render();openDialog(title,root=>{
-   const c=new AbortController(),visual=document.createElement('div');visual.className='chapter-reward';visual.innerHTML=art;root.append(visual);paragraph(root,text);
-   services.animate(visual,[{opacity:0,transform:'translateY(25px) rotateX(40deg)'},{opacity:1,transform:'none'}],{duration:1200,signal:c.signal});
-   const lid=visual.querySelector('.object-lid');
-   if(lid)services.animate(lid,[{transform:'none'},{transform:'translateY(-18px) rotate(-12deg)'}],{duration:1500,signal:c.signal}).then(()=>{if(!c.signal.aborted)lid.style.transform='translateY(-18px) rotate(-12deg)';});
+   const c=new AbortController(),visual=document.createElement('div');visual.className='chapter-reward'+(item?' chest-reward':'');visual.innerHTML=art+(item?'<span class="reward-light"></span><span class="reward-item">'+item+'</span>':'');root.append(visual);paragraph(root,text);
+   services.animate(visual,[{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],{duration:900,signal:c.signal});
+   const lid=visual.querySelector('.material:not(.material-open) .material-lid'),open='translateY(-15%) rotate(-12deg)';
+   const reveal=()=>{if(c.signal.aborted)return;const glow=visual.querySelector('.reward-light'),gift=visual.querySelector('.reward-item');if(!gift)return;
+    services.animate(glow,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)'}],{duration:900,signal:c.signal}).then(()=>{if(!c.signal.aborted)glow.style.opacity='1';});
+    services.animate(gift,[{opacity:0,transform:'translateY(40%) scale(.6)'},{opacity:1,transform:'none'}],{duration:1300,signal:c.signal}).then(()=>{if(!c.signal.aborted)gift.style.opacity='1';});};
+   if(lid)services.animate(lid,[{transform:'none'},{transform:'translateY(-4%) rotate(-3deg)',offset:.35},{transform:open}],{duration:1500,signal:c.signal}).then(()=>{if(!c.signal.aborted){lid.style.transform=open;reveal();}});
+   else reveal();
    services.tone(660);
    button('Weiter',next,root,'primary');return ()=>c.abort();
   });
  }
  function dress(){
   setContext('wardrobe');mechanic('Die drei Verwandlungen',wardrobe,{onDone:unlocked=>{
-   if(unlocked)reward('Die Schatulle öffnet sich','Ein märchenhaftes Armbrustzeichen weist den Weg zur Waldlichtung.',objectArt('chest'),()=>scene('clearing'));
+   if(unlocked)reward('Die Märchentruhe öffnet sich','Ein märchenhaftes Armbrustzeichen weist den Weg zur Waldlichtung.',materialArt('fairytale'),()=>scene('clearing'),symbol('crossbow'));
    else scene('clearing');
   }});
  }
@@ -64,13 +69,13 @@ export function createChapter2(api){
  function chest(){
   setContext('fairytale');
   if(!getState().solved.includes('investigation'))return notify('Die Hüterin weiß, wie ihr die Truhe öffnen könnt.');
-  if(getState().solved.includes('fairytale'))return reward('Siegel II ist gefunden','Die dritte Nuss wartet in der Halle.',symbol('seal'),()=>scene('hall'));
+  if(getState().solved.includes('fairytale'))return reward('Siegel II ist gefunden','Die dritte Nuss wartet in der Halle.',materialArt('fairytale',{open:true}),()=>scene('hall'),symbol('seal'));
   if(getState().chapter2.creativity.values.some(v=>v===null))return creative();
   const digits=Array.from({length:10},(_,i)=>({id:String(i),label:String(i),icon:false}));
   mechanic('Die Märchentruhe',lock,{
    definition:{options:Array.from({length:4},()=>digits),submitLabel:'Märchentruhe öffnen'},
    getValues:()=>getState().chapter2.chest,onChange:(index,delta)=>dispatch({type:'c2.chestWheel',index,delta}),
-   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',materialArt('fairytale')+symbol('seal'),()=>scene('hall'));}
+   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',materialArt('fairytale'),()=>scene('hall'),symbol('seal'));}
   });
   button('Gewürfelte Vorgaben ansehen',creative,document.querySelector('#dialog-body'));
  }

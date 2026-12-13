@@ -150,7 +150,7 @@ function inventory(){
  openDialog('Eure Tasche',root=>{
   paragraph(root,'Wählt einen Gegenstand. Tippt anschließend auf das Objekt im Raum, an dem ihr ihn benutzen möchtet.');
   if(!state.inventory.length)paragraph(root,'Die Tasche ist noch leer.');
-  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=symbol('seal');else if(id==='starCoin')b.innerHTML=symbol('star');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
+  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=symbol('seal');else if(id==='starCoin')b.innerHTML=symbol('star');else if(id==='paperKey')b.innerHTML=assetOr('assets/objects/papierschluessel.png',assetOr('assets/objects/schluessel.png',symbol('key')));else if(id==='invitation')b.innerHTML=assetOr('assets/objects/brief-versiegelt.png',symbol('seal'));else if(id==='crossbowToken')b.innerHTML=symbol('crossbow');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
   if(selectedItem)button('Auswahl aufheben',()=>{selectedItem=null;closeDialog();render();notify('Auswahl aufgehoben.');},root);
  });
 }

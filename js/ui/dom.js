@@ -27,6 +27,7 @@ export function notify(msg){
 export function symbol(id){
  const paths={
  key:'<circle cx="18" cy="21" r="9"/><path d="M25 28L46 49M36 39l7-7M41 44l7-7"/>',
+ crossbow:'<path d="M10 22Q32 8 54 22M32 14v40M24 46l8 10 8-10M10 22l22 14 22-14"/>',
  star:'<polygon points="32,6 37,20 50,14 44,27 58,32 44,37 50,50 37,44 32,58 27,44 14,50 20,37 6,32 20,27 14,14 27,20"/>',
  compass:'<path d="M15 54L32 10l17 44M22 37h20M32 8v14"/><circle cx="32" cy="13" r="4"/>',
  square:'<path d="M13 10v43h40V41H25V10Z"/>',

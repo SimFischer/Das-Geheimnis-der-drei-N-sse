@@ -5,12 +5,15 @@ export const MATERIALS={
  christmas:{base:'weihnachtskiste-korpus',lid:'weihnachtskiste-deckel',fallback:'weihnachtskiste',ratio:'3/2'},
  fairytale:{base:'maerchentruhe-korpus',lid:'maerchentruhe-deckel',fallback:'maerchentruhe',ratio:'900/650'},
  safe:{base:'tresor-korpus',lid:'tresor-tuer',fallback:'tresor',ratio:'4/5'},
- paper:{base:'papierwerkstatt-schatulle-korpus',lid:'papierwerkstatt-schatulle-deckel',ratio:'900/650'}
+ // Until its own box arrives, the paper reward uses the illustrated fairytale chest layers.
+ paper:{base:'papierwerkstatt-schatulle-korpus',lid:'papierwerkstatt-schatulle-deckel',ratio:'900/650',alt:'fairytale'}
 };
 export function materialArt(kind,{open=false}={}){
- const m=MATERIALS[kind];if(!m)return '';
+ let m=MATERIALS[kind];if(!m)return '';
  const path=name=>'assets/objects/'+name+'.png';
- const layered=[m.base,m.lid].every(n=>AVAILABLE_ASSETS.includes(path(n)));
+ const has=x=>[x.base,x.lid].every(n=>AVAILABLE_ASSETS.includes(path(n)));
+ if(m.alt&&!has(m))m=MATERIALS[m.alt];
+ const layered=has(m);
  if(!layered&&!m.fallback)return objectArt('paperChest');
  const images=layered?'<img class="material-base" alt="" src="'+path(m.base)+'"><span class="material-lid object-lid"><img alt="" src="'+path(m.lid)+'">'+(kind==='safe'?'<img class="safe-handle" alt="" src="assets/objects/tresor-griff.png">':'')+'</span>':'<img alt="" src="'+path(m.fallback)+'">';
  return '<span class="material material-'+kind+(open?' material-open':'')+'" style="aspect-ratio:'+m.ratio+'">'+images+'</span>';
