@@ -1,7 +1,7 @@
 # Rätselbuch – Das Geheimnis der drei Nüsse
 
-Version 0.5 | 12.12.2026
-Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Alle Kapitel und das Finale sind als implementierbare Entwürfe ausgearbeitet; Melodientranskription, grafische Prüfung, Druckhandbuch und Gerätetests stehen noch aus. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
+Version 0.6 | 13.12.2026
+Grundlage: GAME-DESIGN.md. Dieses Dokument wird kapitelweise ergänzt. Alle Kapitel und das Finale sind als implementierbare Entwürfe ausgearbeitet; Hörprüfung der MP3s, grafische Prüfung, Druckhandbuch und Gerätetests stehen noch aus. Gastgeberabhängige Angaben sind ausdrücklich konfigurierbar.
 
 ## Allgemeine Regeln
 Kein Zeitlimit, keine Punktwertung, kein Verlust bereits gelöster Rätsel. Je Station drei freiwillige Hinweise (Denkanstoß, konkreter Tipp, Lösung). Falsche Versuche freundlich quittieren, ohne sofort die richtige Lösung zu verraten. Jede Station speichert Abschluss und relevante Fundstücke. Interaktionen per Touch und alternativ Antippen. Nach Erfolg keine erneute Lösung nötig. Die Laterne öffnet Hinweise, das Notizbuch bewahrt bereits gefundene Informationen. Alle Texte und Rätselparameter von der Darstellung trennen.
@@ -257,24 +257,35 @@ Zweig-Ausdehnung ca. 32 × 15 Einheiten, Beeren ca. 10 × 10, Stern ca. 20 × 20
 - Test: Touch ohne Drag möglich; Rückgängig, Neuladen und Hinweisfunktion funktionieren in jeder Teilaufgabe; Wiederaufnahme verliert keine Karte. Schlüssel nur einmal vergeben; Rückkehr zur Werkstatt erlaubt Betrachten der Karte.
 
 ### III2 – Die verstummte Kirche
-Zielzeit 5–8 Minuten, vorläufig. Papierschlüssel öffnet die Kirche. Auf der Orgel liegt ein Brief:
+Zielzeit 10–15 Minuten, vorläufig. Papierschlüssel öffnet die Kirche. Auf der Orgel liegt ein Brief:
 > Seit vielen Jahren erklingen in dieser Kirche am Weihnachtsabend vertraute Melodien. Doch in dieser Nacht sind die Noten durcheinandergeraten und selbst die Glocken haben ihre Melodie vergessen. Gebt der Kirche ihre Musik zurück. Dann wird sich euch der weitere Weg offenbaren.
 
-#### III2a – Die vergessenen Melodien
-Fünf Notenblätter liegen ungeordnet auf der Orgel. Jedes hat ein dauerhaft sichtbares illustriertes Erkennungszeichen und eine zunächst verdeckte Ziffer. Per Antippen spielt die Orgel die erste klar erkennbare Phrase des jeweiligen Liedes instrumental ab. Keine Liedtexte, keine eingeblendeten Titel vor Zuordnung. Wiederholen unbegrenzt; nur ein Lied gleichzeitig abspielen. Titel aus einer gemeinsamen Auswahl zuordnen, einmal pro Titel. Alle fünf Zuordnungen gemeinsam prüfen, bei Fehler Anzahl korrekter Zuordnungen nennen. Zwei zusätzliche Titel als Ablenkung: Alle Jahre wieder, Leise rieselt der Schnee.
+#### III2a – Die vertrauten Weihnachtsweisen
+Fünf Notenblätter mit Symbolen und verdeckten Ziffern. Antippen spielt die jeweilige instrumentale HymnKey-Aufnahme. Fünf Titel aus gemeinsamer Auswahl eindeutig zuordnen und gemeinsam prüfen. Bei Fehler Anzahl richtiger Zuordnungen nennen. Kein Zeitlimit.
 
-| Blatt | Lied | Ziffer |
+| Symbol | Lied | Ziffer |
 |---|---|---|
 | Mond | Stille Nacht, heilige Nacht | 4 |
 | Glocke | O du fröhliche | 7 |
-| Krone | Tochter Zion | 2 |
-| Rose | Es ist ein Ros entsprungen | 9 |
-| Tor | Macht hoch die Tür | 5 |
+| Krone | Ihr Kinderlein, kommet | 2 |
+| Rose | Leise rieselt der Schnee | 9 |
+| Tor | Alle Jahre wieder | 5 |
 
-Nach erfolgreicher Zuordnung decken sich die fünf Ziffern auf; Notizbuch speichert Titel, Symbol, Ziffer. Die Reihenfolge ist nicht aus der Reihenfolge der Karten ableitbar. Eine separat untersuchbare, geschnitzte Leiste über der Orgel zeigt von links nach rechts Tor – Krone – Rose – Mond – Glocke. Daneben ein kurzer Text: „Vom offenen Tor über die Krone und die Rose bis zur stillen Nacht und zum freudigen Glockenklang.“ Kein Anspruch auf liturgisch verbindliche Liedreihenfolge; die Leiste ist der eindeutige Rätselschlüssel. Lösung des fünfstelligen Turmschlosses: **52947**. Bei falschem Code keine Sperre. Hinweise: Symbole auf Notenblättern beachten → geschnitzte Leiste untersuchen → Code nennen.
-Melodiehilfen: nach Bedarf längere Passage und schließlich Titel des ausgewählten Liedes anbieten; bei stummem Gerät alternative Zuordnung anhand textlicher Hinweise (Nacht der Geburt / freudiger Weihnachtstag / König zieht ein / Rose als Bild / Tore öffnen), keine Sackgasse.
+Nach Erfolg Ziffern aufdecken und im Journal speichern. Die symbolischen Zuordnungen sind reine Rätselmarkierungen, keine inhaltlichen Liedhinweise.
 
-**Audioquellen und Abnahme:** Die fünf traditionellen Melodien sind im Gotteslob als GL 249, 238, 228, 243, 218 dokumentiert. Quellen zur Transkription: https://commons.wikimedia.org/wiki/Melodies_from_%22Gotteslob%22_(2013) und https://www.ekhn.de/themen/advent/advent/die-schoensten-weihnachtslieder-zum-mitsingen-und-mitspielen . Diese Quellen sind identifiziert, einzelne Tonhöhen und Notenlängen wurden noch nicht transkribiert oder hörgeprüft. Vor Freigabe die gemeinfreie Melodie jeder ersten Phrase anhand einer zugänglichen Notenvorlage korrekt als MIDI-Notennummern und relative Dauern erfassen, genaue Fundstelle je Lied in den Audiodaten dokumentieren und hörend gegen Vorlage prüfen. Keine moderne Bearbeitung oder fremde Aufnahme ungeprüft kopieren. Web Audio erzeugt eigenen Orgelklang, z.B. Grundton und leise Obertöne mit weicher Hüllkurve. Erst nach Nutzerinteraktion AudioContext freigeben. Keine Musik im Hintergrund des Rätsels. Noch nicht geprüfte Melodien ausdrücklich als Platzhalter kennzeichnen, nicht als fertiges Lied ausgeben.
+#### III2a.2 – Das musikalische Memory
+Zehn verdeckte Karten, fünf Melodiekarten und fünf Titelkarten, Typ durch ein kleines Symbol erkennbar. Je eine Karte jedes Typs aufdecken; Melodie spielt bei Antippen, Titel wird sichtbar. Richtige Paare bleiben aufgedeckt; falsche nach bewusster Bestätigung wieder verdecken. Wiederholung der aktuellen Aufnahme möglich. Keine Zeitwertung, keine Strafe. Kartenreihenfolge einmal mischen und mit gefundenen Paaren speichern. Die fünf Paare:
+- Süßer die Glocken nie klingen — suesser-die-glocken.mp3
+- Vom Himmel hoch, da komm ich her — vom-himmel-hoch.mp3
+- Macht hoch die Tür — macht-hoch-die-tuer.mp3
+- Es ist ein Ros entsprungen — es-ist-ein-ros-entsprungen.mp3
+- Maria durch ein Dornwald ging — maria-durch-ein-dornwald.mp3
+
+Nach fünf Paaren wird die geschnitzte Symbolleiste untersuchbar: Tor – Krone – Rose – Mond – Glocke. Sie bestimmt die Reihenfolge der fünf Ziffern aus der ersten Aufgabe. Turmschloss **52947**; erst nach beiden Musikaufgaben prüfbar. Erfolg öffnet das Glockenspiel III2b. Keine Sperre bei falschem Code. Hinweise: Symbole im Journal → Leiste lesen → Code nennen.
+
+**Audiovertrag:** Alle zehn Original-MP3s aus assets/audio/christmas/ gemäß AUDIO-SOURCES.md verwenden. Erste fünf: stille-nacht.mp3, o-du-froehliche.mp3, ihr-kinderlein-kommet.mp3, leise-rieselt-der-schnee.mp3, alle-jahre-wieder.mp3. Projektspezifische Genehmigung des HymnKey-Teams für bis zu zehn Aufnahmen ausschließlich in diesem nicht kommerziellen Escape-Spiel wurde vom Projektinhaber mitgeteilt; keine allgemeine freie Lizenz. Keine weiteren HymnKey-Aufnahmen verwenden. Quellenhinweis im Abspann: „Musikalische Begleitung: HymnKey – mit freundlicher Genehmigung, hymnkey.com“. Die MP3s enthalten ein Vorspiel. Pro Datei nach Hörprüfung einen geeigneten Startpunkt und ca. 15–25 Sekunden Hörprobe konfigurieren, vollständige Wiedergabe optional; falls kein geprüfter Startpunkt vorliegt, ab Dateianfang abspielen und längere Wiedergabe erlauben. Originaldateien unverändert lassen. Nur eine Aufnahme gleichzeitig, Wiedergabe ausschließlich nach Nutzeraktion; Stop beim Szenenwechsel, Tab-Verlust und Neustart. Keine Hintergrundmusik während Hörproben. Fehlerhafte/fehlende Dateien klar melden und alternative Textindizien anbieten. Stummmodus: pro Lied ein eindeutiger textlicher Hinweis ohne eingeblendeten Titel, bei Bedarf Lösungshilfe; auch Memory vollständig ohne Audio abschließbar. Keine automatische Anzeige des MP3-Dateinamens als Lösung. Audiozustand nicht persistieren, Zuordnungen und Kartenfortschritt schon.
+
+**Abnahme:** zehn unterschiedliche Pfade, keine Dubletten, alle Titel genau einmal, fünf eindeutige Paare, korrekte Freigabereihenfolge, Reload mitten im Memory, Abbruch und Wiederholung der Wiedergabe, fehlende Datei und Stummmodus, 52947 einzige akzeptierte Reihenfolge; Hörprüfung und realer Safari-Test vor Geschenkabend.
 
 #### III2b – Die vergessenen Glocken
 Fünf unterschiedlich große Glocken, sichtbar geordnet von tief nach hoch (links nach rechts): C4 Stern, D4 Tanne, E4 Herz, G4 Schneeflocke, A4 Kerze. Jeweils eindeutiges Symbol; Glocken schwingen und leuchten beim Anschlagen.
@@ -284,7 +295,7 @@ Fünf unterschiedlich große Glocken, sichtbar geordnet von tief nach hoch (link
 Vorspielen per Taste, ca. 650 ms Abstand je Ton; Glocke gleichzeitig hervorheben. Während Vorspielen keine Eingabe. Danach Töne durch Antippen nachspielen. Bei Abweichung freundlich Runde neu anbieten, keine bereits abgeschlossene Runde verlieren. Wiederholen unbegrenzt. Hilfen: langsamere Wiedergabe (1000 ms Abstand) → sichtbare Symbolfolge → geführtes Nachspielen. Stummmodus vollständig visuell möglich. Aktuelle Runde und abgeschlossene Runden speichern, keine laufenden Timer. Echo-Logik aus bonus-echo.js nach REUSE.md adaptieren, explizite Folgen statt alter Präfixlogik.
 **Erfolg:** Alle Glocken schwingen; dezenter Lichtschein auf Kirchenfenstern; kurze selbst erzeugte festliche Tonfolge. Schlüssel zum Maschinenhaus erscheint, beim Aufnehmen wird dessen Eingang im Dorf erleuchtet. Keine zusätzliche Türprüfung. Audio stoppen beim Verlassen, bei Tab-Wechsel und bei Neustart.
 **Assets:** Kirchenhintergrund, Orgel-Nahansicht optional (programmatische Notenblätter genügen), Pergament, fünf Symbol-Icons als SVG, fünf Glocken aus einem skalierbaren Motiv, geschnitzte Leiste mit programmatisch gesetzten Symbolen, Schlüssel. Keine fest eingebrannten Codes.
-**Tests:** Alle Zuordnungen eindeutig, 52947 einzige akzeptierte Reihenfolge; Wiedergabe und Eingaben unabhängig von Lautstärke; alle drei Glockenfolgen einschließlich Wiederholungen korrekt; Fehler und Reload verlieren keine abgeschlossenen Runden; tatsächlicher Safari-Audiotest noch erforderlich.
+**Tests:** Alle Zuordnungen und Memory-Paare eindeutig, 52947 einzige akzeptierte Reihenfolge; Wiedergabe und Eingaben unabhängig von Lautstärke; alle drei Glockenfolgen einschließlich Wiederholungen korrekt; Fehler und Reload verlieren keine abgeschlossenen Runden; tatsächlicher Safari-Audiotest noch erforderlich.
 
 ### III3 – Elektronischer Musiksequencer: Die Mensch-Maschine erwacht
 Im Maschinenhaus liegt ein Zettel:
