@@ -240,3 +240,8 @@ Nachlieferung 103ada0: alle fünf Musikmaterialien mit exakten Vertragsmaßen ge
 - Quellen-Menüpunkt fehlt in Einstellungen. Repository-Quellen, beide OFL-Lizenzen, Originalaufnahmen und Genehmigungsdokument nicht verändert; HymnKey-Hinweis im Musikabschluss bleibt. Keine Rätselmechanik oder Lösung geändert; Phase 3C nicht begonnen.
 
 Öffentliche Prüfung folgt nach Deployment dieses Nachtrags. Reale Safari-/Home-Bildschirm-Abnahme bleibt offen.
+
+
+### Öffentliche Prüfung des Bedienkomfort-Nachtrags
+
+Deployment 08d465fb4b619951264095159cd395f65ae0dc11 erfolgreich. 115 öffentliche HTTP-Adressen liefern 200, einschließlich 43 JavaScript-Modulen. Alle 50 geprüften Textdateien entsprechen per Git-Blob-SHA dem Release; keine Import- oder MIME-Fehler. Direkt auf GitHub Pages bei 1024×768: erhaltener Spielstand in der Halle, neue Reset-Abfrage mit exaktem Text, Abbrechen ohne Verlust des Schlüssels, kein Quellen-Menü. Vollbild über den neuen Knopf erfolgreich betreten und wieder verlassen; 4:3-Szene mit object-fit:contain, Menü erreichbar. Reload erhielt Halle und Inventar, keine JavaScript-Fehler. Die irreversible Bestätigung wurde ausschließlich am getrennten lokalen Testspielstand ausgeführt. Öffentlichen Fortschritt nicht zurückgesetzt. Viewport zurückgenommen; Screenshot settings-public-fullscreen.jpg und settings-public-confirmation.jpg lokal unter test-results/.
