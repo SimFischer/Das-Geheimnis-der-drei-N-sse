@@ -1,6 +1,6 @@
 # Das Geheimnis der drei Nüsse
 
-Phase 1: spielbarer Prolog und Kapitel I mit austauschbaren geometrischen Platzhaltern. HTML, CSS, SVG und Vanilla JavaScript; keine Installation von Laufzeitpaketen, kein Backend und keine externen Assets.
+Phase 2: spielbarer Prolog und Kapitel I–II mit vorhandenen Storybook-Hintergründen und Gästeillustrationen. Fehlende Materialobjekte bleiben austauschbare Vektorplatzhalter. HTML, CSS, SVG und Vanilla JavaScript; keine Installation von Laufzeitpaketen, kein Backend und keine externen Assets.
 
 ## Lokal starten
 
@@ -16,11 +16,11 @@ Dann http://127.0.0.1:4189 öffnen. Alternativ einen beliebigen statischen Webse
 npm test
 ~~~
 
-GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind relativ; keine Buildstufe erforderlich. Die Pages-Veröffentlichung wurde in dieser Phase nicht eingerichtet.
+GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind relativ; keine Buildstufe erforderlich. Eine .nojekyll-Datei ist vorhanden. Die Pages-Aktivierung benötigt die unten beschriebenen Repository-Einstellungen; sie wurde mit den verfügbaren Werkzeugen nicht aktiviert.
 
 ## Enthalten
 
-- Herrenhaus, Halle und Arbeitszimmer; proportionale Hotspots und austauschbare SVG-Hintergründe.
+- Herrenhaus, Halle und Arbeitszimmer mit den vorhandenen WebP-Illustrationen; proportionale, zurückhaltende Hotspots. „Objekte zeigen“ blendet auf Wunsch Beschriftungen ein.
 - Persönlicher Brief, erste Nuss, Schlüsselanwendung, drei Nusszustände und Siegelplätze.
 - Neun Münzen mit Pointer-Drag und Tap-Alternative, tatsächliche Gewichte, zwei gültige Wägungen pro Versuch, Protokoll und kostenloser Neustart.
 - Sternmünze zum Öffnen der Schublade, Pigpen-Nachricht und Alphabet aus derselben Glyphendefinition, gemeinsame Zuordnung gleicher Zeichen und alternative Texteingabe.
@@ -28,7 +28,23 @@ GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind rel
 - Wiederverwendbare Walzenmechanik, Tresoröffnung, Siegel I, Rückkehr und leuchtende zweite Nuss.
 - Automatische versionierte Speicherung, Inventar, Journal, dreistufige Hinweise, Gastgeberfreigaben, Klang-/Animationsdienste und reduzierte Bewegung.
 
-Kapitel II/III und das Geschenkfinale sind noch nicht implementiert. Die zweite Nuss ist nach Kapitel I freigeschaltet und zeigt dies an; sie startet noch kein weiteres Kapitel.
+Kapitel II ist vollständig spielbar: drei Kostümverwandlungen, drei Zielrunden, sechs befragbare Gäste mit zwölf gespeicherten Aussagen, zwei Grundspuren und kategorienweise Beweisführung, drei Kreativitätsvorgaben mit je einem Neuwurf sowie Märchentruhe/Siegel II. Alle sieben Gäste-PNGs inklusive enttarnter Eule sind eingebunden. Vorgaben, Teilfortschritt und Eingaben bleiben beim Neuladen erhalten.
+
+Kapitel III und das Geschenkfinale sind noch nicht implementiert. Die dritte Nuss ist nach Siegel II als Ausblick freigeschaltet.
+
+## GitHub Pages veröffentlichen
+
+Vorgesehener öffentlicher Spiellink: https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/
+
+Aktivierungsstatus: vorbereitet, noch nicht als live bestätigt. Der verbundene GitHub-Connector stellt keine administrative Pages-Methode bereit; die lokale GitHub-CLI ist nicht angemeldet. Es wurde deshalb keine zusätzliche Anmeldung angefordert.
+
+1. Im Repository Settings → Pages öffnen.
+2. Unter Build and deployment als Source „Deploy from a branch“ wählen.
+3. Branch „main“, Ordner „/(root)“ wählen und Save drücken.
+4. Den erfolgreichen Pages-Build unter Actions abwarten, anschließend den oben genannten Link prüfen.
+5. Bei 404 Deploymentstatus kontrollieren und exakt den Repository-Unterpfad benutzen.
+
+Dies entspricht der [GitHub-Anleitung zur Veröffentlichungsquelle](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Die statische App benötigt keinen Build und keine Secrets. .nojekyll verhindert eine unnötige Jekyll-Verarbeitung.
 
 ## Vorbereiten und spielen
 
@@ -37,20 +53,23 @@ Kapitel II/III und das Geschenkfinale sind noch nicht implementiert. Die zweite 
 3. Sitzungscode: **Simon**. Dies schützt nur vor versehentlichen Spoilern; es ist keine Authentifizierung.
 4. Persönlichen Fotohinweis eingeben und lokal speichern. Er wird separat vom Spielstand nur im Browser dieses Geräts gespeichert, niemals ins Repository oder an einen Server übertragen. Ohne Konfiguration nennt der Gastgeber das Foto mündlich.
 5. Zwei Tresorkarten aus dem Gastgeberbereich bzw. PUZZLES.md in den Foto-Umschlag legen. Bei unzugänglichem Versteck persönlich übergeben.
-6. Gastgeberbereich sperren; Brief lesen. Die Nuss gibt einen Schlüssel. In der Tasche auswählen, danach Arbeitszimmertür antippen. Dasselbe Prinzip öffnet später die Stern-Schublade.
+6. Für Kapitel II den vierstelligen Märchentruhen-Code im Gastgeberbereich festlegen (Standard 2412) und denselben Code auf den zweiten Umschlag schreiben. Diese Konfiguration wird separat nur im lokalen Browser gespeichert.
+7. Gastgeberbereich sperren; Brief lesen. Die Nuss gibt einen Schlüssel. In der Tasche auswählen, danach Arbeitszimmertür antippen. Dasselbe Prinzip öffnet später die Stern-Schublade.
 
 Der Gastgeber kann einzelne Stationen einschließlich ihrer Voraussetzungen freigeben. Reset löscht nach Bestätigung nur den Spielstand; der lokale Fotohinweis bleibt erhalten. Zum Entfernen den Hinweis leeren und erneut speichern.
 
-Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Version 1 ist das erste implementierte Schema; es gibt noch keine ältere Implementierung, die migriert werden müsste. Spätere Schemaversionen benötigen explizite Migrationen.
+Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Schema 2 ergänzt Kapitel II. Bestehende Phase-1-Spielstände (Schema 1, contentVersion phase1-1) werden automatisch um die neuen Teilzustände erweitert. Der bestehende Storage-Schlüssel bleibt für diese Migration gleich. Unbekannte zukünftige Versionen werden weiter geschützt.
 
 ## Inhalte und Grafiken austauschen
 
-- data/game.js: Texte, Symbole, Lösung, Hinweise und Gegenstände.
+- data/game.js und data/chapter2.js: Texte, sämtliche Dialoge, Rätselparameter, Hinweise und Gegenstände.
 - data/scenes.js: Hintergründe, Hotspots und Aktionen. Bildbasis 1200×900, Hotspots in Prozent derselben Fläche.
-- assets/scenes/: einfache funktionale SVG-Platzhalter; später durch passende SVG-, WebP- oder PNG-Dateien ersetzen und Dateipfad in data/scenes.js anpassen. Hintergrund und Trefferfläche bleiben getrennt.
-- js/mechanics/: Waage, Chiffre, Walzenschloss; js/core/: Zustand, Speicherung, Eingabe, Szenen und Dienste.
+- assets/scenes/: sieben vorhandene WebP-Hintergründe aktiv, drei für Kapitel III erhalten. Die ursprünglichen SVG-Platzhalter bleiben unverändert im Repository. Hintergrund und Trefferfläche bleiben getrennt.
+- js/mechanics/: Waage, Chiffre, Walzenschloss, Kostüme, Zielspiel, Beweise, Kreativität. js/core/: Zustand, Speicherung, Eingabe, Szenen und Dienste.
+- data/asset-manifest.js: tatsächlich vorhandene optionale PNG-Assets; nach neuen Uploads mit Sichtprüfung aktualisieren.
+- [ASSETS.md](ASSETS.md): genaue Dateipfade, Layerverträge und Positionen. [ROADMAP.md](ROADMAP.md) und [TESTPLAN.md](TESTPLAN.md): nächster Umfang und Abnahme.
 
-Kein privater Fotohinweis, keine Familienfotos und keine lokalen Save-Daten gehören in einen Commit. Die mitgelieferten Grafiken bestehen nur aus einfachen geometrischen Formen und ersetzen keine endgültige Art Direction. Kernobjekte benutzen keine Emojis.
+Kein privater Fotohinweis, keine Familienfotos und keine lokalen Save-Daten gehören in einen Commit. Vorhandene Hintergrund- und Gästeillustrationen werden unverändert verwendet. Fehlende Materialobjekte sind ausdrücklich Platzhalter; die drei Referenzbilder bleiben verbindlich. Kernobjekte benutzen keine Emojis.
 
 ## Gezielte Wiederverwendung
 
@@ -67,9 +86,9 @@ Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REU
 
 ## Validierung
 
-Acht automatisierte Node-Tests bestanden: vollständiger Spielpfad, alle neun möglichen leichten Münzen in der Gewichtslogik, ungültige Wägungen, isolierter Neustart, Chiffre-Zuordnung/Normalisierung, Eindeutigkeit aller 24 Tresorpermutationen, Speicher-Roundtrip und korrupte/gesperrte Daten, Pointer-Tap/Drag/Cancel/Abort. Wiederholte Freigaben und Siegeleinsätze erzeugen keine Duplikate.
+17 automatisierte Tests bestanden. Zusätzlich zur Kapitel-I-Regression: vollständiger Kapitel-II-Zustandspfad, 81 Kostümprüfungen, 216 Maskenball-Kombinationen, beide gültigen Zeugenpaare, wortgetreue Dialoge, Ziele/Überlappung, Neuwürfeln, konfigurierter Code, Migration und Speicher-Roundtrip. Siehe TESTPLAN.md für genaue Grenzen.
 
-Im Chromium-Browser wurde der tatsächliche Weg vom Eingang über Brief, Schlüssel, zwei Wägungen, Sternmünze, Schublade, Chiffre, Fotohinweis bis zur Tresoröffnung durchgespielt. Gemeinsame W-Zuordnung an beiden Vorkommen bestätigt. Danach Wiederaufnahme in der Halle, zweite Nuss, Siegeleinsatz, erneutes Neuladen und Wägungsprotokoll geprüft. Gastgeberzugang und Funktionen sichtbar geprüft. Keine Konsolenfehler im abschließenden Lauf. Layout zusätzlich bei 1024×768 angesehen.
+Im Browser wurden alle Kapitel-II-Stationen bis zum zweiten Siegel durchgespielt, einschließlich Wiederaufnahme mitten in Verwandlungen, Zielrunden und Kreativitätsvorgaben. Alle sechs Gäste wurden zu beiden Themen befragt. Fehlerhafte Belege wurden abgewiesen, gültige Beweise enthüllten die Hüterin. Nach erneutem Laden blieb die dritte Nuss freigeschaltet. Die Kapitel-I-Hotspots und das Layout bei 1024×768 wurden nach Bildintegration erneut geprüft.
 
 Noch auf dem echten iPad/Safari abzunehmen: Finger-Drag mit Capture-Abbruch, Browserleisten und Hochformat, Audio nach Sperren/Tabwechsel, lokale Speicherrestriktionen und reduzierte Bewegung. Chromium mit kleinerem Viewport ersetzt keinen Safari-Gerätetest. Die lokale Fotosuche und der vorbereitete Umschlag benötigen einen realen Gastgeber-Testlauf.
 

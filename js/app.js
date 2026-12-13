@@ -7,22 +7,27 @@ import {$,button,esc,openDialog,closeDialog,initDialog,notify,symbol} from './ui
 import {mount as balance,relation} from './mechanics/balance.js';
 import {mount as cipher,legend} from './mechanics/cipher.js';
 import {mount as lock} from './mechanics/lock.js';
+import {createChapter2} from './ui/chapter2.js';
+import {C2_HINTS} from '../data/chapter2.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
 let selectedItem=null,context='prologue',hostUnlocked=false;
 const services=createServices(()=>state.settings);
 const configKey='drei-nuesse.host.local.v1';let photoHint='';
+let chestCode='2412';
 try{photoHint=localStorage.getItem(configKey)||'';hostUnlocked=sessionStorage.getItem('drei-nuesse.host')==='open';}catch{}
+try{const code=localStorage.getItem('drei-nuesse.chestCode');if(/^\d{4}$/.test(code))chestCode=code;}catch{}
+const c2=createChapter2({getState:()=>state,dispatch,scene,render,mechanic,services,setContext:value=>context=value,paragraph,journal});
 function save(){
  const ok=persistence.save(state);$('#save-status').textContent=ok?'Auf diesem Gerät gespeichert':'Nur in dieser Sitzung · Speichern nicht möglich';return ok;
 }
 function dispatch(action){
- const result=transition(state,action);
+ const result=transition(state,action,{chestCode});
  if(!result.ok){notify(result.message);return result;}
  state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
 function render(){document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate);$('#bag-count').textContent=state.inventory.length;}
-function scene(id){if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=id==='study'?'balance':'prologue';render();$('#main').focus();}}
+function scene(id){if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
  openDialog(title,root=>{
@@ -88,6 +93,7 @@ function rewardSafe(animate){
  });
 }
 function activate(id){
+ if(c2.activate(id))return;
  if(id==='entrance')return scene('hall');
  if(id==='hall')return scene('hall');
  if(id==='letter')return letter();
@@ -99,8 +105,6 @@ function activate(id){
   services.animate(nut,[{transform:'rotate(-5deg)'},{transform:'rotate(8deg) scale(1.15)'},{transform:'scale(1)'}],{signal:c.signal}).then(()=>{if(state.scene==='hall')render();});
   notify('Die Nuss öffnet sich. Ein Arbeitszimmerschlüssel liegt jetzt in eurer Tasche.');services.tone();return;
  }
- if(id==='nut2')return notify(state.nuts[1]==='available'?'Die zweite Nuss leuchtet. Kapitel II folgt in der nächsten Entwicklungsphase.':'Die zweite Nuss wartet auf das erste Siegel.');
- if(id==='nut3')return notify('Die dritte Nuss wartet auf das zweite Siegel.');
  if(id==='studyDoor'){
   if(selectedItem&&!useOn('studyDoor'))return;
   return scene('study');
@@ -118,10 +122,10 @@ function activate(id){
  if(id==='photo')return showPhoto();
  if(id==='safe')return showSafe();
  if(id==='chest'){
-  if(selectedItem==='seal1'){dispatch({type:'insert',id:'seal1'});selectedItem=null;render();services.tone(392);return notify('Siegel I rastet ein. Eine goldene Linie erwacht.');}
+  if(['seal1','seal2'].includes(selectedItem)){dispatch({type:'insert',id:selectedItem});selectedItem=null;render();services.tone(392);return notify('Das Siegel rastet ein. Eine goldene Linie erwacht.');}
   return openDialog('Drei Vertiefungen im Holz',root=>{
    paragraph(root,'Die Kiste hat drei Siegelplätze. '+state.seals.inserted.length+' von 3 sind belegt. Verdiente Siegel könnt ihr in der Tasche auswählen und hier einsetzen.');
-   if(state.seals.earned.includes('seal1')&&!state.seals.inserted.includes('seal1'))button('Siegel I einsetzen',()=>{dispatch({type:'insert',id:'seal1'});closeDialog();render();services.tone();},root);
+   for(const id of ['seal1','seal2'])if(state.seals.earned.includes(id)&&!state.seals.inserted.includes(id))button('Siegel '+(id==='seal1'?'I':'II')+' einsetzen',()=>{dispatch({type:'insert',id});closeDialog();render();services.tone();},root);
   });
  }
 }
@@ -140,17 +144,20 @@ function journal(){
   if(state.solved.includes('cipher')&&photoHint){const h=document.createElement('h3');h.textContent='Persönlicher Fotohinweis';root.append(h);paragraph(root,photoHint);}
   if(state.journal.length){const h=document.createElement('h3');h.textContent='Wägungsprotokoll';root.append(h);}
   for(const r of state.journal)paragraph(root,'Versuch '+r.attempt+': '+r.left.join(', ')+' gegen '+r.right.join(', ')+' – '+relation(r.result)+'.');
+  c2.journal(root);
  });
 }
 function hints(){
  const id=context,level=state.hints[id]||0;
- openDialog('Die Laterne · '+({prologue:'Prolog',balance:'Waage',cipher:'Geheimschrift',photo:'Fotospur',safe:'Tresor'}[id]),root=>{
+ const hintsFor={...HINTS,...C2_HINTS};
+ openDialog('Die Laterne · '+({prologue:'Prolog',balance:'Waage',cipher:'Geheimschrift',photo:'Fotospur',safe:'Tresor',wardrobe:'Verwandlungen',aim:'Meisterschützin',investigation:'Maskenball',creativity:'Geschichte',fairytale:'Märchentruhe'}[id]),root=>{
   paragraph(root,'Hinweise sind freiwillig. Ihr könnt jederzeit selbst weiterdenken.');
-  for(let i=0;i<level;i++)paragraph(root,(i+1)+'. '+HINTS[id][i]);
+  for(let i=0;i<level;i++)paragraph(root,(i+1)+'. '+hintsFor[id][i]);
   if(level<3)button(level?'Nächsten Hinweis zeigen':'Sanften Hinweis zeigen',()=>{dispatch({type:'hint',id});hints();},root);
   if(level===3){
    if(id==='photo')button('Umschlagkarten anzeigen',()=>openDialog('Die Tresorkarten',b=>paragraph(b,CARDS)),root);
-   else button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id:({prologue:'prologue',balance:'balance',cipher:'cipher',safe:'safe'})[id]});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
+   else if(!C2_HINTS[id])button('Rätsel freigeben',()=>{dispatch({type:'hostComplete',id});closeDialog();render();notify('Freigegeben. Ihr könnt im Raum weitermachen.');},root);
+   else paragraph(root,'Bei Bedarf kann Simon die Station im Gastgebermodus freigeben.');
   }
  });
 }
@@ -160,7 +167,7 @@ function settings(){
   $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#reduce',root).checked=state.settings.reducedMotion;
   const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
-  paragraph(root,'Phase 1 · Prolog und Kapitel I · funktionale Platzhalter');
+  paragraph(root,'Prolog und Kapitel I–II · Kapitel III folgt später.');
  });
  let taps=0;$('#dialog-title').onclick=()=>{if(++taps===5){$('#dialog-title').onclick=null;host();}};
 }
@@ -175,6 +182,11 @@ function host(){
   paragraph(root,CARDS);
   const label=document.createElement('label');label.textContent='Persönlicher Fotohinweis · nur auf diesem Gerät';const input=document.createElement('textarea');input.maxLength=1000;input.value=photoHint;label.append(input);root.append(label);
   button('Fotohinweis lokal speichern',()=>{try{localStorage.setItem(configKey,input.value);photoHint=input.value;notify('Fotohinweis lokal gespeichert.');}catch{photoHint=input.value;notify('Fotohinweis nur in dieser Sitzung verfügbar.');}},root);
+  paragraph(root,'Maskenball: Eule (Fräulein Silbermond). Grundspuren: Garderobenbuch und Terrassenbrief. Zeugen: C/Garderobe und B oder F/Terrasse.');
+  const codeLabel=document.createElement('label');codeLabel.textContent='Märchentruhen-Code · nur auf diesem Gerät';
+  const codeInput=document.createElement('input');codeInput.inputMode='numeric';codeInput.maxLength=4;codeInput.value=chestCode;codeLabel.append(codeInput);root.append(codeLabel);
+  button('Truhencode lokal speichern',()=>{if(!/^\d{4}$/.test(codeInput.value))return notify('Bitte genau vier Ziffern eingeben.');chestCode=codeInput.value;try{localStorage.setItem('drei-nuesse.chestCode',chestCode);notify('Code gespeichert. Den Umschlag bitte mit demselben Code vorbereiten.');}catch{notify('Code nur für diese Sitzung gesetzt.');}},root);
+  for(const [id,title] of [['wardrobe','Verwandlungen freigeben'],['aim','Einladung freigeben'],['investigation','Hüterin enthüllen'],['fairytale','Kapitel II abschließen']])button(title,()=>{dispatch({type:'hostChapter2',id});render();notify('Freigabe gespeichert.');},root);
   for(const [id,title] of [['prologue','Arbeitszimmer öffnen'],['balance','Waage lösen'],['cipher','Botschaft lösen'],['safe','Kapitel I abschließen / zweite Nuss freischalten']])button(title,()=>{dispatch({type:'hostComplete',id});render();notify('Freigabe gespeichert.');},root);
   button('Spiel zurücksetzen',()=>{if(confirm('Den gesamten Spielfortschritt wirklich löschen? Der lokale Fotohinweis bleibt erhalten.')){persistence.reset();state=fresh();selectedItem=null;context='prologue';save();closeDialog();render();}},root,'danger');
   button('Gastgeberbereich sperren',()=>{hostUnlocked=false;try{sessionStorage.removeItem('drei-nuesse.host');}catch{}closeDialog();},root);

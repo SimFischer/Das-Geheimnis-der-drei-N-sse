@@ -8,13 +8,20 @@ export function openDialog(title,build){
  const d=$('#dialog');cleanup();cleanup=()=>{};
  if(!d.open)origin=document.activeElement;
  $('#dialog-title').onclick=null;$('#dialog-title').textContent=title;const body=$('#dialog-body');body.replaceChildren();
- cleanup=build(body)||(()=>{});
+ const result=build(body);cleanup=typeof result==='function'?result:(()=>{});
  if(!d.open)d.showModal();
  $('#close-dialog').focus();
 }
 export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}
 let toastTimer;
-export function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4500);}
+export function notify(msg){
+ const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4500);
+ if($('#dialog').open){
+  let notice=$('.dialog-notice');
+  if(!notice){notice=document.createElement('p');notice.className='dialog-notice';notice.setAttribute('role','status');$('#dialog-body').append(notice);}
+  notice.textContent=msg;
+ }
+}
 export function symbol(id){
  const paths={
  key:'<circle cx="18" cy="21" r="9"/><path d="M25 28L46 49M36 39l7-7M41 44l7-7"/>',

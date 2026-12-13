@@ -12,5 +12,5 @@ export function mount({root,definition,getValues,onChange,onTry,signal}){
   const down=button('Zurück',()=>turn(-1),wheel);down.setAttribute('aria-label','Walze '+(i+1)+' zurück');
   wheel.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowUp'?1:-1);}},{signal});update();
  });
- button('Tresor öffnen',onTry,root,'primary');return {destroy(){}};
+ button(definition.submitLabel||'Tresor öffnen',onTry,root,'primary');return {destroy(){}};
 }

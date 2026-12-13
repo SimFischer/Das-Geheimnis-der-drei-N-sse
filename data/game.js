@@ -1,9 +1,9 @@
-export const CONTENT_VERSION = 'phase1-1';
+export const CONTENT_VERSION = 'phase2-1';
 export const LETTER = 'Liebe Mama, lieber Papa, in alten Märchen heißt es, dass drei Haselnüsse genügen, um das Schicksal zu verändern. Ganz so einfach möchte ich es euch dieses Weihnachten allerdings nicht machen. Vor euch liegt eine Kiste, die ein besonderes Geheimnis birgt. Drei Nüsse weisen euch den Weg. Wissen allein wird euch nicht ans Ziel bringen: Ihr braucht Einfallsreichtum, ein gutes Auge, gegenseitiges Vertrauen und vielleicht ein wenig Weihnachtsmagie. Manche Hinweise findet ihr hier. Andere befinden sich näher, als ihr denkt. Viel Erfolg! Euer Simon';
 export const MESSAGE = 'WO ERINNERUNGEN AN DER WAND HAENGEN';
 export const SYMBOLS = [{id:'key',label:'Schlüssel'},{id:'star',label:'Stern'},{id:'compass',label:'Zirkel'},{id:'square',label:'Winkel'}];
 export const SAFE = {options: Array.from({length:4},()=>SYMBOLS), initial:[3,2,1,0], answer:['key','star','compass','square']};
-export const ITEMS = {studyKey:'Arbeitszimmerschlüssel',starCoin:'Sternmünze',seal1:'Goldenes Siegel I'};
+export const ITEMS = {studyKey:'Arbeitszimmerschlüssel',starCoin:'Sternmünze',seal1:'Goldenes Siegel I',seal2:'Goldenes Siegel II',crossbowToken:'Zeichen der Waldlichtung',invitation:'Einladung zum Maskenball'};
 export const HINTS = {
  prologue:['Lest zuerst den Brief auf dem Tisch.','Die erste Haselnuss beginnt nach dem Lesen zu leuchten.','Öffnet die erste Nuss. Wählt dann den Schlüssel in der Tasche und tippt auf die Arbeitszimmertür.'],
  balance:['Nicht jede Münze muss einzeln gewogen werden.','Teilt die neun Münzen in drei gleich große Gruppen. Vergleicht zwei Gruppen.','Vergleicht zwei Münzen der verdächtigen Dreiergruppe. Bei Gleichgewicht ist die dritte falsch. Die falsche Münze ist Nummer 8.'],
@@ -16,5 +16,6 @@ export const CLUES = {
  letter:['Simons Brief',LETTER],
  coin:['Die Sternmünze','Auf der Rückseite der leichten Münze erscheint ein achtzackiger Stern.'],
  message:['Die geheime Botschaft',MESSAGE],
- seal:['Das erste Siegel','Der Tresor ist offen. Siegel I gehört euch. Die zweite Haselnuss wartet in der Halle.']
+ seal:['Das erste Siegel','Der Tresor ist offen. Siegel I gehört euch. Die zweite Haselnuss wartet in der Halle.'],
+ seal2:['Das zweite Siegel','Die Märchentruhe ist offen. Die dritte Haselnuss leuchtet in der Weihnachtshalle.']
 };

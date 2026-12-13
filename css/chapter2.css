@@ -1,0 +1,50 @@
+/* The stage and image share one 4:3 coordinate space. No crop or letterbox drift. */
+header{padding-top:7px;padding-bottom:7px;max-width:none}
+header .brand{font-size:13px}header strong{font-size:20px}
+main{max-width:none;padding:0 12px}
+.scene-heading{padding:7px 0;max-width:1300px;margin:auto;min-height:42px}
+.scene-heading h1{font-size:20px;margin:0}
+.scene-nav{display:flex;gap:7px;align-items:center}
+.scene-nav button{min-height:36px;font-size:13px;padding:6px 12px}
+.stage{width:min(100%,calc((100svh - 148px)*4/3));min-width:0;border-radius:4px;box-shadow:0 10px 60px #0006}
+.scene-instruction{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{max-width:1300px;padding-top:6px;padding-bottom:6px}
+.stage .hotspot.world-object{display:block;min-width:44px;min-height:44px;background:transparent;border:0;box-shadow:none;padding:0;border-radius:4px}
+.stage .hotspot.world-object:hover{background:#ffdf8a0a}
+.world-object>svg,.world-object>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #24170c77);pointer-events:none}
+.stage .hotspot.nut{background:transparent;border:0;text-shadow:none}
+.hotspot-label{position:absolute;bottom:0;left:50%;transform:translate(-50%,95%);white-space:nowrap;font-size:13px;padding:4px 7px;background:#1a2824ed;border:1px solid #d5b67577;border-radius:5px;color:#faecd0;opacity:0;pointer-events:none;z-index:10}
+.world-object:focus-visible .hotspot-label,.show-hotspots .hotspot-label{opacity:1}
+.show-hotspots .world-object:not(.with-art){outline:1px dashed #f8d78ba8;background:#d8b67112}
+.stage .nut.available{animation:nut-light 3s ease-in-out infinite}
+.nut.opened>svg{opacity:.7;transform:rotate(-18deg);filter:drop-shadow(2px 0 0 #e8c47c)}
+.stage .hotspot.unlocked{background:radial-gradient(ellipse,#f4c76718,transparent 70%)}
+.seal-slots{left:73%;top:70.7%;width:11%;gap:3px;z-index:2}
+.seal-slot{border-width:1px;font-size:9px}
+.wardrobe-layout{display:grid;grid-template-columns:32% 1fr;gap:30px}
+.outfit-preview{display:grid;place-items:center;min-height:300px;background:radial-gradient(ellipse,#9a855944,transparent 70%)}
+.outfit-preview svg{height:350px;max-width:100%}
+select{display:block;width:100%;max-width:100%;padding:12px 8px;min-height:48px;border-radius:6px;background:#263f36;color:#f4ead3;border:1px solid #a48f5f;font:inherit}
+option{background:#243c34;color:#fff4db}
+fieldset{border:1px solid #8e825a;border-radius:8px;margin:18px 0;padding:16px;min-width:0}
+.rhyme{font-style:italic;color:#d9c7a4}
+.aim-field{position:relative;aspect-ratio:5/3;min-height:250px;overflow:hidden;touch-action:none;border-radius:10px;background:url("../assets/scenes/waldlichtung.webp") center/cover}
+.aim-target{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:repeating-radial-gradient(circle,#9c4c3a 0 15%,#dfcb9f 16% 35%,#79603a 36% 45%);border:4px solid #825d36;box-shadow:0 5px 9px #13211b66;pointer-events:none}
+.aim-target.hit{opacity:.22}.aim-target.hit::after{content:"";position:absolute;left:50%;top:50%;width:50%;height:5px;background:#533d29;transform:rotate(-30deg)}
+.aim-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff9d8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#fff;font-size:32px;line-height:1;text-shadow:0 0 3px #000;box-shadow:0 0 0 2px #37493b;pointer-events:none}
+.creative-dice{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.creative-dice section{padding:14px;border:1px solid #9a8559;border-radius:10px;background:#152b25}
+.prompt-value{font-size:22px;min-height:80px;color:#ebcb88}
+.chapter-reward{display:grid;place-items:center;min-height:180px;background:radial-gradient(ellipse,#e1b45c44,transparent 70%)}
+.chapter-reward svg{width:180px;max-height:250px;color:#e8c678}
+.chapter-reward img{height:300px;max-width:100%;object-fit:contain}
+.guest-portrait{float:left;width:210px;height:315px;margin:0 24px 12px 0}
+.world-object[data-hotspot^="guest-"]>img{object-position:center bottom}
+.guest-portrait img,.guest-portrait svg{width:100%;height:100%;object-fit:contain}
+blockquote{font-size:21px;border-left:3px solid #d0ac68;margin:20px 0;padding:12px 20px;clear:both}
+.dialog-tools{display:flex;gap:8px}
+.dialog-notice{border-left:3px solid #e8c177;padding:10px 15px;background:#d3b86e15;color:#f6dfa7}
+.chapter-reward .object-lid{transform-box:fill-box;transform-origin:center bottom}
+@keyframes nut-light{50%{filter:drop-shadow(0 0 8px #f4cb70)}}
+@media(max-width:700px){.scene-heading{align-items:flex-start;gap:5px}.scene-heading h1{font-size:16px}.scene-nav{flex-wrap:wrap;justify-content:end}.scene-nav button{font-size:12px;min-height:36px;padding:4px 8px}.creative-dice{grid-template-columns:1fr}.prompt-value{min-height:0}.wardrobe-layout{grid-template-columns:28% 1fr;gap:12px}.outfit-preview svg{height:250px}.outfit-preview{min-height:0}.hotspot-label{font-size:11px}.guest-portrait{width:95px;height:160px}.stage{width:100%}header nav button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.stage .nut.available{animation:none}}

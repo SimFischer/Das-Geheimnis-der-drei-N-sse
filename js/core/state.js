@@ -1,7 +1,8 @@
 import {SAFE, MESSAGE} from '../../data/game.js';
-export const VERSION = 1;
+import {chapter2Action,freshChapter2} from './chapter2.js';
+export const VERSION = 2;
 export const freshBalance = () => ({places:Array(9).fill('tray'),history:[],attempt:1});
-export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:{completed:false}});
+export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:{completed:false},chapter2:freshChapter2()});
 // Adapted from Spurenleser js/state.js and js/engine.js, commit 292d668:
 // requiresAll/requiresAny/excludes and idempotent collection effects.
 export function meets(s,c={}) {
@@ -18,9 +19,17 @@ export function complete(s,id){
  if(id==='safe'){add(s.seals.earned,'seal1');add(s.inventory,'seal1');add(s.clues,'seal');s.chapter=2;s.nuts[1]='available';}
  add(s.solved,id);
 }
-export function transition(current,a){
+export function transition(current,a,config={}){
  const s=structuredClone(current);
  const fail=message=>({state:current,ok:false,message});
+ if(a.type==='hostChapter2'){
+  const first=transition(s,{type:'hostComplete',id:'safe'},config);
+  if(!first.ok)return first;
+  const r=chapter2Action(first.state,a,config);
+  return r.ok?{state:first.state,ok:true}:fail(r.message);
+ }
+ const chapter2=chapter2Action(s,a,config);
+ if(chapter2)return chapter2.ok?{state:s,ok:true}:fail(chapter2.message);
  switch(a.type){
  case 'scene':
   if(!['exterior','hall','study'].includes(a.id))return fail('Unbekannter Raum.');

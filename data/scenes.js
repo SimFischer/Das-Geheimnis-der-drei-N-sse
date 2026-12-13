@@ -1,19 +1,20 @@
-// SVGs are functional geometry placeholders. Replace background/layer files here.
-// Hotspot bounds are percentages of the same 1200x900 stage, never the viewport.
+import {GUESTS} from './chapter2.js';
+const spot=(id,label,x,y,w,h,action=id,art=null)=>({id,label,x,y,w,h,action,art});
 export const SCENES={
- exterior:{title:'Ein Licht im Schnee',subtitle:'Ein stilles Herrenhaus. Hinter den Fenstern wartet Weihnachten.',background:'assets/scenes/exterior.svg',spots:[
- {id:'entrance',label:'Eintreten',x:43,y:53,w:14,h:31,action:'entrance'}]},
- hall:{title:'Die Weihnachtshalle',subtitle:'Drei Nüsse. Drei Siegel. Ein Geheimnis.',background:'assets/scenes/hall.svg',spots:[
- {id:'letter',label:'Simons Brief',x:13,y:65,w:19,h:13,action:'letter'},
- {id:'nut1',label:'Erste Haselnuss',x:27,y:42,w:13,h:17,action:'nut1'},
- {id:'nut2',label:'Zweite Haselnuss',x:44,y:42,w:13,h:17,action:'nut2'},
- {id:'nut3',label:'Dritte Haselnuss',x:61,y:42,w:13,h:17,action:'nut3'},
- {id:'chest',label:'Weihnachtskiste',x:38,y:66,w:30,h:22,action:'chest'},
- {id:'studyDoor',label:'Arbeitszimmer',x:79,y:27,w:16,h:43,action:'studyDoor'}]},
- study:{title:'Das Geheimnis des Schatzmeisters',subtitle:'Messing, dunkles Holz und ein Brief, den niemand lesen soll.',background:'assets/scenes/study.svg',spots:[
- {id:'alphabet',label:'Gerahmtes Alphabet',x:7,y:16,w:24,h:26,action:'alphabet'},
- {id:'balance',label:'Münzen & Waage',x:15,y:48,w:30,h:22,action:'balance'},
- {id:'drawer',label:'Stern-Schublade',x:18,y:75,w:29,h:14,action:'drawer'},
- {id:'safe',label:'Tresor',x:66,y:34,w:25,h:40,action:'safe'},
- {id:'photo',label:'Die Fotospur',x:41,y:18,w:18,h:19,action:'photo'}]}
+ exterior:{title:'Ein Licht im Schnee',background:'assets/scenes/herrenhaus.webp',spots:[spot('entrance','Eintreten',35,50,14,24)]},
+ hall:{title:'Die Weihnachtshalle',background:'assets/scenes/weihnachtshalle.webp',links:[['Arbeitszimmer','studyDoor']],spots:[
+ spot('letter','Simons Brief',24,64,12,10,'letter','letter'),
+ spot('nut1','Erste Haselnuss',39,64,7,9,'nut1','nut'),spot('nut2','Zweite Haselnuss',49,64,7,9,'nut2','nut'),spot('nut3','Dritte Haselnuss',59,64,7,9,'nut3','nut'),
+ spot('chest','Weihnachtskiste',67,61,24,16,'chest','chest')]},
+ study:{title:'Das Geheimnis des Schatzmeisters',background:'assets/scenes/schatzmeister.webp',spots:[
+ spot('alphabet','Gerahmtes Alphabet',65,16,15,19,'alphabet','alphabet'),spot('balance','Münzen & Waage',46,33,9,11),
+ spot('drawer','Stern-Schublade',45,78,21,10),spot('safe','Tresor',74,35,16,22,'safe','safe'),spot('photo','Die Fotospur',33,35,12,9)]},
+ castle:{title:'Die Kammer der drei Nüsse',background:'assets/scenes/maerchenschloss.webp',spots:[spot('castleDoor','Schloss betreten',83,44,7,11)]},
+ wardrobe:{title:'Die drei Verwandlungen',background:'assets/scenes/kleiderkammer.webp',links:[['Zur Waldlichtung','clearing']],spots:[
+ spot('dress','Gewänder zusammenstellen',3,8,24,58,'dress'),spot('costumeFigure','Die Verwandlungen',42,29,17,50,'dress','figure')]},
+ clearing:{title:'Die Meisterschützin',background:'assets/scenes/waldlichtung.webp',links:[['Zur Kleiderkammer','wardrobe'],['Zum Maskenball','ballroom']],spots:[spot('aim','Zielscheiben',38,35,24,35,'aim','target')]},
+ ballroom:{title:'Das Geheimnis des Maskenballs',background:'assets/scenes/ballsaal.webp',links:[['Zur Waldlichtung','clearing']],spots:[
+ ...GUESTS.map((g,i)=>spot('guest-'+g.id,g.name+' · '+g.mask,8+i*14,i%2?44:39,14,45,'guest-'+g.id,'guest')),
+ spot('wardrobeBook','Garderobenbuch',2,69,9,9,'wardrobeBook','book'),spot('terraceLetter','Terrassenbrief',49,47,7,7,'terraceLetter','letter'),
+ spot('case','Vermutung vortragen',88,65,10,9,'case','letter'),spot('fairytale','Märchentruhe',81,79,16,14,'fairytale','chest')]}
 };
