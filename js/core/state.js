@@ -1,9 +1,10 @@
 import {SAFE, MESSAGE} from '../../data/game.js';
 import {chapter2Action,freshChapter2} from './chapter2.js';
 import {workshopAction,freshVillage,freshWorkshop} from './workshop.js';
-export const VERSION = 3;
+import {musicAction,freshMusic} from './music.js';
+export const VERSION = 4;
 export const freshBalance = () => ({places:Array(9).fill('tray'),history:[],attempt:1});
-export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:{completed:false},chapter2:freshChapter2(),village:freshVillage(),workshop:freshWorkshop()});
+export const fresh = () => ({scene:'exterior',chapter:0,flags:[],solved:[],inventory:[],clues:[],nuts:['closed','locked','locked'],seals:{earned:[],inserted:[]},balance:freshBalance(),cipher:{mapping:{},text:''},lock:[...SAFE.initial],hints:{},journal:[],settings:{muted:true,volume:0.35,reducedMotion:false},finale:{completed:false},chapter2:freshChapter2(),village:freshVillage(),workshop:freshWorkshop(),music:freshMusic()});
 // Adapted from Spurenleser js/state.js and js/engine.js, commit 292d668:
 // requiresAll/requiresAny/excludes and idempotent collection effects.
 export function meets(s,c={}) {
@@ -23,6 +24,8 @@ export function complete(s,id){
 export function transition(current,a,config={}){
  const s=structuredClone(current);
  const fail=message=>({state:current,ok:false,message});
+ const music=musicAction(s,a);
+ if(music)return music.ok?{...music,state:s}:fail(music.message);
  const workshop=workshopAction(s,a);
  if(workshop)return workshop.ok?{state:s,ok:true}:fail(workshop.message);
  if(a.type==='hostChapter2'){

@@ -7,11 +7,8 @@ export function createChapter3({getState,dispatch,scene,render,mechanic,services
  function reward(animate=false){mechanic('Ein Schlüssel aus Papier und Weihnachtszauber',mountPaperReward,{animate,onCollected:()=>scene('village')});}
  function destination(id){
   if(id==='workshop')return scene('workshop');
-  if(id==='church')return openDialog(getState().flags.includes('churchOpen')?'Die Kirche ist geöffnet':'Die Kirchentür',root=>{
-   paragraph(root,getState().flags.includes('churchOpen')?'Der Papierschlüssel passt. Die Tür öffnet sich zum warmen Licht der Kirche. Hier endet vorerst euer Weg; die musikalische Prüfung folgt in einer späteren Spielversion.':'Die Kirche ist verschlossen. In der Papierwerkstatt wartet vielleicht der passende Schlüssel.');
-   button('Im Dorf weitersehen',()=>scene('village'),root);
-  });
-  if(id==='machine')return notify('Das Maschinenhaus ist verschlossen. Sein Schlüssel wird erst später zu finden sein.');
+  if(id==='church'){if(getState().flags.includes('churchOpen'))return scene('church');return notify('Die Kirche ist verschlossen. In der Papierwerkstatt wartet vielleicht der passende Schlüssel.');}
+  if(id==='machine'){if(getState().flags.includes('machineOpen'))return scene('machine');return notify('Das Maschinenhaus ist verschlossen. Gebt der Kirche ihre Musik zurück.');}
  }
  return {
   destination,

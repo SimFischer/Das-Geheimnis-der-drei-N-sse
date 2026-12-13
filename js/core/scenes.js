@@ -2,6 +2,8 @@ import {SCENES} from '../../data/scenes.js';
 import {GUESTS} from '../../data/chapter2.js';
 import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
 import {VILLAGE_ART} from '../../data/village.js';
+import {BELLS} from '../../data/music.js';
+import {bellArt} from '../ui/music-art.js';
 import {button,$} from '../ui/dom.js';
 import {objectArt,figureArt} from '../ui/objects.js';
 const objectFiles={chest:'assets/objects/weihnachtskiste.png',safe:'assets/objects/tresor.png',letter:'assets/objects/brief-versiegelt.png'};
@@ -11,6 +13,7 @@ export function renderScene(root,state,activate){
  root.innerHTML='<div class="scene-heading"><h1></h1><div class="scene-nav"></div></div><div class="stage"><img class="scene-background" alt=""><div class="world-layer"></div></div><p class="scene-instruction" aria-live="polite">Untersucht die Gegenstände im Raum.</p>';
  $('h1',root).textContent=scene.title;$('.scene-background',root).src=state.scene==='village'&&AVAILABLE_ASSETS.includes(VILLAGE_ART.background)?VILLAGE_ART.background:scene.background;
  const nav=$('.scene-nav',root),stage=$('.stage',root);stage.dataset.scene=state.scene;
+ stage.classList.toggle('music-restored',state.scene==='church'&&state.solved.includes('bells'));
  if(!['exterior','hall'].includes(state.scene))button('Zur Halle',()=>activate('hall'),nav);
  for(const [label,action] of scene.links||[])button(label,()=>activate(action),nav);
  const help=button('Objekte zeigen',()=>{stage.classList.toggle('show-hotspots');help.setAttribute('aria-pressed',stage.classList.contains('show-hotspots'));},nav);
@@ -21,6 +24,7 @@ export function renderScene(root,state,activate){
  b.dataset.hotspot=spot.id;b.setAttribute('aria-label',spot.label);
  if(spot.art){
  let path=objectFiles[spot.art],fallback=objectArt(spot.art);
+ if(spot.art==='bells')fallback='<div class="world-bells">'+BELLS.map(b=>bellArt(b)).join('')+'</div>';
  if(spot.art==='nut')path='assets/objects/haselnuss-'+(state.nuts[Number(spot.id.at(-1))-1]==='open'?'offen':'geschlossen')+'.png';
  if(spot.art==='figure')fallback=figureArt(['#486049','#b9a2ad','#e5dbc9'][state.chapter2.wardrobe.completed.at(-1)??0],false);
  if(spot.art==='guest'){const g=GUESTS.find(g=>'guest-'+g.id===spot.id);const revealed=g.id==='D'&&state.solved.includes('investigation');path=guestPath(g,revealed);fallback=figureArt(g.color,!revealed,g.slug);}
@@ -37,4 +41,5 @@ export function renderScene(root,state,activate){
  if((spot.id==='drawer'&&state.flags.includes('drawerOpen'))||(spot.id==='safe'&&state.solved.includes('safe')))b.classList.add('unlocked');
  }
  if(state.scene==='hall'&&!AVAILABLE_ASSETS.includes(objectFiles.chest))$('.world-layer',root).innerHTML='<div class="seal-slots">'+[1,2,3].map(i=>'<span class="seal-slot '+(state.seals.inserted.includes('seal'+i)?'filled':'')+'">'+i+'</span>').join('')+'</div>';
+ if(state.scene==='machine'&&state.flags.includes('cooperationOpen'))$('.world-layer',root).innerHTML='<div class="control-lamps world-lamps"><i></i><i></i><i></i><i></i></div>';
 }

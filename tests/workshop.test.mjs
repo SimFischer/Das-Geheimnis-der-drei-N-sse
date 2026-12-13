@@ -9,6 +9,7 @@ import {VILLAGE,DESTINATIONS} from '../data/village.js';
 import {route,free,lineFree} from '../js/core/navigation.js';
 import {maskPath,layersArt} from '../js/ui/paper-art.js';
 import {targetLayout} from '../data/chapter2.js';
+import {CAROLS,shuffleCards,ORGAN_CODE,BELL_SEQUENCES,TRACKS} from '../data/music.js';
 const act=(s,a)=>{const r=transition(s,a);assert.ok(r.ok,r.message);assert.ok(valid(r.state),'reachable state validates: '+a.type);return r.state;};
 function begin(){let s=act(fresh(),{type:'hostChapter2',id:'fairytale'});s=act(s,{type:'nut3'});return act(s,{type:'scene',id:'workshop'});}
 const edit=(s,task,document)=>act(s,{type:'w.edit',task,document});
@@ -72,4 +73,11 @@ test('connected ordinary state path from prologue through chapters I/II to churc
  s=act(s,{type:'scene',id:'ballroom'});for(const id of ['wardrobe','terrace'])s=act(s,{type:'c2.find',id});for(const [guest,topic] of [['C','wardrobe'],['B','terrace']]){s=act(s,{type:'c2.hear',guest,topic});s=act(s,{type:'c2.evidence',guest,topic});}s=act(s,{type:'c2.suspect',id:'D'});s=act(s,{type:'c2.prove'});for(let index=0;index<3;index++)s=act(s,{type:'c2.roll',index,value:index});for(const [index,value] of [2,4,1,2].entries())for(let i=0;i<value;i++)s=act(s,{type:'c2.chestWheel',index,delta:1});s=act(s,{type:'c2.chestCheck'});
  s=act(s,{type:'scene',id:'hall'});s=act(s,{type:'insert',id:'seal2'});s=act(s,{type:'nut3'});s=act(s,{type:'scene',id:'village'});s=act(s,{type:'village.position',position:DESTINATIONS[0].entrance});s=act(s,{type:'scene',id:'workshop'});
  s=edit(s,'wreath',wreath());s=act(s,{type:'w.check'});s=edit(s,'layers',{a:true,b:true,rotation:1,top:'a'});s=act(s,{type:'w.check'});s=edit(s,'card',card());s=act(s,{type:'w.check'});s=act(s,{type:'w.collect'});s=act(s,{type:'scene',id:'village'});assert.ok(s.flags.includes('churchOpen'));assert.equal(s.finale.completed,false);
+ // Extend the existing full path through phase 3B without skipping any puzzle.
+ s=act(s,{type:'scene',id:'church'});for(const [index,song] of CAROLS.entries())s=act(s,{type:'music.assign',index,id:song.id});s=act(s,{type:'music.assignCheck'});
+ s=act(s,{type:'music.memoryStart',order:shuffleCards(()=>.3)});for(let i=0;i<5;i++){s=act(s,{type:'music.memoryFlip',id:i*2});s=act(s,{type:'music.memoryFlip',id:i*2+1});}
+ for(const [index,value] of ORGAN_CODE.entries())for(let j=0;j<value;j++)s=act(s,{type:'music.organWheel',index,delta:1});s=act(s,{type:'music.organCheck'});
+ for(const seq of BELL_SEQUENCES)for(const index of seq)s=act(s,{type:'music.bellPress',index});s=act(s,{type:'music.collect'});s=act(s,{type:'scene',id:'machine'});
+ for(const [row,track] of TRACKS.entries())for(const n of track.target.filter(n=>!track.fixed.includes(n)))s=act(s,{type:'music.toggle',row,step:n-1});s=act(s,{type:'music.sequenceCheck'});
+ assert.ok(s.flags.includes('cooperationOpen'));assert.deepEqual(s.seals.earned,['seal1','seal2']);assert.equal(s.finale.completed,false);assert.equal(JSON.stringify(s).includes('.mp3'),false);
 });

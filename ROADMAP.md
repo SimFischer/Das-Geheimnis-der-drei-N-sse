@@ -1,6 +1,6 @@
 # Entwicklungsstand und nächste Schritte
 
-Stand 13.12.2026 · Phase 3A.
+Stand 13.12.2026 · Phase 3B.
 
 ## Erledigt
 
@@ -22,21 +22,30 @@ Stand 13.12.2026 · Phase 3A.
 - III1c: frei gestaltete Karte mit Stempeln, Stanzmotiven, Schleifen, Schriftzügen, drei Größen, Ebenen und rein formaler Mindestprüfung.
 - Dokumenthistorie pro Arbeit, bestätigter Teilreset, lokale Karte im Journal, Schatullenanimation und einmaliger Papierschlüssel. Kirche nach Aufnahme zugänglich; dort endet Phase 3A.
 - Schema 3 mit Migration aus beiden Altversionen; 26 Tests und Browserdurchlauf der Werkstatt bei 1024×768.
+- III2a: fünf originale HymnKey-Weisen, gemeinsame Zuordnungsprüfung, Symbol-Ziffern-Paare im Journal, Hörprobe/Vollwiedergabe und stumme Textindizien.
+- III2a.2: fünf musikalische Memory-Paare, einmal gemischte persistente Reihenfolge, aufgedeckte Karten und bewusstes Wiederverdecken falscher Paare.
+- Orgel: geschnitzte Leiste nach Memory, wiederverwendetes fünfstelliges Schloss, genau Code 52947 nach beiden Musikaufgaben.
+- III2b: fünf synthetisierte Glocken, drei explizite Folgen, synchrone Hervorhebung, langsames/visuelles/geführtes Nachspielen, einmaliger Schlüssel und Maschinenhauszugang.
+- III3: 4×8-Matrix, feste reparierte Kontakte, zwei Durchläufe zu 500 ms je Schritt, Referenz/eigene Sequenz/Solo, visuelle Hilfe, exakte Prüfung und Modellzug-/Lampenfreischaltung.
+- Ein gemeinsamer AudioContext mit vorausgeplanter Synthese, nur eine MP3 bzw. Sequenz gleichzeitig, bedarfsgeladene Originaldateien und definierter Stop bei Abbruch/Seitenwechsel.
+- Schema 4 mit Migration der Phase-3A-Spielstände. Alle 40 Tests erfolgreich; normaler Zustandspfad vom Prolog bis zur Kooperationsfreigabe ohne Gastgeberfreigaben.
+- Vorhandene Kirchen-/Maschinenhausbilder, neue Dorfkarte/Spielfigur, Modellzug und vorhandener Schlüssel gesichtet und aktiv. Keine Originalbild-/Audiodatei verändert.
 
 ## Noch vor dem Geschenkabend
 
-1. Verbleibende Rasterobjekte gemäß ASSETS.md integrieren: Ankleidefigur/Kleidung, Märchentruhe, Dorf und Werkstattobjekte. Kiste, Nüsse und Tresor sind als Gesamtbilder aktiv; separate Öffnungslayer noch ausrichten. SVGs halten die Mechaniken bedienbar.
+1. Verbleibende Rasterobjekte gemäß ASSETS.md integrieren: Ankleidefigur/Kleidung, Märchentruhe und Werkstattobjekte. Dorf und Spielfigur sind aktiv. Kiste, Nüsse und Tresor als Gesamtbilder aktiv; separate Öffnungslayer noch ausrichten.
 2. GitHub Pages im Repository aktivieren und den tatsächlichen öffentlichen Link prüfen. Der verfügbare Connector kann die Pages-Einstellungen nicht setzen; die lokale CLI hat keine Anmeldung.
 3. Echten iPad-Safari-Lauf durchführen: Finger-Drag, Scroll-/Pointer-Abbruch, Browserleisten, Audio nach Rückkehr und Speicherausfall.
 4. Probelauf mit zwei Erwachsenen und realen Umschlägen. Persönlichen Fotohinweis und Truhencode nur lokal auf dem Spielgerät konfigurieren.
+5. Zehn HymnKey-Aufnahmen tatsächlich hörprüfen, geeignete Einstiegspunkte und Klangbalance auf dem Spielgerät bestätigen. Bis dahin ausdrücklich der Fallback ab Dateianfang mit Vollwiedergabe; siehe docs/AUDIO-REVIEW.md.
 
 ## Nächste Entwicklungsphase · noch nicht implementiert
 
-- Kapitel III Rest: Kircheninnenraum, Melodien/Glocken, Sequencer, Kooperationsmaschine und drittes Siegel.
-- Endgültige Dorfillustration/Bewegungsfigur und Werkstattobjekte gemäß ASSETS.md ersetzen die funktionalen Platzhalter.
+- Kapitel III Rest: Kooperationsmaschine mit vier Handbuchmodulen, Abschlussbestätigung und drittem Siegel.
+- Werkstattobjekte und optionale Materialrahmen für Musikdialoge gemäß ASSETS.md ersetzen verbleibende Platzhalter.
 - Optionaler PNG-Kartenexport erst nach Fertigstellung des Kernspiels.
 - Druckhandbuch aus derselben Regelspezifikation; vorhandene print/HANDBUCH-SPEZIFIKATION.md erhalten und vor Umsetzung lesen.
 - Finale mit drei eingesetzten Siegeln und dauerhaftem Gutschein.
-- Geprüfte Melodientranskriptionen, Hörabnahme, vollständiger Spieleabend-Test.
+- Hörabnahme der gelieferten Originalaufnahmen, realer Safari-Lauf und vollständiger Spieleabend-Test.
 
 PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bilder und Planungsdateien werden vor jedem Commit gegen den aktuellen Branch abgeglichen. Keine Force-Pushes, keine Änderungen an den vier Quellrepositories.

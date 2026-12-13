@@ -8,7 +8,8 @@ export function mountVillage({root,getState,dispatch,onDestination}){
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+M.w+' '+M.h);svg.classList.add('village-surface');svg.setAttribute('aria-label','Winterdorf: Tippt einen freien Weg oder einen Eingang an.');
  svg.innerHTML='<g class="village-destinations">'+DESTINATIONS.map(d=>'<g><circle cx="'+d.entrance.x+'" cy="'+d.entrance.y+'" r="28" fill="#d9ac6377" stroke="#73542b" stroke-width="3"/><text x="'+d.entrance.x+'" y="'+(d.entrance.y+66)+'" text-anchor="middle" font-size="25" fill="#243b35">'+d.label+'</text></g>').join('')+'</g><path class="walk-route" fill="none" stroke="#557C9A" stroke-dasharray="7 12" stroke-width="4"/><g class="walker"><ellipse cy="12" rx="19" ry="10" fill="#182c3544"/><path d="M-13 9L-8-16H8L13 9Z" fill="#8C3945" stroke="#e9d8b8" stroke-width="3"/><circle cy="-20" r="10" fill="#dfc29b"/><path d="M-11-24q11-17 22 0" fill="#294d3d" stroke="#d9ac63" stroke-width="3"/></g>';
  stage.append(svg);const actor=svg.querySelector('.walker'),trail=svg.querySelector('.walk-route');
- if(AVAILABLE_ASSETS.includes(VILLAGE_ART.sprite))actor.innerHTML='<image href="'+VILLAGE_ART.sprite+'" x="-24" y="-42" width="48" height="64"/>';
+ if(getState().flags.includes('machineOpen'))svg.querySelectorAll('.village-destinations circle')[2].classList.add('destination-open');
+ if(AVAILABLE_ASSETS.includes(VILLAGE_ART.sprite)){const b=VILLAGE_ART.spriteBounds;actor.innerHTML='<image href="'+VILLAGE_ART.sprite+'" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'"/>';}
  let position={...getState().village.position},points=[],destination=null,last=0,raf=0,stopped=false,lastSaved=0;
  const draw=()=>actor.setAttribute('transform','translate('+position.x+' '+position.y+')');draw();
  const persist=()=>dispatch({type:'village.position',position});

@@ -1,6 +1,8 @@
 import {GUESTS} from './chapter2.js';
 const spot=(id,label,x,y,w,h,action=id,art=null)=>({id,label,x,y,w,h,action,art});
 export const SCENES={
+ church:{title:'Die verstummte Kirche',background:'assets/scenes/kirche.webp',links:[['Zum Winterdorf','village']],spots:[spot('churchOrgan','Orgel und Brief',58,23,18,37),spot('musicMemory','Musikalisches Memory',13,74,14,9,'musicMemory','book'),spot('churchBells','Die vergessenen Glocken',83,27,15,20,'churchBells','bells')]},
+ machine:{title:'Die Mensch-Maschine erwacht',background:'assets/scenes/maschinenhaus.webp',links:[['Zum Winterdorf','village']],spots:[spot('sequencer','Das elektronische Musikpult',24,37,23,14),spot('cooperation','Kooperationsmaschine',47,33,22,17)]},
  village:{title:'Die Nacht der Geheimnisse',background:'assets/maps/winterdorf-layout.svg',spots:[]},
  workshop:{title:'Die verzauberte Papierwerkstatt',background:'assets/scenes/papierwerkstatt.webp',links:[['Zum Winterdorf','village']],spots:[
  spot('workbench','Am Tisch arbeiten',29,49,47,30),spot('patternBook','Das Musterbuch',76,59,15,12,'workbench'),spot('workshopChest','Die Schatulle',82,9,13,12)]},

@@ -11,4 +11,4 @@ export const VILLAGE={w:1600,h:1200,cell:20,radius:16,start:{x:800,y:1040},
 };
 export const DESTINATIONS=VILLAGE.buildings.filter(b=>b.entrance);
 export const COLLIDERS=[...VILLAGE.buildings,...VILLAGE.obstacles];
-export const VILLAGE_ART={background:'assets/scenes/winterdorf.webp',sprite:'assets/characters/dorf-figur.png'};
+export const VILLAGE_ART={background:'assets/scenes/winterdorf.webp',sprite:'assets/characters/dorf-figur.png',spriteBounds:{x:-48,y:-84,w:96,h:128}};

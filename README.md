@@ -1,6 +1,6 @@
 # Das Geheimnis der drei Nüsse
 
-Phase 3A: spielbarer Prolog, Kapitel I–II und Beginn von Kapitel III bis zur geöffneten Kirchentür. Mit begehbarem Winterdorf und vollständiger Papierwerkstatt. HTML, CSS, SVG und Vanilla JavaScript; keine Laufzeitpakete, kein Backend und keine externen Assets.
+Phase 3B: spielbarer Prolog, Kapitel I–II und Kapitel III bis zur Freischaltung der Kooperationsmaschine. Mit Winterdorf, Papierwerkstatt, vollständiger Kirche und elektronischem Sequencer. HTML, CSS, SVG und Vanilla JavaScript; keine Laufzeitpakete, kein Backend und keine extern geladenen Assets.
 
 ## Lokal starten
 
@@ -30,9 +30,21 @@ GitHub Pages kann dieses Verzeichnis direkt ausliefern. Alle Spielpfade sind rel
 
 Kapitel II ist vollständig spielbar: drei Kostümverwandlungen, drei Zielrunden, sechs befragbare Gäste mit zwölf gespeicherten Aussagen, zwei Grundspuren und kategorienweise Beweisführung, drei Kreativitätsvorgaben mit je einem Neuwurf sowie Märchentruhe/Siegel II. Alle sieben Gäste-PNGs inklusive enttarnter Eule sind eingebunden. Vorgaben, Teilfortschritt und Eingaben bleiben beim Neuladen erhalten.
 
-Nach Siegel II öffnet die dritte Nuss das Winterdorf. Antippen eines Weges startet die automatische Bewegung; goldene Eingangspunkte führen zu Gebäuden. „Direkte Ortsauswahl“ bietet dieselben Zugänge ohne Gehbedienung. Die Werkstatt enthält Kranzstempeln, geometrische Papierüberlagerung und freie Kartengestaltung. Vollendete Karte → Schatulle → Papierschlüssel → Kirche zugänglich. Kircheninnenraum, Musikstationen, Maschinenhaus und Finale folgen später.
+Nach Siegel II öffnet die dritte Nuss das Winterdorf. Antippen eines Weges startet die automatische Bewegung; goldene Eingangspunkte führen zu Gebäuden. „Direkte Ortsauswahl“ bietet dieselben Zugänge ohne Gehbedienung. Dorfkarte und Spielfigur verwenden die vorhandenen Rasterillustrationen. Die Werkstatt enthält Kranzstempeln, geometrische Papierüberlagerung und freie Kartengestaltung. Vollendete Karte → Schatulle → Papierschlüssel → Kirche.
 
 In der Werkstatt: Motiv wählen, Stempelkissen antippen, auf dem Papier eine Position setzen und „Abdruck bestätigen“. Vorhandenen Abdruck antippen und danach ein neues Ziel antippen oder ziehen. Große Dreh-/Bewegungstasten, Elementliste, Rückgängig/Wiederholen und bestätigtes Zurücksetzen je Arbeit ergänzen die Bedienung. Am iPad stehen Papier, scrollbare Werkzeuge und Musterbuch nebeneinander. Die Karte wird ohne Schönheitsbewertung geprüft und lokal als JSON gespeichert; das Notizbuch zeigt sie später erneut. Kein Upload. PNG-Export ist aufgeschoben.
+
+In der Kirche: Orgel und Brief untersuchen → fünf Weihnachtsweisen gemeinsam zuordnen → Symbol-Ziffern-Paare ins Journal → fünf musikalische Memory-Paare → geschnitzte Symbolleiste → fünfstelliger Orgelcode → drei Glockenfolgen → Maschinenhausschlüssel aufnehmen. Falsche Memory-Paare werden erst nach bewusster Bestätigung verdeckt. Gefundene Paare und absolvierte Glockenrunden bleiben erhalten; Wiederholungen und Hilfen sind unbegrenzt. Textindizien, sichtbare Symbolfolgen und geführtes Nachspielen ermöglichen stummes Spielen.
+
+Im Maschinenhaus: Das linke Musikpult öffnet eine tatsächlich editierbare 4×8-Schrittmatrix. Referenz und eigene Sequenz laufen je zweimal, mit Solo-Funktionen und optionaler visueller Referenzhilfe. Reparierte Kontakte bleiben fest aktiv. Alle 32 Felder werden gemeinsam geprüft, zusätzliche Schalter verhindern Erfolg. Danach fährt der vorhandene Modellzug dekorativ an, vier rote Lampen leuchten und „BEDIENUNG NUR ZU ZWEIT“ schaltet die Kooperationsmaschine frei. Ihre vier Prüfmodule, Siegel III und Finale sind noch nicht implementiert.
+
+## Audio
+
+Die zehn unveränderten HymnKey-MP3s liegen lokal unter assets/audio/christmas/. Es gilt die projektspezifische Genehmigung in [AUDIO-SOURCES.md](AUDIO-SOURCES.md). Quellenhinweis im Musikabschluss und unter Einstellungen → Quellen und Mitwirkende: „Musikalische Begleitung: HymnKey – mit freundlicher Genehmigung, hymnkey.com“.
+
+Aufnahmen laden erst nach Antippen einer Hörprobe. Es spielt immer nur eine Aufnahme bzw. ein elektronischer Ablauf. Schließen, Szenenwechsel, Tab-Verlust, Seitenverlassen und neuer Start stoppen die Wiedergabe. Fehlende Dateien bieten ein Textindiz; es werden keine erfundenen Weihnachtsmelodien als Ersatz gespielt. Glocken und die originale elektronische Mini-Komposition entstehen ausschließlich durch Web Audio API.
+
+**Hörprüfung noch offen:** Dateistruktur, Laufzeiten und unveränderte Bytes aller zehn Dateien wurden geprüft. Verlässliche Hörprüfung der musikalischen Einstiegspunkte war hier nicht möglich. Gemäß PUZZLES.md v0.6 starten die bis zu 25 Sekunden langen Hörproben deshalb bei 0; „Ganz anhören“ erlaubt die vollständige Aufnahme inklusive Vorspiel. [docs/AUDIO-REVIEW.md](docs/AUDIO-REVIEW.md) enthält den Prüfstand und die Schritte für die spätere Auswahl geeigneter Startpunkte.
 
 ## GitHub Pages veröffentlichen
 
@@ -60,16 +72,18 @@ Dies entspricht der [GitHub-Anleitung zur Veröffentlichungsquelle](https://docs
 
 Der Gastgeber kann einzelne Stationen einschließlich ihrer Voraussetzungen freigeben. Reset löscht nach Bestätigung nur den Spielstand; der lokale Fotohinweis bleibt erhalten. Zum Entfernen den Hinweis leeren und erneut speichern.
 
-Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Schema 3/contentVersion phase3a-1 ergänzt Dorfposition und Werkstattdokumente samt bis zu 25 Rückgängig-Schritten je Arbeit. Schema 1/phase1-1 und Schema 2/phase2-1 werden automatisch erweitert, ohne bestehende Rätsel, Inventar oder Hinweise zu verlieren. Der Storage-Schlüssel bleibt gleich. Belohnung und Animation sind getrennt: Nach Neuladen einer fertigen Karte wartet der Schlüssel weiter in der Schatulle.
+Speicherung gilt für diesen Browser und diese Origin. Bei gesperrtem Speicher bleibt das Spiel im RAM bedienbar und meldet das deutlich. Ungültige, fremde oder unbekannt versionierte Daten werden nicht überschrieben; ein bestätigter Reset im Gastgeberbereich erlaubt einen Neuanfang. Schema 4/contentVersion phase3b-1 ergänzt Liedzuordnungen, einmal gemischte Kartenordnung, gefundene/aufgedeckte Paare, Orgelwalzen, Glockenrunden und Sequencer-Matrix. Schema 1/phase1-1, 2/phase2-1 und 3/phase3a-1 werden gezielt erweitert, ohne bestehende Rätsel, Inventar, Karte oder Dorfposition zu verlieren. Storage-Schlüssel unverändert. Audiodaten, laufende Timer und Abspielcursor werden nicht gespeichert; nach Reload startet kein Klang automatisch. Bereits verdiente Schlüssel bleiben unabhängig von einer unterbrochenen Belohnungsanimation erreichbar.
 
 ## Inhalte und Grafiken austauschen
 
 - data/game.js und data/chapter2.js: Texte, sämtliche Dialoge, Rätselparameter, Hinweise und Gegenstände.
 - data/scenes.js: Hintergründe, Hotspots und Aktionen. Bildbasis 1200×900, Hotspots in Prozent derselben Fläche.
-- assets/scenes/: acht vorhandene WebP-Hintergründe aktiv; Kirche und Maschinenhaus bleiben für später erhalten. Die ursprünglichen SVG-Platzhalter bleiben unverändert. Hintergrund und Trefferfläche bleiben getrennt.
+- assets/scenes/: alle zehn Innen-/Außenillustrationen und winterdorf.webp aktiv. Die ursprünglichen SVG-Platzhalter bleiben unverändert. Hintergrund und Trefferfläche bleiben getrennt.
 - data/workshop.js: Muster, Masken, Motive, Farben, Texte und Hinweise. js/mechanics/paper-rules.js: Matching/Masken/Kartenprüfung; js/ui/paper-art.js: gemeinsame SVG-Definitionen für Vorlage und Werkstück.
 - data/village.js: Wege, Grundrisse, Kollisionen, Eingänge und Startposition. js/core/navigation.js: isolierte Wegfindung; js/ui/village.js: Bewegung mit Abbruch/Cleanup. Finale Dorfillustration und Figur über VILLAGE_ART + Manifest austauschbar.
 - js/core/workshop.js: zentrale Freigaben, Dokumenthistorie und einmaliger Schlüssel. js/ui/workshop.js: Atelier/Animation; js/ui/chapter3.js: Szenenanschluss und Journal.
+- data/music.js: zehn Titel/Pfade/Textindizien, Hörprobenparameter, Symbole, Glockenfolgen, Instrumente und Zielmatrix. js/core/music.js: zentrale Prüfungen, Freigaben und Invarianten. js/core/audio.js: gemeinsame Medien-/Syntheseverwaltung, AudioContext-Scheduling und Abbruch.
+- js/mechanics/church-music.js und sequencer.js: Bedienung ohne eigene Fortschrittsverwaltung. js/ui/music-chapter.js: Brief, Schloss, Journal, Quellenhinweis und Belohnungsanimationen. Kirchen-/Maschinenhaus-Hotspots in data/scenes.js.
 - [docs/WINTERDORF.md](docs/WINTERDORF.md) und [grafische Layoutvorlage](docs/winterdorf-layout.svg): verbindlicher räumlicher Bildvertrag; `node scripts/village-layout.mjs` regeneriert beide SVG-Karten aus demselben Datensatz.
 - js/mechanics/: Waage, Chiffre, Walzenschloss, Kostüme, Zielspiel, Beweise, Kreativität. js/core/: Zustand, Speicherung, Eingabe, Szenen und Dienste.
 - data/asset-manifest.js: tatsächlich vorhandene optionale PNG-Assets; nach neuen Uploads mit Sichtprüfung aktualisieren.
@@ -88,12 +102,16 @@ Die Quellen wurden für diese Implementierung erneut gelesen:
 | js/ui/dom.js | Spurenleser js/app.js: ein Dialog mit Fokus-Rückgabe; dasselbe Commit |
 | js/mechanics/lock.js | Rettet-das-Krippenspiel js/engine.js STEP.dial und js/acts.js act3Rings: zyklische Auf/Ab-Walzen; Commit 467bd9261122b44cd2fe191ed8954771ee32b859, nun konfigurierbare ID-Listen |
 | js/core/navigation.js | Rettet-das-Krippenspiel js/walk.js Walk.create: Raster-Breitensuche mit acht Nachbarn, Eckprüfung und Sichtlinienglättung; gleicher Commit. Als reines Modul ohne alte Engine extrahiert. Nächstes freies Rasterfeld per minimaler Entfernung statt begrenzter Ringsuche. |
+| js/core/music.js und js/mechanics/church-music.js | Escape-Room-10-Gebote bonus-echo.js, Commit 1f7d36a7aa72b9712ceb2c15167878e9b639cd13: Runden-/Positionsprüfung, Eingabesperre, Wiederholung und Cleanup gezielt angepasst. Explizite Folgen ersetzen die dortige Präfixlogik. Audio-Scheduling neu über gemeinsamen Dienst. |
+| data/music.js shuffleCards | Fisher-Yates mit injizierbarem Zufall aus core.js desselben Quellcommits; Kartenordnung einmal erzeugen und speichern. |
 
 Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REUSE.md neue Bausteine. Keine alte Engine oder ganze Anwendung wurde importiert. Die bestehenden vier Quellrepositories wurden nicht verändert.
 
 ## Validierung
 
-26 automatisierte Tests bestanden. Einschließlich unveränderter Kapitel-I/II-Regression, zusammenhängendem Zustandspfad vom frischen Prolog bis zur Kirche ohne Gastgeberfreigabe, Stempeltoleranzen, eindeutiger Maskenlösung, Kartenbedingungen, Migration beider Altversionen, Rückgängig/Wiederholen, Speicher-Roundtrip, Touch-Pointer-Vertrag und Erreichbarkeit aller Dorfziele. Siehe TESTPLAN.md für genaue Grenzen.
+40 automatisierte Tests bestanden. Alle bisherigen 26 bleiben erhalten; der vollständige Zustandspfad ist bis zur Kooperationsfreigabe erweitert. Neu: zehn Lied-/Dateizuordnungen, alle 25 Memory-Kombinationen, eindeutiger Orgelcode, drei Glockenfolgen, alle 32 einzelnen Sequencerfehler, Original-Synthese, Audio-Stop/Neustart/Tab-Verlust, Schema-3-Migration und Wiederaufnahme. Siehe TESTPLAN.md für genaue Grenzen.
+
+Im Browser bei 1024×768: Kirche vom Phase-3A-Spielstand bis zur Kooperationsfreigabe durchgespielt, einschließlich falschem Memory-Paar und Reload, allen fünf Paaren, Glocken-Checkpoint, Bearbeitung/Speicherung der Matrix, Solo/Referenz und Zurückweisen eines zusätzlichen Schalters. Audiodienst zusätzlich mit kontrollierter Uhr und simulierten Tab-/Fokuswechseln geprüft. Reale Safari-Hör-/Gerätetests bleiben erforderlich.
 
 Im Browser wurden alle Kapitel-II-Stationen bis zum zweiten Siegel durchgespielt, einschließlich Wiederaufnahme mitten in Verwandlungen, Zielrunden und Kreativitätsvorgaben. Alle sechs Gäste wurden zu beiden Themen befragt. Fehlerhafte Belege wurden abgewiesen, gültige Beweise enthüllten die Hüterin. Nach erneutem Laden blieb die dritte Nuss freigeschaltet. Die Kapitel-I-Hotspots und das Layout bei 1024×768 wurden nach Bildintegration erneut geprüft.
 

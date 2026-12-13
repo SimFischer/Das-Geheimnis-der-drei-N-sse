@@ -1,6 +1,6 @@
-# Testplan und Prüfergebnisse · Phase 3A
+# Testplan und Prüfergebnisse · Phase 3B
 
-Stand 13.12.2026. Die folgenden Phase-2-Prüfungen bleiben als Regression erhalten; ergänzende Phase-3A-Ergebnisse stehen weiter unten.
+Stand 13.12.2026. Die bisherigen Phase-2/3A-Prüfungen bleiben als Regression erhalten; ergänzende Phase-3B-Ergebnisse stehen am Ende.
 
 ## Automatisierte Abnahme
 
@@ -66,7 +66,7 @@ Die Viewportsimulation ersetzt diese Schritte nicht:
 9. Speicherverweigerung/Quota simulieren; sichtbarer RAM-Fallback. Unbekannte Save-Version nicht unbemerkt überschreiben.
 10. Vollständiger gemeinsamer Test bis zum zweiten Siegel mit echter Fotospur und erzählter Geschichte. Keine automatische Kreativitätsbewertung.
 
-Kircheninnenraum, Musikstationen, Maschinenhaus und Finale sind auch in Phase 3A keine spielbaren Abnahmeziele. Der neue Abnahmeweg endet mit dem Papierschlüssel an der Kirchentür.
+Der historische Phase-3A-Abnahmeweg endete an der Kirchentür. Phase 3B ergänzt nun Kirche und Sequencer; Kooperationsmodule, Siegel III und Finale bleiben ausgenommen.
 
 ## Phase 3A · durchgeführt am 13.12.2026
 
@@ -109,3 +109,51 @@ Der Browserlauf benutzt Maus-Pointer für die Tap-Alternative. Touch-Pointer-Abb
 - [ ] Gemeinsamer Probelauf einschließlich realer Umschläge bis zur Kirche; tatsächliche Werkstattspielzeit (Ziel 7–10 Minuten) und Verständlichkeit der Masken prüfen.
 - [ ] Endgültige Dorfillustration gegen [Layoutvertrag](docs/WINTERDORF.md) und alle Laufwege abnehmen, sobald geliefert.
 - [ ] Öffentlichen GitHub-Pages-Unterpfad nach manueller Aktivierung testen. Lokaler Erfolg bestätigt noch kein Deployment.
+
+## Phase 3B · durchgeführt am 13.12.2026
+
+**40/40 Tests bestanden.** Alle 26 bestehenden Tests erhalten; der vorhandene normale Gesamtdurchlauf wurde um Kirche und Sequencer erweitert. Keine Tests entfernt oder deaktiviert.
+
+| Prüfbereich | Automatisch überprüft |
+|---|---|
+| Zehn Lieder | Zehn eindeutige Titel/IDs/Pfade und ihre Zuordnung zu PUZZLES.md v0.6; fünf Symbol-Ziffern-Paare exakt. Textindizien ohne ausgeschriebenen Lösungstitel. Alle fünf Wahlmöglichkeiten je Notenblatt, gemeinsame Prüfung statt Einzelmarkierung. |
+| Memory | Alle 25 möglichen Melodie-/Titelkombinationen: genau fünf richtige Paare. Einmalige Kartenmischung, falsches Paar bleibt offen bis Bestätigung, keine dritte Karte, gespeicherte Ordnung/aufgedeckte Karten/gefundenen Paare. |
+| Orgel | Symbolreihenfolge aus gemeinsamer Datenquelle. Alle 120 Permutationen der fünf Ziffern: nur 52947 akzeptiert. Zugang erst nach beiden Musikaufgaben. |
+| Glocken | C4/D4/E4/G4/A4; originale drei Folgen der Längen 3/5/7 inklusive Wiederholungen. Falsche Eingabe an jeder Position setzt nur aktuelle Eingabe zurück. Runden und Hilfen bleiben speicherbar, Schlüssel einmalig. |
+| Sequencer | Zielmatrix und Startmatrix exakt; alle 32 einzelnen Abweichungen verhindern Erfolg. Vier feste Kontakte unveränderbar, übrige editierbar, Matrix-Roundtrip und einmalige Kooperationsfreigabe. |
+| Original-Synthese | Bass Sägezahn/Tiefpass, Kick mit Frequenzabfall, Synth-Puls und Glockenspiel-Partialtöne. Korrekte Grundfrequenzen, keine Medien-/Sampledatei für elektronische Spuren. |
+| Audio | Bedarfsladen, ein Besitzer, Aufnahmewechsel, Vorschaugrenze, Vollwiedergabe ab 0 auch bei künftig gesetztem Hörproben-Cue, fehlende Datei und Play-Verweigerung, kein synthetischer Liedersatz. Stop bei Abort und ausstehendem Context-Resume. |
+| Scheduling / Lifecycle | AudioContext-Zeitpunkte, zwei Schleifendurchläufe, visueller Cursor im Stummmodus, keine Veränderung der Referenzmatrix. Simulierter Fokus-/Tab-Verlust, pagehide und Dialogwechsel stoppen Quellen/Timer/Cursor. Unterbrochener Context setzt nicht automatisch fort. |
+| Speicher / Verlauf | Schema 3→4 erhält Werkstattkarte und Dorfposition; vorherige Migrationen weiter erfolgreich. Unmögliche Freigaben/Teilzustände abgewiesen. Keine Audiodaten oder Dateipfade im Save. |
+| Gesamter Spielweg | Frischer Prolog → Kapitel I → II → Werkstatt a/b/c → Kirche mit beiden Musikaufgaben, Orgel und drei Glockenfolgen → Schlüssel → Sequencer → Kooperationsfreigabe, ohne Gastgeberfreigaben. Kein drittes Siegel vor Kooperationsrätsel. |
+
+### Technische Datei-/HTTP-Prüfung
+
+- Alle zehn lokalen Original-MP3s gegen Git-Blob-SHAs des Repositorys geprüft: bytegenau, zusammen 8.432.640 Byte. Frameformat und Laufzeiten geprüft, keine Originaldatei umkodiert oder verändert.
+- Lokalen Vorschauprozess nach Serveränderung neu gestartet. MP3-HEAD: 200, audio/mpeg, richtige Länge. Range bytes=0-1: 206 mit zwei Bytes und korrektem Content-Range; ungültiger Bereich: 416. GitHub Pages stellt die Produktionsdateien statisch bereit; öffentlicher Deploymenttest weiterhin separat.
+- Vorhandene Kirchen-/Maschinenhausbilder, Modellzug/Schlüssel und neu gelieferte Dorfkarte/Spielfigur visuell geprüft. Grafikmanifest behält parallele Uploads.
+
+### Browserlauf
+
+Chromium im eingebauten Browser, lokale statische App bei 1024×768; anschließend temporären Viewport zurückgesetzt:
+
+- Bestehender Phase-3A-Spielstand übernommen, Kirche per Dorfziel betreten. Neue Innenraum-Hotspots und Bildfläche geprüft.
+- Notenblätter: falsche Zuordnung meldete nur Anzahl. Stummmodus verwies aufs Textindiz; danach Original-Hörproben und Vollwiedergabe per bewusster Aktion gestartet/gewechselt/gestoppt. Alle fünf Zuordnungen normal abgegeben.
+- Memory: fünf Paare mit Textindizien gespielt, mehrere falsche Paare bewusst wieder zugedeckt. Reload bei einem falschen offenen Paar bewahrte Ordnung und Karten; keine automatische Audio-Wiederaufnahme.
+- Geschnitzte Leiste führte über fünf Walzen zum Code 52947 und Glockenspiel. Journal bewahrt die Zuordnungspaare.
+- Glocken: Wiedergabe sperrte die Eingabe, sichtbare Hervorhebung geprüft; Stop/Slow/Guided und falsche Glocke geprüft. Nach erster Runde Reload, anschließend beide restlichen Folgen normal gespielt. Schlüssel aufgenommen und Maschinenhaus betreten.
+- Matrix: Referenz/Solo mit visueller Hilfe zeigte Laufcursor, veränderte keine Nutzerschalter. Eigene Sequenz gestartet. Zwei gesetzte Schalter über Reload erhalten. Zusätzlicher falscher Schalter verhinderte Erfolg (3/4 Spuren), Entfernen löste Freischaltung aus.
+- Modellzug, vier Lampen und Kooperationsschild erreichbar; Reload bewahrte den Zugang. Quellenhinweis im Musikabschluss vorhanden.
+- Der erste lokale Modellzug-Ladefehler wurde durch Ergänzen der bereits im Repository vorhandenen Originaldatei behoben. Sicht-/Ladecheck nach dieser Korrektur separat wiederholt.
+- Abschließender Sichtcheck: Modellzug und vorhandener Schlüssel laden vollständig; neue Dorfkarte und vergrößerte Spielfigur aktiv, keine fehlenden Bilder. Reduzierte Bewegung zeigte den Zug direkt im Endzustand. Alle fünf Ziffernpaare sichtbar, korrigierte Audioknöpfe mit heller Schrift; abschließende Browserlogs ohne Warnungen/Fehler.
+
+Der eingebettete Browser wechselt beim Öffnen einer Hintergrund-Testtab nicht zuverlässig die Sichtbarkeit der ursprünglichen Seite. Daher wird daraus kein realer Tab-Verlust-Test behauptet. Die Lifecycle-Signale sind automatisiert geprüft; Safari-Gerätetest bleibt offen.
+
+### Vor dem Geschenkabend noch offen
+
+- [ ] **Hörprüfung aller zehn Originalaufnahmen und geeigneter Cue-Punkte:** aktuell dokumentierter Fallback 0/25 Sekunden plus Vollwiedergabe, preview.reviewed=false. [docs/AUDIO-REVIEW.md](docs/AUDIO-REVIEW.md) enthält Tabelle und Prüfablauf. Keine Hörfreigabe nur aufgrund technischer Frameprüfung.
+- [ ] Reales iPad/Safari: erste Berührung, MP3-Wechsel, Lautstärke/Mute, Kopfhörer, Glockensynchronität, alle vier Instrumente und musikalische Klangbalance.
+- [ ] Sperrbildschirm/Tab-Wechsel/Audio-Unterbrechung während MP3, Glockenvorspiel und Sequencer. Danach kein weiterlaufender Klang/Cursor, keine Eingabesperre, bewusster Neustart möglich.
+- [ ] Komplett stummer Spielweg mit Textindizien, Glockenfolge und visueller Solo-Referenzhilfe auf dem Zielgerät.
+- [ ] Fingerbedienung aller Matrixfelder und Walzen, große Schrift, Safari-Leisten, Split View und Hochformat. Reduzierte Bewegung: Erfolg verständlich ohne Zugfahrt/Glockenschwingen.
+- [ ] GitHub-Pages-Unterpfad und bedarfsgeladene MP3s nach tatsächlicher Veröffentlichung prüfen. Keine Aussagen über bestandene Safari-/Produktionsabnahme aus dem lokalen Chromium-Lauf ableiten.

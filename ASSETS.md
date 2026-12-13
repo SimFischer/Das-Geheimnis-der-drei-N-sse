@@ -1,6 +1,6 @@
-# Asset-Spezifikation · Implementierungsphase 3A
+# Asset-Spezifikation · Implementierungsphase 3B
 
-Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Phase-2-Layerverträge bleiben erhalten; aktuelle Phase-3A-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bilddateien bleiben unverändert.
+Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Layerverträge bleiben erhalten; aktuelle Phase-3A/3B-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bild-/Audiodateien bleiben unverändert.
 
 ## Vorhandene Illustrationen und Integration
 
@@ -15,8 +15,10 @@ Alle zehn WebP-Hintergründe unter assets/scenes/ bleiben erhalten. Aktiv verwen
 | Kleiderkammer | assets/scenes/kleiderkammer.webp | Gemalter Schrank 3,8,24,58; Vorschaufigur 42,29,17,50 |
 | Lichtung | assets/scenes/waldlichtung.webp | Einstieg Zielspiel 38,35,24,35; Minispiel verwendet dieselbe Illustration |
 | Ballsaal | assets/scenes/ballsaal.webp | Gäste bei x=8/22/36/50/64/78, abwechselnd y=39/44, w=14, h=45; Garderobenbuch 2,69,9,9; Terrassenbrief 49,47,7,7; Beweisformular 88,65,10,9; Truhe 81,79,16,14 |
+| Kirche | assets/scenes/kirche.webp | Gemalte Orgel mit Brief 58,23,18,37; Memory-Musterbuch auf Bank 13,74,14,9; zusätzliche programmatische Glockengruppe an rechter Wand 83,27,15,20 |
+| Maschinenhaus | assets/scenes/maschinenhaus.webp | Gemaltes linkes Pult 24,37,23,14; mittleres Kooperationspult 47,33,22,17. Nach Erfolg vier programmatische Lampen bei 49,33 mit 18% Breite. |
 
-papierwerkstatt.webp ist seit Phase 3A aktiv. Arbeitstisch 29,49,47,30; gemalte Musterkarte 76,59,15,12; Schatullenplatz 82,9,13,12 (jeweils Prozent x,y,w,h). Die vorhandene Hintergrunddatei bleibt unverändert. Kirche und Maschinenhaus sind als Dorfziele vorhanden; ihre Innenräume folgen später.
+papierwerkstatt.webp ist seit Phase 3A aktiv. Arbeitstisch 29,49,47,30; gemalte Musterkarte 76,59,15,12; Schatullenplatz 82,9,13,12 (jeweils Prozent x,y,w,h). Kirche und Maschinenhaus sind seit Phase 3B aktive Innenräume. Die zusätzliche winterdorf.webp ist die Dorfkarte; alle zehn ursprünglichen Hintergründe bleiben unverändert aktiv.
 
 Die drei unveränderten Referenzen referenz-herrenhaus.png, referenz-weihnachtshalle.png und referenz-papierwerkstatt.png unter assets/references/ definieren Material, Pinselstruktur, Perspektive und Licht. Keine weiteren endgültigen Illustrationen wurden erzeugt.
 
@@ -105,7 +107,7 @@ Die genannten SVG-Pfade sind optionale externe Exporte der heutigen Inline-Defin
 
 Parallel eingetroffen und unverändert erhalten: Weihnachtskiste (Gesamtbild, Korpus, Deckel), beide Nusszustände und Tresor (Gesamtbild, Korpus, Tür, Griff). Die vier Gesamt-/Nussbilder wurden einzeln visuell geprüft und im Manifest aktiviert. Der Szenenrenderer nutzt sie direkt; Kisten-Siegel liegen proportional in den drei Bildvertiefungen. Einzelne Kisten-/Tresorlayer sind erhalten, aber noch nicht animiert verdrahtet und benötigen eine eigene Ausrichtungsprüfung. Die früheren Tabellenzeilen bleiben als Layervertrag bestehen; diese Dateien sind jetzt keine fehlenden Generierungsaufträge mehr.
 
-Im weiteren parallelen Upload kamen ankleidefigur.png, alle neun unter assets/costumes/ genannten Kleidungslayer und maerchentruhe.png samt Korpus/Deckel hinzu. Diese Dateien sind ebenfalls bereits geliefert und werden erhalten. Ihre gemeinsame Leinwand-/Ankerprüfung und die Umstellung des Layer-Renderers bleiben für die nächste Asset-Integration offen; dafür keine erneute Generierung beauftragen. Auch die neu hinzugekommene AUDIO-SOURCES.md bleibt unverändert erhalten; Audioinhalte gehören zur folgenden Phase.
+Im weiteren parallelen Upload kamen ankleidefigur.png, alle neun unter assets/costumes/ genannten Kleidungslayer und maerchentruhe.png samt Korpus/Deckel hinzu. Diese Dateien sind ebenfalls bereits geliefert und werden erhalten. Ihre gemeinsame Leinwand-/Ankerprüfung und die Umstellung des Layer-Renderers bleiben für die nächste Asset-Integration offen; dafür keine erneute Generierung beauftragen. AUDIO-SOURCES.md bleibt als Herkunfts-/Genehmigungsdokument unverändert erhalten; alle zehn dort genannten Audiodateien sind seit Phase 3B eingebunden.
 
 Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch werden unverändert als Werkzeugillustrationen im Musterbuch verwendet. Sie sind Dekoration zu den beschrifteten Touchwerkzeugen; logische Abdrücke sind ausschließlich SVG.
 
@@ -113,14 +115,14 @@ Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch werden unverändert
 
 | Exakter Dateipfad | Format / Auflösung | Transparenz / Perspektive | Bewegliche Teile / Zustände | Spielposition / technische Besonderheiten |
 |---|---|---|---|---|
-| assets/scenes/winterdorf.webp | WebP, exakt 1600×1200 | deckend; orthografische Vogelperspektive, Norden oben | statische Karte, ohne Spielfigur oder freischaltabhängige Lichter | gesamtes Dorf; verbindliche Gebäude-/Wegekoordinaten in [docs/WINTERDORF.md](docs/WINTERDORF.md), grafische Referenz [docs/winterdorf-layout.svg](docs/winterdorf-layout.svg). Nach Sichtprüfung Manifest ergänzen; Renderer ersetzt automatisch den SVG-Platzhalter. Kein Beschnitt. |
-| assets/characters/dorf-figur.png | PNG, 384×512 | echtes Alpha; Vogelperspektive passend zur Karte | zunächst stehende Winterfigur; optional später Geh-Sprite als eigener Auftrag | SVG-Bildfläche in der Karte x=-24,y=-42,w=48,h=64 relativ zur gespeicherten Position. Bodenkontaktpunkt auf Rasterbild bei 50%/65,625%; Rest darunter frei für Schatten. Kollisionsradius unabhängig 16 Weltpixel. Manifest aktiviert den Austausch. |
+| assets/scenes/winterdorf.webp | WebP, exakt 1600×1200 | deckend; Norden oben, erhöht gezeigte Fassaden innerhalb der festgelegten Grundrisse | statische Karte, ohne Spielfigur oder freischaltabhängige Lichter | **Geliefert, gesichtet und aktiv.** Gebäude/Wege passen zur [Layoutvorgabe](docs/WINTERDORF.md). Unveränderte Illustration, proportional ohne Beschnitt. Kein weiterer Generierungsauftrag. |
+| assets/characters/dorf-figur.png | PNG, 384×512 | echtes Alpha; zur Karte passende stehende Winterfigur | optional später Gehframes | **Geliefert, gesichtet und aktiv.** Für gute Sichtbarkeit Bildfläche x=-48,y=-84,w=96,h=128 Weltpixel relativ zur gespeicherten Position. Bodenkontaktpunkt im Rasterbild unverändert bei 50%/65,625%; Kollisionsradius unabhängig 16. Bounds zentral in VILLAGE_ART. |
 | assets/objects/papierwerkstatt-schatulle-korpus.png | PNG, 900×650 | Alpha; erhöhte Frontalansicht passend zur Werkbank | Korpus ohne Deckel, leeres dunkles Inneres | Erfolgsdialog, zentriert unten in 330 CSS px hoher Animationsfläche; 190×160 CSS px contain. Gemeinsame Leinwand mit Deckel. Nicht die Weihnachtskiste mit drei Siegelplätzen verwenden. Aktuell eigenes schlichtes SVG. |
 | assets/objects/papierwerkstatt-schatulle-deckel.png | PNG, 900×650 | Alpha; exakt gleiche Kamera/Leinwand | separater Deckel; geschlossen / durch CSS angehoben | gleicher Layercontainer; Scharnier bei 50%/38% der lokalen Objektfläche. Keine fest eingezeichneten Partikel oder Schlüssel. Renderer vor Aktivierung auf PNG-Layer umstellen. |
 | assets/objects/wachssiegel.png | PNG, 256×256 | Alpha; frontal, leicht plastisch | neutraler roter Wachsfleck, ohne Text oder Lösung | Kartenmitte (43%/43%, 30×30 CSS px) während Faltung; optionaler Materialtausch der bereits funktionierenden CSS-Form. Keine zusätzliche Spielprüfung. |
 | assets/objects/papierschluessel.png | PNG, 800×300 | Alpha; frontal/leicht erhöhte Sicht, waagerecht | separater papierartiger Schlüssel mit Messingglanz | Erfolgsdialog mittig, 160 CSS px breit, top185; geschlossen verborgen / nach Öffnung sichtbar. Nicht das 5×5-Maskenmotiv als Belohnungsbild verwenden. Aktuell SVG. PNG benötigt kleine Rendereranpassung. |
 
-Karte und Figur sind Pflicht-Rasteraufträge für den finalen malerischen Look; Schatulle/Schlüssel ebenfalls für die passende Materialwirkung. Das Wachssiegel kann als CSS bleiben, falls kein eigener Rasterauftrag gewünscht ist. Alle derzeitigen Platzhalter sind funktional und ohne endgültige Illustrationsgenerierung erstellt.
+Karte und Figur sind bereits geliefert. Werkstatt-Schatulle und Papierschlüssel bleiben Rasteraufträge für die passende Materialwirkung. Das Wachssiegel kann als CSS bleiben, falls kein eigener Rasterauftrag gewünscht ist. Alle funktionalen Platzhalter wurden ohne endgültige Illustrationsgenerierung erstellt.
 
 ### Bewusst programmatisch
 
@@ -133,4 +135,34 @@ Karte und Figur sind Pflicht-Rasteraufträge für den finalen malerischen Look; 
 | assets/maps/winterdorf-layout.svg; docs/winterdorf-layout.svg | SVG 1600×1200 | deckend, orthografisch | funktionale Karte / annotierte Art-Vorlage | Aus data/village.js generiert. Gestrichelte Flächen im Dokument sind Gebäude/Hindernisse plus 16 px Abstand; keine endgültige Illustration. |
 
 Die optional genannten Exportdateien sind keine fehlenden Laufzeitdateien. Inline-SVGs vermeiden zusätzliche Downloads und garantieren identische Logik-/Vorlagengeometrie.
+
+## Phase 3B · Musik, Kirche, Maschinenhaus und Animation
+
+Die beiden vorhandenen 4:3-Hintergründe sind unverändert integriert. Die Orgel, das linke Musikpult und das mittlere Kooperationspult verwenden Trefferflächen auf dem gemalten Gegenstand. Memory-Buch, Glocken, Symbolleiste und Nahansichten bleiben austauschbare programmatische Platzhalter. Vier Lampen und Fensterlicht werden als separate Effekte gerendert.
+
+| Bereits vorhandener exakter Pfad | Format / tatsächliche Auflösung | Transparenz / Perspektive | Aktueller Einsatz / Zustände / technische Besonderheit |
+|---|---|---|---|
+| assets/objects/modellzug.png | PNG, 1536×1024 | Alpha, seitliche Modellansicht | Aktiv im Musik-Erfolgsdialog; 220 CSS px hohe Bühne, Bildcontainer 60% breit, 220 px hoch, unten -5 px. Alpha-Rand bleibt unverändert; Räder auf programmatischen Schienen. Bewegung translateX(-20%) → translateX(65%) in 2800 ms. Bei reduzierter Bewegung direkte Enddarstellung. Keine Spielbedingung an Bewegung gekoppelt. |
+| assets/objects/schluessel.png | PNG, 1536×1024 | Alpha, dekorative Frontalansicht | Aktiv als separater Maschinenhausschlüssel im Glocken-Erfolgsdialog; 140×95 CSS px contain. Vor Erfolg verborgen, danach bereit, nach Aufnahme dauerhaft im Inventar. Keine zusätzliche Türprüfung. |
+| assets/audio/christmas/*.mp3 | zehn unveränderte Originaldateien, 8.432.640 Byte zusammen | nicht zutreffend | Exakte Einzelnamen und Genehmigung in AUDIO-SOURCES.md; alleiniger Audiokatalog data/music.js. Bedarfsladen, eine Wiedergabe, keine Dateinamen als Spiellösung, keine Audiodaten im Save. Technische Byte-Prüfung aller zehn bestanden. Hörprüfung der Startpunkte noch offen, Fallback ab 0 mit Vollwiedergabe. |
+
+### Optionale noch fehlende Materialillustrationen
+
+Für die Funktionsfähigkeit von Phase 3B wird keine weitere Rasterdatei benötigt. Diese optionalen Dateien verbessern ausschließlich die Materialwirkung; die aktuelle Anwendung fordert sie noch nicht an. Nach Lieferung erst Sicht-/Ankerprüfung und kleine Rendereranpassung, dann Manifest ergänzen. Keine Lösungen, Titel, Notenfolgen, Schalter oder Beschriftungen einbrennen.
+
+| Exakter künftiger Dateipfad | Format / Empfehlung | Alpha / Perspektive | Bewegliche Teile / Zustandsvarianten | Spielposition / Vertrag |
+|---|---|---|---|---|
+| assets/objects/notenblatt-leer.png | PNG, 600×800 | Alpha, frontal flach, warmes leeres Papier | eine neutrale Papiertextur genügt | Fünf Notenblatt-Kacheln im Musikdialog. Symbole, Titelwahl und enthüllte Ziffer immer HTML/SVG darüber. Dekorative Notenlinien sind keine Melodietranskription. |
+| assets/objects/orgelleiste-leer.png | PNG, 1400×280 | Alpha, frontal, geschnitztes Holz | eine statische Leiste ohne Zeichen | Orgelcode-Nahdialog, fünf gleichmäßig verteilte freie Symbolplätze; Symbole aus ORGAN_SYMBOLS dynamisch darüber. Keine feste Ziffernfolge. |
+| assets/objects/kirchenglocke.png | PNG, 512×640 | Alpha, frontal, Messingkörper, Aufnahme mittig oben | generischer Glockenkörper, neutral; fünf Instanzen unterschiedlich skalieren | Fünf Glockentaster in der Nahansicht; gemeinsame lokale Fläche 100×110. Aufhängung bei 50%/5,5%; Körper schwingt um oberen Mittelpunkt. Symbole und Tonhöhen separat programmatisch. Kein eigener Rasterauftrag pro Glocke nötig. |
+| assets/objects/kirchenglocke-kloeppel.png | PNG, 512×640 | Alpha, gleiche Kamera/Leinwand | separater Klöppel, neutral; Bewegung über Transform | Optional zur Glocke, identischer Anker; keine fest gerenderten Leucht-/Schwungzustände nötig. Aktuell vollständig SVG. |
+| assets/objects/sequencer-rahmen.png | PNG, 1800×900 | Alpha, exakt frontal, flach | statisches Retro-Metall-/Holzgehäuse; Innenfläche frei | Optionaler Rahmen um die 4×8-Matrix im Dialog. Dynamische Schalterfläche bleibt rechteckig, frei skalierbar und getrennt. Keine Schalter, LEDs, Zahlen, Logos oder Kabelprüfung im Raster. |
+
+### Weiterhin programmatisch, keine Rastergenerierung
+
+- js/ui/music-art.js: Mond, Glocke, Krone, Rose, Tor, Stern, Tanne, Herz, Schneeflocke, Kerze und Schlüssel-Fallback. Symbole ohne Font/Emoji-Abhängigkeit, dieselben IDs in Spiel, Journal und Leiste.
+- Glocken: eine gemeinsame SVG-Körperform, fünf Größen und feste C4/D4/E4/G4/A4-Zuordnung. Licht/Schwingen über CSS/Animationsdienst, synchrone Hervorhebung aus dem Audiocursor.
+- Sequencer: 32 echte HTML-Knöpfe, vier fest aktive Kontakte, acht Schrittanzeigen, Solo-Knöpfe, Referenzhilfe und vier rote Lampen. Bei Referenz ohne Hilfe niemals Zielschalter einblenden.
+- Fensterlicht, Schienen, Kontrolllampen und „BEDIENUNG NUR ZU ZWEIT“ als CSS/HTML. Bewegungsreduktion und Abbruch bleiben vom gespeicherten Erfolg getrennt.
+- Alle elektronischen Klänge und Glocken aus eigener Synthese. Keine Kraftwerk-Aufnahmen, Logos, Albumcover oder nachgebildeten Kraftwerk-Melodien.
 

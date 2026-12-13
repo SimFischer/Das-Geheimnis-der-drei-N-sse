@@ -38,5 +38,5 @@ Der Platz um den Baum bleibt auf allen Seiten frei und schließt an diese Wege a
 
 - Nur das neue Bild liefern; vorhandene Illustrationen nicht ändern. Nach Sichtprüfung `VILLAGE_ART.background` im Asset-Manifest aktivieren.
 - Gebäude, Baum, Brunnen und Eingänge durch Überblenden mit der Layoutvorlage prüfen. Alle drei Ziele von allen Ankunftspunkten erreichen, auch per direkter Ortsauswahl.
-- Figur separat: assets/characters/dorf-figur.png, PNG mit Alpha, 384×512; Bodenanker bei 50%/65,625%, Laufzeitfläche 48×64 Weltpixel. Stehende Figur reicht; Bewegung wird technisch interpoliert, Gehframes sind optional.
+- Figur separat: assets/characters/dorf-figur.png, PNG mit Alpha, 384×512; Bodenanker bei 50%/65,625%. Seit Sichtprüfung in Phase 3B zur besseren Erkennbarkeit Laufzeitfläche 96×128 Weltpixel (x=-48,y=-84 zum Bodenanker), Kollisionsradius weiterhin 16. Stehende Figur ist geliefert; Bewegung wird technisch interpoliert, Gehframes sind optional.
 - Bei geändertem Layout zuerst data/village.js anpassen und `node scripts/village-layout.mjs` ausführen; anschließend Wegtests und Sichtprüfung wiederholen. Keine bloße Verschiebung der Grafik bei unveränderten Kollisionsdaten.
