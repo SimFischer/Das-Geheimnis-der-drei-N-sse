@@ -101,7 +101,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
    +FRAME_LAYOUT.map((f,i)=>'<button type="button" class="ff ff-'+i+'" style="left:'+f.x+'%;top:'+f.y+'%;width:'+f.w+'%;--tilt:'+f.tilt+'deg;--delay:'+delays[i]*TM.riseStagger+'s" aria-label="Verhülltes Bild '+SIDES[i]+'"><span class="ff-rise"><span class="ff-body"><span class="ff-surface"></span>'+frameArt(i)+'<span class="ff-veil">'+clothArt(i)+'</span></span></span></button>').join('')
    +'<ol class="fin-lines">'+T.lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol></div><canvas class="fin-motes" aria-hidden="true"></canvas>'
    +'<div class="fin-ui"><p class="fin-prompt">'+esc(T.prompt)+'</p><div class="fin-corner"><button type="button" class="fin-btn fin-skip">Überspringen</button><button type="button" class="fin-btn fin-close">Zur Halle</button></div><p class="fin-say" aria-live="polite"></p><div class="fin-tray" role="group" aria-label="Eure Siegel"></div><button type="button" class="fin-btn fin-go gold" hidden>Kiste öffnen</button><div class="fin-done"></div></div>'
-   +'<section class="fin-letter" aria-label="Simons Brief"><div class="fin-sheetwrap"><article class="fl-sheet parch">'+letterHTML()+'</article><div class="fin-actions fl-actions"></div></div></section>'
+   +'<section class="fin-letter" aria-label="Ein Brief von Sven und Simon"><div class="fin-sheetwrap"><article class="fl-sheet parch">'+letterHTML()+'</article><div class="fin-actions fl-actions"></div></div></section>'
    +'<section class="fin-voucher" aria-label="'+esc(T.voucher.title)+'"><div class="fin-sheetwrap">'+voucherHTML()+'<div class="fin-actions fv-actions"></div></div></section>');
   document.body.append(el);
   const q=x=>el.querySelector(x),qa=x=>[...el.querySelectorAll(x)];

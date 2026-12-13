@@ -1,5 +1,6 @@
 export const CONTENT_VERSION = 'phase4-1';
-export const LETTER = 'Liebe Mama, lieber Papa, in alten Märchen heißt es, dass drei Haselnüsse genügen, um das Schicksal zu verändern. Ganz so einfach möchte ich es euch dieses Weihnachten allerdings nicht machen. Vor euch liegt eine Kiste, die ein besonderes Geheimnis birgt. Drei Nüsse weisen euch den Weg. Wissen allein wird euch nicht ans Ziel bringen: Ihr braucht Einfallsreichtum, ein gutes Auge, gegenseitiges Vertrauen und vielleicht ein wenig Weihnachtsmagie. Manche Hinweise findet ihr hier. Andere befinden sich näher, als ihr denkt. Viel Erfolg! Euer Simon';
+// Paragraphs are separated by blank lines (\n\n) and rendered as separate paragraphs.
+export const LETTER = 'Liebe Mama, lieber Papa,\n\nwie wir aus dem Weihnachtsklassiker „Drei Haselnüsse für Aschenbrödel“ wissen, können drei Haselnüsse genügen, um das Schicksal zu verändern. Ganz so einfach möchten wir es euch dieses Weihnachten allerdings nicht machen.\n\nVor euch liegt eine Kiste, die ein besonderes Geheimnis birgt. Drei Nüsse weisen euch den Weg.\n\nWissen allein wird euch nicht ans Ziel bringen: Ihr braucht Einfallsreichtum, ein gutes Auge, gegenseitiges Vertrauen und vielleicht ein wenig Weihnachtsmagie.\n\nManche Hinweise findet ihr hier. Andere befinden sich näher, als ihr denkt.\n\nViel Erfolg und vor allem viel Spaß!\n\nEuer Sven und Simon';
 export const MESSAGE = 'WO ERINNERUNGEN AN DER WAND HAENGEN';
 export const SYMBOLS = [{id:'key',label:'Schlüssel'},{id:'star',label:'Stern'},{id:'compass',label:'Zirkel'},{id:'square',label:'Winkel'}];
 export const SAFE = {options: Array.from({length:4},()=>SYMBOLS), initial:[3,2,1,0], answer:['key','star','compass','square']};
@@ -13,7 +14,7 @@ export const HINTS = {
 };
 export const CARDS = 'Karte A: Jedes Zeichen kommt genau einmal vor: Zirkel, Schlüssel, Winkel, Stern.\n\nKarte B:\nDer Zirkel steht nicht an erster Stelle.\nDer Schlüssel befindet sich unmittelbar links vom Stern.\nDer Winkel steht rechts vom Zirkel.';
 export const CLUES = {
- letter:['Simons Brief',LETTER],
+ letter:['Ein Brief von Sven und Simon',LETTER],
  coin:['Die Sternmünze','Auf der Rückseite der leichten Münze erscheint ein achtzackiger Stern.'],
  message:['Die geheime Botschaft',MESSAGE],
  seal:['Das erste Siegel','Der Tresor ist offen. Siegel I gehört euch. Die zweite Haselnuss wartet in der Halle.'],

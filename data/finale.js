@@ -12,12 +12,14 @@ export const FINALE_TEXT={
   paragraphs:[
    'drei Nüsse haben euch durch dieses Weihnachtsabenteuer geführt.',
    'Ihr habt Geheimnisse gelüftet, gemeinsam gerätselt, euch verwandelt, musiziert und etwas Eigenes erschaffen.',
-   'Doch das schönste Geheimnis wartet noch auf euch.',
-   'Ich schenke euch ein dreiteiliges Wandbild für euer Zuhause.',
-   'Welche Bilder es werden, entscheidet ihr gemeinsam. Ich übernehme die Kosten.'
+   'Doch das schönste Geheimnis wartet noch auf euch. Und dieses Mal seid ihr es, die uns das Geheimnis offenbaren dürfen.',
+   'Es gibt kaum etwas Schöneres als ein Zuhause, in dem man sich wohlfühlt. Ein Zuhause, das man nach seinen eigenen Vorstellungen gestaltet und mit kleinen und großen Dingen immer ein bisschen schöner macht.',
+   'Ihr habt erzählt, dass ihr euch für euer Wohnzimmer ein dreiteiliges Wandbild wünscht. Doch was könnte besser zu eurem Zuhause passen als etwas, das ihr selbst ausgesucht habt?',
+   'Deshalb dürft ihr euch gemeinsam ein dreiteiliges Wandbild ganz nach eurem Geschmack aussuchen.',
+   'Welche Bilder es werden, bleibt vorerst euer Geheimnis. Wenn ihr es gelüftet habt, schenken wir euch das Wandbild.'
   ],
   closing:'Frohe Weihnachten!',
-  signature:'Euer Simon'
+  signature:'Euer Sven und Simon'
  },
  voucher:{title:'Ein Geschenk für euer Zuhause',main:'Ein dreiteiliges Wandbild nach eurer Wahl',sub:'Gemeinsam ausgesucht. Von Herzen geschenkt.'}
 };

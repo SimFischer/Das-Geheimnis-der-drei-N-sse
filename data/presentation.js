@@ -16,7 +16,7 @@ export function guidance(state,selected=null){
  if(selected)return {text:'Gegenstand in der Hand · Tippt auf seinen Platz im Raum.'};
  if(state.scene==='exterior')return {text:'Hinter der erleuchteten Tür wartet euer Weihnachtsabend.',spot:'entrance'};
  if(state.scene==='hall'){
-  if(!state.flags.includes('letterRead'))return {text:'Auf dem Tisch liegt ein Brief von Simon.',spot:'letter'};
+  if(!state.flags.includes('letterRead'))return {text:'Auf dem Tisch liegt ein Brief von Sven und Simon.',spot:'letter'};
   if(state.nuts[0]==='closed')return {text:'Die erste Haselnuss schimmert im Kerzenschein.',spot:'nut1'};
   if(!state.flags.includes('studyOpen'))return {text:'Der Arbeitszimmerschlüssel liegt in eurer Tasche. Nehmt ihn heraus.',tool:'bag'};
   if(state.nuts[1]==='available')return {text:'Die zweite Haselnuss ist erwacht.',spot:'nut2'};

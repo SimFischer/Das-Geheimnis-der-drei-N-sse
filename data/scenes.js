@@ -10,7 +10,7 @@ export const SCENES={
  spot('workbench','Am Tisch arbeiten',29,49,47,30),spot('patternBook','Das Musterbuch',76,59,15,12,'workbench'),spot('workshopChest','Die Schatulle',82,9,13,12)]},
  exterior:{title:'Ein Licht im Schnee',background:'assets/scenes/herrenhaus.webp',spots:[spot('entrance','Eintreten',35,50,14,24)]},
  hall:{title:'Die Weihnachtshalle',background:'assets/scenes/weihnachtshalle.webp',links:[['Arbeitszimmer','studyDoor']],spots:[
- placed('letter','Simons Brief',ROOM_PROPS.hall.letter),
+ placed('letter','Ein Brief von Sven und Simon',ROOM_PROPS.hall.letter),
  placed('nut1','Erste Haselnuss',ROOM_PROPS.hall.nut1),placed('nut2','Zweite Haselnuss',ROOM_PROPS.hall.nut2),placed('nut3','Dritte Haselnuss',ROOM_PROPS.hall.nut3),
  spot('chest','Weihnachtskiste',65,48,22,20,'chest','chest')]},
  study:{title:'Das Geheimnis des Schatzmeisters',background:'assets/scenes/schatzmeister.webp',spots:[

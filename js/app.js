@@ -61,8 +61,8 @@ function useOn(target){
  return r.ok;
 }
 function letter(){
- openDialog('Ein Brief von Simon',root=>{
-  root.classList.add('letter-paper');paragraph(root,LETTER);
+ openDialog('Ein Brief von Sven und Simon',root=>{
+  root.classList.add('letter-paper');LETTER.split('\n\n').forEach(t=>paragraph(root,t));
   button('Brief gelesen',()=>{dispatch({type:'letter'});closeDialog();render();},root,'primary');
   return ()=>root.classList.remove('letter-paper');
  });
@@ -161,7 +161,7 @@ function inventory(){
 function journal(){
  openDialog('Euer Notizbuch',root=>{
   if(!state.clues.length&&!state.journal.length)paragraph(root,'Diese Seiten warten auf eure Entdeckungen.');
-  for(const id of state.clues){const article=document.createElement('article');article.innerHTML='<h3>'+esc(CLUES[id][0])+'</h3>';paragraph(article,CLUES[id][1]);root.append(article);}
+  for(const id of state.clues){const article=document.createElement('article');article.innerHTML='<h3>'+esc(CLUES[id][0])+'</h3>';CLUES[id][1].split('\n\n').forEach(t=>paragraph(article,t));root.append(article);}
   if(state.solved.includes('cipher')&&photoHint){const h=document.createElement('h3');h.textContent='Persönlicher Fotohinweis';root.append(h);paragraph(root,photoHint);}
   if(state.journal.length){const h=document.createElement('h3');h.textContent='Wägungsprotokoll';root.append(h);}
   for(const r of state.journal)paragraph(root,'Versuch '+r.attempt+': '+r.left.join(', ')+' gegen '+r.right.join(', ')+' – '+relation(r.result)+'.');
