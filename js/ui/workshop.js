@@ -1,5 +1,5 @@
-import {TASKS,INKS,MOTIFS,PUNCHES,TEXTS,WREATH,WREATH_GOAL,WREATH_DONE,WREATH_STAMPS,STENCILS,MAX_STENCILS} from '../../data/workshop.js';
-import {cardRequirements,wreathMatch,layersCorrect,dimensions} from '../mechanics/paper-rules.js';
+import {TASKS,INKS,MOTIFS,PUNCHES,TEXTS,WREATH,WREATH_GOAL,WREATH_DONE,WREATH_STAMPS,STENCILS,MAX_STENCILS,CARD_INVITATION} from '../../data/workshop.js';
+import {wreathMatch,layersCorrect,dimensions} from '../mechanics/paper-rules.js';
 import {documentArt,svgPaper,motifArt,maskPath,keyTarget,paperColor} from './paper-art.js';
 import {button,esc} from './dom.js';
 import {materialArt,assetOr} from './materials.js';
@@ -110,14 +110,11 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
   }else if(task==='layers'){
    lp.innerHTML=keyTarget();make('p','book-title',rp,'Dieses Zeichen soll im Gold erscheinen.');make('p','book-small',rp,'Nur drei der sechs Schablonen gehören zusammen.');
   }else{
-   const c=cardRequirements(h.present.elements);make('p','book-title',lp,'Eure Karte');
-   const list=make('ul','book-checks',lp);for(const [ok,text] of [[c.motifs>=3,Math.min(c.motifs,3)+'/3 Stempelmotive'],[c.colors>=2,Math.min(c.colors,2)+'/2 Kissenfarben'],[c.punch,'1 Papiermotiv']])make('li',ok?'met':'',list,(ok?'✓ ':'○ ')+text);
-   make('p','book-small',rp,'Alles Weitere entscheidet ihr gemeinsam. Nur Abdrücke ganz auf der Karte zählen.');
+   make('p','book-title',lp,'Eure Karte');make('p','book-small',lp,CARD_INVITATION[0]);make('p','book-small',rp,CARD_INVITATION[1]);
   }
   const note=make('div','book-note',right);
   if(done&&task!=='card')button('Nächste Seite →',()=>{tool=null;looseInk=null;selected=null;action('w.task',{task:task==='wreath'?'layers':'card'});},note,'primary');
-  if(task==='card'&&!done){const c=cardRequirements(h.present.elements),ok=c.motifs>=3&&c.colors>=2&&c.punch;
-   const b=button('Karte gemeinsam vollenden',()=>{const r=dispatch({type:'w.check',task});if(!r.ok)return say(r.message);services.tone(660);onReward(true);},note,'primary');b.disabled=!ok;}
+  if(task==='card'&&!done)button('Karte gemeinsam vollenden',()=>{const r=dispatch({type:'w.check',task});if(!r.ok)return say(r.message);services.tone(660);onReward(true);},note,'primary');
   if(ws().reward!=='locked')button(ws().reward==='collected'?'Papierschlüssel ansehen':'Schatulle öffnen',()=>onReward(false),note,'primary');
  }
  function drawPaper(left,center,right,d,done,task,rs){

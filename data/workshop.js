@@ -36,13 +36,15 @@ export const INTRO='Willkommen in meiner Papierwerkstatt! Ein wenig Farbe, ein p
 export const TASKS={
  wreath:['Die Kunst des Stempelns','Stempelt einen Weihnachtskranz wie im Musterbuch: vier grüne Tannenzweige, vier rote Beerengruppen und einen goldenen Stern. Wie ihr sie anordnet, bleibt euch überlassen.'],
  layers:['Das Geheimnis der Papierlagen','Sechs ausgestanzte Schablonen liegen bereit, doch nur drei verbergen gemeinsam ein Zeichen. Dreht und legt sie auf die Goldfolie, bis das Motiv aus dem Musterbuch durch die Löcher leuchtet.'],
- card:['Eure Weihnachtskarte','Nun seid ihr selbst die Künstler. Gestaltet gemeinsam eine Weihnachtskarte, die euch beiden gefällt. Verwendet mindestens drei verschiedene Stempelmotive, zwei Stempelfarben und ein ausgestanztes Papiermotiv. Alles Weitere entscheidet ihr selbst.']
+ card:['Eure Weihnachtskarte','Jetzt gehört der Basteltisch ganz euch. Gestaltet eine Weihnachtskarte, die euch gefällt. Ob schlicht oder prachtvoll, klassisch oder verspielt – eurer Fantasie sind keine Grenzen gesetzt.']
 };
 export const WORKSHOP_HINTS={
  wreath:['Nehmt einen Holzstempel aus der Kiste, tupft ihn auf ein Stempelkissen und tippt dann auf das Papier.','Ihr braucht vier grüne Tannenzweige, vier rote Beerengruppen und einen goldenen Stern. Wo sie liegen, ist ganz euch überlassen.','Zweigstempel + grünes Kissen: viermal aufs Papier tippen. Beerenstempel + rotes Kissen: viermal. Sternstempel + goldenes Kissen: einmal.'],
  layers:['Gold leuchtet nur dort, wo alle aufgelegten Schablonen ein Loch haben. Jede passende Schablone ist also an allen Stellen des Schlüssels offen.','Prüft jede Schablone einzeln in allen vier Drehungen: Welche lassen den ganzen Schlüssel frei? Zwei passende ergeben schon fast das Zeichen, die dritte verdeckt die letzte überzählige Stelle.','Bordeaux einmal, Tannengrün zweimal und Pflaume dreimal im Uhrzeigersinn drehen und alle drei auflegen.'],
- card:['Wählt frei mindestens drei verschiedene Stempelmotive.','Nutzt mindestens zwei Stempelkissen und legt ein ausgestanztes Papiermotiv auf die Karte.','Das Musterbuch zeigt genau, was noch fehlt. Simon kann bei Bedarf freigeben.'],
+ card:['Hier gibt es nichts richtig oder falsch zu machen. Gestaltet, was euch gefällt.','Stempel, Kissenfarben, Papiermotive, Schriftzüge und Schleifen stehen euch frei zur Verfügung.','Wenn ihr zufrieden seid, tippt auf »Karte gemeinsam vollenden« – auch eine schlichte oder leere Karte ist willkommen.'],
  village:['Die Papierwerkstatt ist schon geöffnet.','Tippt einen Weg oder einen Eingang an. Eure Figur findet den Weg.','Über die direkte Ortsauswahl erreicht ihr die Werkstatt auch ohne Gehen.']
 };
 export const blankDocument=task=>task==='layers'?{placed:[],rot:[0,0,0,0,0,0]}:{elements:[],paper:'cream',nextId:1};
 export const freshWorkshop=()=>({task:'wreath',done:[],reward:'locked',documents:Object.fromEntries(Object.keys(TASKS).map(id=>[id,{present:blankDocument(id),past:[],future:[]}]))});
+// Invitation for the free card page, split across the two pages of the pattern book.
+export const CARD_INVITATION=['Jetzt gehört der Basteltisch ganz euch. Gestaltet eine Weihnachtskarte, die euch gefällt.','Ob schlicht oder prachtvoll, klassisch oder verspielt – eurer Fantasie sind keine Grenzen gesetzt.'];

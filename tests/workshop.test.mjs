@@ -4,7 +4,7 @@ import {fresh,transition,VERSION} from '../js/core/state.js';
 import {valid,createPersistence,KEY} from '../js/core/save.js';
 import {CONTENT_VERSION} from '../data/game.js';
 import {WREATH,blankDocument,STENCILS,STENCIL_SOLUTION} from '../data/workshop.js';
-import {wreathMatch,layersCorrect,overlap,cardRequirements,cardCorrect} from '../js/mechanics/paper-rules.js';
+import {wreathMatch,layersCorrect,overlap} from '../js/mechanics/paper-rules.js';
 import {VILLAGE,DESTINATIONS} from '../data/village.js';
 import {route,free,lineFree} from '../js/core/navigation.js';
 import {maskPath} from '../js/ui/paper-art.js';
@@ -42,19 +42,16 @@ test('six stencils: exactly one selection and orientation leaves the key, two co
  assert.equal(new Set(STENCILS.map(s=>s.mask.join(''))).size,6);
  assert.ok(maskPath(['10000','00000','00000','00000','00000']).includes('M0 0h20v20h-20Z'));
 });
-test('free card checks present, inside elements; ribbons, paper and punch colors do not count as ink',()=>{
- const d=card();assert.ok(cardCorrect(d.elements));
- assert.equal(cardCorrect(d.elements.filter(e=>e.id!==4)),false);
- const oneColor=structuredClone(d.elements);oneColor.filter(e=>e.kind==='stamp').forEach(e=>e.color='green');oneColor.push({...d.elements[0],id:7,kind:'ribbon',motif:'bow',color:'red'});assert.equal(cardRequirements(oneColor).colors,1);assert.equal(cardCorrect(oneColor),false);
- const outside=structuredClone(d.elements);outside[0].x=0;assert.equal(cardRequirements(outside).motifs,2);assert.equal(cardCorrect(outside),false);
- const overlap=structuredClone(d.elements);overlap.forEach(e=>{e.x=50;e.y=50;});assert.ok(cardCorrect(overlap));
+test('free card has no requirements: an empty card can be completed and stays valid',()=>{
+ let s=act(fresh(),{type:'hostChapter2',id:'fairytale'});s=act(s,{type:'nut3'});for(const task of ['wreath','layers'])s=act(s,{type:'w.host',task});
+ s=act(s,{type:'w.check',task:'card'});assert.equal(s.workshop.reward,'ready');assert.equal(s.workshop.documents.card.present.elements.length,0);assert.ok(valid(s));
 });
 test('ordinary workshop workflow, isolated reset/undo/redo, save at every stage, idempotent key',()=>{
  let s=begin();s=edit(s,'wreath',wreath());s=act(s,{type:'w.undo'});assert.equal(s.workshop.documents.wreath.present.elements.length,0);s=act(s,{type:'w.redo'});assert.equal(s.workshop.documents.wreath.present.elements.length,9);
  s=act(s,{type:'w.check'});s=edit(s,'layers',STENCIL_SOLUTION);
  let stored='';const p=createPersistence(()=>({setItem:(k,v)=>stored=v,getItem:()=>stored}));p.save(s);assert.deepEqual(p.load().state,s);
  s=act(s,{type:'w.reset'});assert.deepEqual(s.workshop.documents.layers.present.placed,[]);assert.equal(s.workshop.documents.wreath.present.elements.length,9);s=act(s,{type:'w.undo'});s=act(s,{type:'w.check'});
- s=edit(s,'card',card());p.save(s);s=p.load().state;assert.ok(cardCorrect(s.workshop.documents.card.present.elements));s=act(s,{type:'w.check'});assert.equal(s.flags.includes('churchOpen'),false);
+ s=edit(s,'card',card());p.save(s);s=p.load().state;s=act(s,{type:'w.check'});assert.equal(s.flags.includes('churchOpen'),false);
  p.save(s);s=p.load().state;s=act(s,{type:'w.collect'});s=act(s,{type:'w.collect'});assert.equal(s.inventory.filter(x=>x==='paperKey').length,1);assert.deepEqual(s.seals.earned,['seal1','seal2']);assert.ok(s.flags.includes('churchOpen'));
  s=act(s,{type:'scene',id:'village'});p.save(s);assert.deepEqual(p.load().state,s);
 });

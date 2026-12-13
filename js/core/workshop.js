@@ -1,5 +1,5 @@
 import {freshWorkshop,blankDocument,TASKS,WREATH,STENCIL_SOLUTION} from '../../data/workshop.js';
-import {cardCorrect,layersCorrect,wreathMatch,validDocument} from '../mechanics/paper-rules.js';
+import {layersCorrect,wreathMatch,validDocument} from '../mechanics/paper-rules.js';
 import {free} from './navigation.js';
 import {VILLAGE} from '../../data/village.js';
 const add=(a,x)=>{if(!a.includes(x))a.push(x);};
@@ -38,7 +38,6 @@ export function workshopAction(s,a){
   const d=h.present,m=task==='wreath'?wreathMatch(d.elements):null;
   if(task==='wreath'&&!m.ok)return fail('Dem Kranz fehlen noch: '+m.parts.filter(p=>p.have<p.count).map(p=>(p.count-p.have)+' '+p.label).join(', ')+'.');
   if(task==='layers'&&!layersCorrect(d))return fail('Die gemeinsamen Aussparungen zeigen noch nicht den Schlüssel aus dem Musterbuch.');
-  if(task==='card'&&!cardCorrect(d.elements))return fail('Die Karte braucht drei verschiedene Stempelmotive, zwei Stempelfarben und ein Stanzmotiv innerhalb der Karte.');
   add(w.done,task);h.past=[];h.future=[];
   if(task==='card')w.reward='ready';else w.task=order[idx+1];break;
  }
@@ -47,9 +46,6 @@ export function workshopAction(s,a){
   // supplies a valid document; ordinary checks never silently solve a puzzle.
   if(task==='wreath')h.present={elements:structuredClone(WREATH),paper:'cream',nextId:10};
   if(task==='layers')h.present=structuredClone(STENCIL_SOLUTION);
-  if(task==='card'&&!cardCorrect(h.present.elements))h.present={paper:'cream',nextId:5,elements:[
-   ...['tree','heart','gift'].map((motif,i)=>({id:i+1,kind:'stamp',motif,color:i===1?'red':'green',x:25+i*25,y:35,rotation:0,size:1})),
-   {id:4,kind:'punch',motif:'star',color:'gold',x:50,y:70,rotation:0,size:1}]};
   return workshopAction(s,{type:'w.check',task});
  default:return fail('Unbekanntes Werkzeug.');
  }
@@ -65,6 +61,5 @@ export function validWorkshop(s){
  for(const task of order){const h=w.documents?.[task];if(!h||!validDocument(h.present,task)||![h.past,h.future].every(a=>Array.isArray(a)&&a.length<=25&&a.every(d=>validDocument(d,task))))return false;}
  if(w.done.includes('wreath')&&!wreathMatch(w.documents.wreath.present.elements).ok)return false;
  if(w.done.includes('layers')&&!layersCorrect(w.documents.layers.present))return false;
- if(w.done.includes('card')&&!cardCorrect(w.documents.card.present.elements))return false;
  return (w.reward!=='locked')===w.done.includes('card')&&(w.reward==='collected')===s.flags.includes('churchOpen')&&(w.reward==='collected')===s.inventory.includes('paperKey');
 }

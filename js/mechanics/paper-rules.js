@@ -13,8 +13,6 @@ export function wreathMatch(elements){
 }
 export function dimensions(e){return e.kind==='text'?[64,12]:e.kind==='ribbon'?[36,16]:e.motif==='branch'?[32,15]:e.motif==='berries'?[10,10]:[20,20];}
 export function inside(e){const [w,h]=dimensions(e).map(n=>n*e.size/2),r=e.rotation*Math.PI/180,dx=Math.abs(w*Math.cos(r))+Math.abs(h*Math.sin(r)),dy=Math.abs(w*Math.sin(r))+Math.abs(h*Math.cos(r));return e.x-dx>=0&&e.x+dx<=100&&e.y-dy>=0&&e.y+dy<=100;}
-export function cardRequirements(elements){const present=elements.filter(inside),stamps=present.filter(e=>e.kind==='stamp');return {motifs:new Set(stamps.map(e=>e.motif)).size,colors:new Set(stamps.map(e=>e.color)).size,punch:present.some(e=>e.kind==='punch')};}
-export const cardCorrect=e=>{const c=cardRequirements(e);return c.motifs>=3&&c.colors>=2&&c.punch;};
 export function validDocument(d,task){
  if(!d||typeof d!=='object')return false;
  if(task==='layers')return Array.isArray(d.placed)&&d.placed.length<=MAX_STENCILS&&new Set(d.placed).size===d.placed.length&&d.placed.every(i=>Number.isInteger(i)&&i>=0&&i<STENCILS.length)&&Array.isArray(d.rot)&&d.rot.length===STENCILS.length&&d.rot.every(r=>[0,1,2,3].includes(r));
