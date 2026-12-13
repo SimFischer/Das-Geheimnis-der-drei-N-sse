@@ -26,7 +26,7 @@ export function notify(msg){
 export function symbol(id){
  const paths={
  key:'<circle cx="18" cy="21" r="9"/><path d="M25 28L46 49M36 39l7-7M41 44l7-7"/>',
- star:'<path d="M32 6l6 15 15-6-6 15 13 6-16 5 4 16-16-9-13 9 2-17-16-6 16-6-5-16 15 9Z"/>',
+ star:'<polygon points="32,6 37,20 50,14 44,27 58,32 44,37 50,50 37,44 32,58 27,44 14,50 20,37 6,32 20,27 14,14 27,20"/>',
  compass:'<path d="M15 54L32 10l17 44M22 37h20M32 8v14"/><circle cx="32" cy="13" r="4"/>',
  square:'<path d="M13 10v43h40V41H25V10Z"/>',
  seal:'<circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="19"/><path d="M32 17l4 10 11 1-8 7 3 12-10-6-10 6 3-12-8-7 11-1Z"/>'

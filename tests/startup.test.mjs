@@ -24,4 +24,7 @@ test('publication audit detects untracked modules and case mismatches even if a 
  assert.ok(checkPublishedFiles(files.map(f=>f.replace('paper-rules.js','Paper-Rules.js')),{read}).errors.some(e=>e.includes('paper-rules.js')));
  assert.ok(checkPublishedFiles(files.filter(f=>f!=='assets/a.png'),{read}).errors.some(e=>e.includes('assets/a.png')));
  assert.deepEqual(imports("import './a.js';\nimport {x} from '../b.js';\nexport {y} from './c.js';\nimport('./d.js')"),['./a.js','../b.js','./c.js','./d.js']);
+ source['index.html']+='<link href="./css/story.css">';source['css/story.css']="@font-face{src:url('../assets/font.woff2')}";
+ assert.ok(checkPublishedFiles([...files,'css/story.css'],{read}).errors.some(e=>e.includes('assets/font.woff2')));
+ assert.deepEqual(checkPublishedFiles([...files,'css/story.css','assets/font.woff2'],{read}).errors,[]);
 });

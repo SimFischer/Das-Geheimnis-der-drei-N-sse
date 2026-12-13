@@ -8,9 +8,9 @@ export const SCENES={
  spot('workbench','Am Tisch arbeiten',29,49,47,30),spot('patternBook','Das Musterbuch',76,59,15,12,'workbench'),spot('workshopChest','Die Schatulle',82,9,13,12)]},
  exterior:{title:'Ein Licht im Schnee',background:'assets/scenes/herrenhaus.webp',spots:[spot('entrance','Eintreten',35,50,14,24)]},
  hall:{title:'Die Weihnachtshalle',background:'assets/scenes/weihnachtshalle.webp',links:[['Arbeitszimmer','studyDoor']],spots:[
- spot('letter','Simons Brief',24,64,12,10,'letter','letter'),
- spot('nut1','Erste Haselnuss',39,64,7,9,'nut1','nut'),spot('nut2','Zweite Haselnuss',49,64,7,9,'nut2','nut'),spot('nut3','Dritte Haselnuss',59,64,7,9,'nut3','nut'),
- spot('chest','Weihnachtskiste',67,57,24,16,'chest','chest')]},
+ spot('letter','Simons Brief',23,59,16,11,'letter','letter'),
+ spot('nut1','Erste Haselnuss',40,61,6,8,'nut1','nut'),spot('nut2','Zweite Haselnuss',48,60,6,8,'nut2','nut'),spot('nut3','Dritte Haselnuss',56,59,6,8,'nut3','nut'),
+ spot('chest','Weihnachtskiste',65,48,22,20,'chest','chest')]},
  study:{title:'Das Geheimnis des Schatzmeisters',background:'assets/scenes/schatzmeister.webp',spots:[
  spot('alphabet','Gerahmtes Alphabet',65,16,15,19,'alphabet','alphabet'),spot('balance','Münzen & Waage',46,33,9,11),
  spot('drawer','Stern-Schublade',45,78,21,10),spot('safe','Tresor',74,35,16,22,'safe','safe'),spot('photo','Die Fotospur',33,35,12,9)]},
@@ -20,7 +20,7 @@ export const SCENES={
  clearing:{title:'Die Meisterschützin',background:'assets/scenes/waldlichtung.webp',links:[['Zur Kleiderkammer','wardrobe'],['Zum Maskenball','ballroom']],spots:[spot('aim','Zielscheiben',38,35,24,35,'aim','target')]},
  ballroom:{title:'Das Geheimnis des Maskenballs',background:'assets/scenes/ballsaal.webp',links:[['Zur Waldlichtung','clearing']],spots:[
  ...GUESTS.map((g,i)=>spot('guest-'+g.id,g.name+' · '+g.mask,8+i*14,i%2?44:39,14,45,'guest-'+g.id,'guest')),
- spot('wardrobeBook','Garderobenbuch',2,69,9,9,'wardrobeBook','book'),spot('terraceLetter','Terrassenbrief',49,47,7,7,'terraceLetter','letter'),
- spot('case','Vermutung vortragen',88,65,10,9,'case','letter'),spot('fairytale','Märchentruhe',81,79,16,14,'fairytale','chest')]}
+ spot('wardrobeBook','Garderobenbuch',5,34.5,10,8,'wardrobeBook','book'),spot('terraceLetter','Terrassenbrief',49,47,7,7,'terraceLetter','letter'),
+ spot('case','Vermutung vortragen',39,88,29,8),spot('fairytale','Märchentruhe',79,75,18,16,'fairytale','chest')]}
 };
 

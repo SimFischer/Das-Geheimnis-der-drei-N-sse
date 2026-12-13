@@ -16,7 +16,7 @@ export function mountVillage({root,getState,dispatch,onDestination}){
  const clear=()=>{points=[];destination=null;trail.setAttribute('d','');persist();};
  const walk=(target,id=null)=>{points=route(position,target);destination=points.length?id:null;trail.setAttribute('d',points.length?'M'+position.x+','+position.y+'L'+points.map(p=>p.x+','+p.y).join(' '):'');};
  bindSurface(svg,{width:M.w,height:M.h,signal:c.signal,onTap:p=>{const d=DESTINATIONS.find(d=>Math.hypot(d.entrance.x-p.x,d.entrance.y-p.y)<75);walk(d?.entrance||p,d?.id);}});
- const shortcuts=document.createElement('details');shortcuts.className='village-shortcuts';shortcuts.innerHTML='<summary>Direkte Ortsauswahl</summary>';root.append(shortcuts);
+ const shortcuts=document.createElement('details');shortcuts.className='village-shortcuts';shortcuts.innerHTML='<summary>Ortsauswahl</summary>';root.querySelector('.scene-nav').prepend(shortcuts);
  for(const d of DESTINATIONS)button(d.label,()=>{clear();position={...d.entrance};draw();persist();onDestination(d.id);},shortcuts);
  const instruction=root.querySelector('.scene-instruction');instruction.textContent='Tippt einen Weg oder einen goldenen Eingang an. Alternativ: direkte Ortsauswahl.';
  function tick(time){

@@ -184,3 +184,35 @@ Die Hörprüfung und realen iPad-Safari-Tests aus Phase 3B bleiben separat offen
 - Auf der öffentlichen Adresse Modulabruf paper-rules.js vorübergehend nur in der Testtab blockiert: verständliche Startfehleranzeige mit technischem Detailbereich und Wiederholen-Knopf erschien. Anschließend Blockierung und Test-Cacheeinstellung vollständig aufgehoben.
 - „Erneut versuchen“ stellte die gespeicherte Halle mit erstem Schlüssel wieder her. Schlüssel angewendet, Arbeitszimmer/Waage geöffnet sowie Notizbuch, Laterne und Einstellungen bedient. Nach Reload blieb das Arbeitszimmer erhalten, data-startup=ready, keine Netzwerk-/JavaScript-Fehler im normalen Prüflauf.
 - Es wurden weder öffentliche Spielstände gelöscht noch Speicher-/Rätselmechaniken für die Reparatur verändert. Der im Testbrowser normal erspielte Fortschritt blieb auch über die simulierte Startstörung erhalten.
+
+
+## Phase 3B+ · 13.12.2026
+
+**47/47 automatisierte Tests bestanden.** Alle 44 bisherigen Tests unverändert in ihrer fachlichen Aussage erhalten; zusätzlich Aufhängungsgeometrie, vollständige PNG-Maße/Alpha/Manifest, Münzpositionen, achtzackiges Sternpolygon, räumliche Routen mit Sperren und Prologhinweise geprüft. Der bestehende normale Zustandsdurchlauf reicht weiterhin ohne Gastgeberfreigaben vom Prolog bis zur Kooperationsfreigabe. Schema 4 / Inhaltskennung phase3b-1 und sämtliche Lösungen/Freischaltbedingungen bleiben unverändert. Publikationsprüfung prüft jetzt auch lokale CSS-Bilder und Schriftpfade.
+
+### Tatsächliche Browserprüfung bei 1024×768
+
+- Frischer lokaler Start: Herrenhaus → Tür → Brief → erste Nuss → Tasche → Schlüssel auswählen → beschrifteter Arbeitszimmerweg. Keine mündliche Anleitung erforderlich. Tasche und Weg zeigen situationsbezogene Hinweise; Bildfläche und primäre Werkzeuge bleiben frei bedienbar.
+- Kapitel I über die Oberfläche gelöst: Münzen bewegen, tatsächliche Wägung, Sternmünze, Inventaranwendung an Schublade, Texteingabe/Prüfung der Botschaft, Fotospur, vier Walzen und illustrierte Tresoröffnung. Bei Prüfung der Layer eine zunächst vom Korpus verdeckte Siegelgrafik korrigiert: Siegel liegt jetzt zwischen Korpus und Tür.
+- Kapitel II über die Oberfläche gelöst: alle drei Verwandlungen, Zielscheiben mit angehaltener Bewegung als vorhandene Alternative, alle sechs Gäste und zwölf Aussagen, beide Fundstücke, Eule mit tatsächlich passenden Zeugen C/Garderobe und B/Terrasse, drei Kreativitätsvorgaben, vierstelliger Code, Märchentruhe/Siegel II und dritte Nuss. Sämtliche anderen Kandidaten/Belegkombinationen bleiben zusätzlich automatisiert geprüft.
+- Werkstatt: drei Seiten und große Werkzeuge visuell geprüft. Kranz für diesen Grafikdurchlauf über den Gastgeber-Kontrollpunkt freigegeben (die vollständige Kranzarbeit wird im normalen Zustandstest geprüft). Papierlagen A/B mit 90°-Drehung normal gelöst; freie Karte mit drei Motiven, drei Farben und Stanzmotiv über die Bedienoberfläche erstellt und abgeschlossen. Belohnung aufgenommen, Kirche geöffnet. Kein vollständiger manueller Kranzdurchlauf behauptet.
+- Kirche: fünf Zuordnungen normal abgegeben; sämtliche fünf Memory-Paare durch Aufdecken/Zurücklegen gefunden; Orgel 52947 und alle drei Glockenfolgen normal eingegeben. Der sichtbare Stummmodus bleibt vollständig lösbar.
+- Sequencer: Referenz gestartet/gestoppt, Bass-Schritt 5 gesetzt, Reload, Matrix wieder geöffnet und aktiven Kontakt bestätigt; restliche vier veränderlichen Zielkontakte ergänzt, Erfolg und Modellzug/Kooperationsfreigabe gesehen. Keine Kooperationsmodule, kein Siegel III, kein Finale implementiert.
+- Vorhandene Originalbilder, Audio und paralleler Waagen-Upload unverändert erhalten. Ankleidefigur plus neun Kostüm-Layer mit gemeinsamen Canvasmaßen geprüft, vollständige Jagd-/Ball-/Hochzeitsmontagen gesichtet und Hochzeitsvorschau im Browser bestätigt.
+- Primäre Welt-Hotspots mindestens 48×48 CSS px; Münztaster 52×52. DOM-Messung an Waage und Sequencer: kein Taster unter 48×48. Paper-Werkzeuge ebenfalls auf mindestens 48 px angehoben; scrollbare Werkzeugspalte beibehalten.
+- Keine JavaScript-Fehler im normalen lokalen Prüflauf. Szenen und wichtige Stationen als echte JPEG-Screenshots bei 1024×768 in lokalem, nicht veröffentlichtem test-results/ gesichert (exterior, hall, study, castle, wardrobe, clearing, ballroom, village, workshop, church, machine und Dialoge).
+
+### Verbindliche Waagenabnahme
+
+- Alle sechs PNGs aus Commit 10874cb mit Vertragsmaßen und RGBA geprüft. Keine alte schematische Waage mehr im Renderer. Schalen unabhängig verschoben, nicht mitgedreht; gemeinsamer Drehpunkt P=(800,260), Arm 520, Ringanker H=(240,24).
+- Tatsächliche Screenshots: 3bplus-scale-neutral.jpg (0° mit Münzen), 3bplus-scale-left-heavy.jpg (−7°, Münze 1 links / 8 rechts), 3bplus-scale-right-heavy.jpg (+7°, 8 links / 1 rechts). Numerische Browsermessung: Balkenmatrizen cos7°=0.992546 und sin7°=±0.121869; beide Schalen ausschließlich Translation, Rotationsanteile exakt 0.
+- Schalenränder waagerecht, Ketten an den bewegten Balkenenden verbunden; Münzen mittig/perspektivisch flach hinter den vorderen Lippen und mit Kontaktschatten. Unveränderte Arbeitszimmerillustration als vergrößerte Unterlage.
+- Beide Ergebnisrichtungen, zwei gültige Wägungen, deaktivierte dritte Wägung, protokollierter Teilneustart und Sternmünzen-Belohnung geprüft. Acht äußere und acht innere Polygonpunkte; kein fester Stern im Rastermotiv. Nach Entleeren sanfte Rückkehr, schnelle neue Eingaben/Schließen können keine verspätete Zustandsänderung auslösen.
+
+### Grenzen / noch abzunehmen
+
+Reales iPad/Safari mit Finger-Drag, Pointer-Abbruch, Browserleisten und Audio-Unterbrechungen bleibt offen. Der Browserdurchlauf ersetzt keinen physischen Safari-Test. Gemeinsame Pointer-/Touch-Logik und Abbruchfälle sind automatisiert geprüft, Tap-Alternativen wurden im Browser benutzt. Hörabnahme der zehn Originalaufnahmen bleibt offen. Fehlende Werkstattmaterialien werden nicht als vorhanden ausgegeben; Adapter laden ausschließlich freigegebene Manifestdateien. Persönlicher Spieltest und ausdrückliche Abnahme von 3B+ stehen aus; erst danach darf 3C beginnen.
+
+Öffentliche Prüfung des neuen Stands wird nach dem Deployment unten protokolliert.
+
+Nachlieferung 103ada0: alle fünf Musikmaterialien mit exakten Vertragsmaßen geprüft und eingebunden. Neue Browserbilder der Papierseiten, Glocken und vollständigen 2:1-Sequencerfront erstellt; alle 32 Schalter weiterhin mindestens 48×48. Orgel-Symbolleiste zusätzlich in einer isolierten Ansicht des tatsächlichen Orgel-/Schlossmoduls bei 1024×768 geprüft (test-results/organ-preview.html, ohne Speicherzugriff und nicht veröffentlicht): fünf Symbole mittig in den fünf Vertiefungen. Klöppel hinter dem Glockenkörper, dynamische Zeichen davor.

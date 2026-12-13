@@ -5,6 +5,7 @@ import {mount as mountLock} from '../mechanics/lock.js';
 import {musicSymbol,bellArt} from './music-art.js';
 import {button,notify,openDialog} from './dom.js';
 import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
+import {decorateMaterials} from './materials.js';
 export function createMusicChapter({getState,dispatch,scene,render,mechanic,services,setContext,paragraph}){
  function carols(){setContext('carols');mechanic('Die vertrauten Weihnachtsweisen',mountCarols,{onDone:reveal=>{
   render();if(!reveal)return memory();
@@ -23,7 +24,7 @@ export function createMusicChapter({getState,dispatch,scene,render,mechanic,serv
   mechanic('Das Geheimnis der Orgel',mountLock,{definition:ORGAN_LOCK,getValues:()=>getState().music.organ,onChange:(index,delta)=>dispatch({type:'music.organWheel',index,delta}),onTry:()=>{if(dispatch({type:'music.organCheck'}).ok){render();bells();}}});
   const body=document.querySelector('#dialog-body'),strip=document.createElement('div');strip.className='organ-strip';
   for(const id of ORGAN_SYMBOLS){const song=CAROLS.find(s=>s.symbol===id),part=document.createElement('span');part.innerHTML=musicSymbol(id);part.append(document.createTextNode(song.symbolLabel));strip.append(part);}
-  body.prepend(strip);paragraph(body,'Die geschnitzte Leiste zeigt die Reihenfolge. Eure gefundenen Symbol-Ziffern-Paare stehen im Notizbuch.');
+  body.prepend(strip);decorateMaterials(body);paragraph(body,'Die geschnitzte Leiste zeigt die Reihenfolge. Eure gefundenen Symbol-Ziffern-Paare stehen im Notizbuch.');
   button('Gefundene Ziffern ansehen',()=>openDialog('Die Notenblatt-Ziffern',root=>{pairs(root);button('Zurück zum Turmschloss',organ,root);}),body);
  }
  function bells(){

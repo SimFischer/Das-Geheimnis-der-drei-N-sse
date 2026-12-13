@@ -2,6 +2,7 @@ import {INTRO,TASKS} from '../../data/workshop.js';
 import {mountWorkshop,mountPaperReward} from './workshop.js';
 import {svgPaper} from './paper-art.js';
 import {button,notify,openDialog} from './dom.js';
+import {assetOr} from './materials.js';
 export function createChapter3({getState,dispatch,scene,render,mechanic,services,setContext,paragraph}){
  function work(){mechanic('Das Musterbuch',mountWorkshop,{onReward:reward,setContext});}
  function reward(animate=false){mechanic('Ein Schlüssel aus Papier und Weihnachtszauber',mountPaperReward,{animate,onCollected:()=>scene('village')});}
@@ -17,7 +18,7 @@ export function createChapter3({getState,dispatch,scene,render,mechanic,services
     setContext('village');if(!dispatch({type:'nut3'}).ok)return true;
     openDialog('Die dritte Haselnuss',root=>{
      const nut=document.createElement('div');nut.className='third-nut';nut.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12C-6 15 13 90 50 95Z" fill="#8b5930" stroke="#d9ac63" stroke-width="2"/><path d="M50 12C106 15 87 90 50 95Z" fill="#a77743" stroke="#d9ac63" stroke-width="2"/></svg>';root.append(nut);const c=new AbortController();
-     services.animate(nut,[{transform:'scale(.9) rotate(-8deg)'},{transform:'scale(1.1) rotate(8deg)'},{transform:'scale(1)'}],{duration:900,signal:c.signal});nut.classList.add('split');
+     services.animate(nut,[{transform:'scale(.9) rotate(-8deg)'},{transform:'scale(1.1) rotate(8deg)'},{transform:'scale(1)'}],{duration:900,signal:c.signal});nut.classList.add('split');nut.innerHTML=assetOr('assets/objects/haselnuss-offen.png',nut.innerHTML);
      paragraph(root,'Die Nuss öffnet sich. Hinter dem Herrenhaus liegt ein verschneites Dorf. In einer Werkstatt brennt noch Licht.');button('Zum Winterdorf',()=>scene('village'),root,'primary');return ()=>{c.abort();render();};
     });return true;
    }

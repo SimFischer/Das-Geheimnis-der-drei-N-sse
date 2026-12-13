@@ -8,6 +8,7 @@ import {mount as lock} from '../mechanics/lock.js';
 import {button,openDialog,notify,symbol} from './dom.js';
 import {figureArt,objectArt} from './objects.js';
 import {guestPath} from '../core/scenes.js';
+import {materialArt,assetOr} from './materials.js';
 export function createChapter2(api){
  const {getState,dispatch,scene,render,mechanic,services,setContext,paragraph}=api;
  function reward(title,text,art,next){
@@ -29,7 +30,7 @@ export function createChapter2(api){
  function shooting(){
   setContext('aim');mechanic('Die Meisterschützin',aim,{onDone:()=>{
    if(getState().scene!=='clearing')return;
-   reward('Eine Einladung zum Maskenball','Einladung zum königlichen Maskenball – heute Abend im großen Saal.',objectArt('letter'),()=>scene('ballroom'));
+   reward('Eine Einladung zum Maskenball','Einladung zum königlichen Maskenball – heute Abend im großen Saal.',assetOr('assets/objects/brief-versiegelt.png',objectArt('letter')),()=>scene('ballroom'));
   }});
  }
  function guest(id){
@@ -69,7 +70,7 @@ export function createChapter2(api){
   mechanic('Die Märchentruhe',lock,{
    definition:{options:Array.from({length:4},()=>digits),submitLabel:'Märchentruhe öffnen'},
    getValues:()=>getState().chapter2.chest,onChange:(index,delta)=>dispatch({type:'c2.chestWheel',index,delta}),
-   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',objectArt('chest')+symbol('seal'),()=>scene('hall'));}
+   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',materialArt('fairytale')+symbol('seal'),()=>scene('hall'));}
   });
   button('Gewürfelte Vorgaben ansehen',creative,document.querySelector('#dialog-body'));
  }

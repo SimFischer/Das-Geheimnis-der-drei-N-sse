@@ -4,6 +4,7 @@ import {documentArt,svgPaper,elementArt,layersArt,keyTarget} from './paper-art.j
 import {bindSurface} from '../core/input.js';
 import {button,notify} from './dom.js';
 import {objectArt} from './objects.js';
+import {materialArt,assetOr} from './materials.js';
 const make=(tag,cls,parent,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;parent?.append(el);return el;};
 export function mountWorkshop({root,getState,dispatch,signal,services,onReward,setContext}){
  let selected=null,kind='stamp',motif='branch',color='green',rotation=0,size=1,inked=false,pending=null,helper=false,snap=false,renderController=null;
@@ -104,9 +105,10 @@ export function mountWorkshop({root,getState,dispatch,signal,services,onReward,s
 export function mountPaperReward({root,getState,dispatch,services,signal,onCollected,animate=false}){
  const animation=new AbortController();signal.addEventListener('abort',()=>animation.abort(),{once:true});
  root.classList.add('paper-reward');const d=getState().workshop.documents.card.present;
- root.innerHTML='<div class="paper-magic"><div class="magic-particles">'+Array.from({length:12},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><div class="magic-card">'+svgPaper(d)+'<span class="wax-seal"></span></div><div class="magic-chest">'+objectArt('paperChest')+'</div><div class="paper-key"><svg viewBox="0 0 160 60" aria-label="Papierschlüssel"><path d="M50 30h90m-15 0v15m-15-15v10" fill="none" stroke="#d9ac63" stroke-width="10"/><circle cx="30" cy="30" r="20" fill="none" stroke="#d9ac63" stroke-width="10"/></svg></div></div>';
+ root.innerHTML='<div class="paper-magic"><div class="magic-particles">'+Array.from({length:12},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><div class="magic-card">'+svgPaper(d)+'<span class="wax-seal"></span></div><div class="magic-chest">'+materialArt('paper')+'</div><div class="paper-key"><svg viewBox="0 0 160 60" aria-label="Papierschlüssel"><path d="M50 30h90m-15 0v15m-15-15v10" fill="none" stroke="#d9ac63" stroke-width="10"/><circle cx="30" cy="30" r="20" fill="none" stroke="#d9ac63" stroke-width="10"/></svg></div></div>';
  make('p','prose',root,'Eure Karte hebt sich vom Tisch. Goldene Lichter tanzen am Rand, das Papier faltet sich und trägt ein Wachssiegel. Die Schatulle öffnet sich: Ein Papierschlüssel wartet auf euch.');
  const collect=button(getState().workshop.reward==='collected'?'Zum Winterdorf':'Papierschlüssel aufnehmen',()=>{if(dispatch({type:'w.collect'}).ok)onCollected();},root,'primary');
+ const keyRoot=root.querySelector('.paper-key');keyRoot.innerHTML=assetOr('assets/objects/papierschluessel.png',keyRoot.innerHTML);
  const card=root.querySelector('.magic-card'),chest=root.querySelector('.magic-chest'),key=root.querySelector('.paper-key'),wax=root.querySelector('.wax-seal');
  const finish=()=>{animation.abort();card.classList.add('folded');wax.classList.add('visible');chest.classList.add('open');key.classList.add('visible');};
  const reduced=getState().settings.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;

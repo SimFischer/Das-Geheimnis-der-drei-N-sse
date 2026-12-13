@@ -6,16 +6,17 @@ import {BELLS} from '../../data/music.js';
 import {bellArt} from '../ui/music-art.js';
 import {button,$} from '../ui/dom.js';
 import {objectArt,figureArt} from '../ui/objects.js';
-const objectFiles={chest:'assets/objects/weihnachtskiste.png',safe:'assets/objects/tresor.png',letter:'assets/objects/brief-versiegelt.png'};
+import {materialArt} from '../ui/materials.js';
+import {outfit} from '../mechanics/wardrobe.js';
+import {ROUTES,guidance} from '../../data/presentation.js';
+const objectFiles={chest:'assets/objects/weihnachtskiste.png',safe:'assets/objects/tresor.png',letter:'assets/objects/brief-versiegelt.png',book:'assets/objects/notizbuch-offen.png'};
 export function guestPath(guest,revealed=false){return 'assets/characters/gast-'+(guest.id==='D'&&revealed?'eule-enttarnt':guest.slug)+'.png';}
-export function renderScene(root,state,activate){
+export function renderScene(root,state,activate,selected=null){
  const scene=SCENES[state.scene];
- root.innerHTML='<div class="scene-heading"><h1></h1><div class="scene-nav"></div></div><div class="stage"><img class="scene-background" alt=""><div class="world-layer"></div></div><p class="scene-instruction" aria-live="polite">Untersucht die Gegenstände im Raum.</p>';
+ root.innerHTML='<div class="scene-heading"><h1></h1><p class="scene-instruction" aria-live="polite"></p><div class="scene-nav"></div></div><div class="stage"><img class="scene-background" alt=""><div class="world-layer"></div></div>';
  $('h1',root).textContent=scene.title;$('.scene-background',root).src=state.scene==='village'&&AVAILABLE_ASSETS.includes(VILLAGE_ART.background)?VILLAGE_ART.background:scene.background;
  const nav=$('.scene-nav',root),stage=$('.stage',root);stage.dataset.scene=state.scene;
  stage.classList.toggle('music-restored',state.scene==='church'&&state.solved.includes('bells'));
- if(!['exterior','hall'].includes(state.scene))button('Zur Halle',()=>activate('hall'),nav);
- for(const [label,action] of scene.links||[])button(label,()=>activate(action),nav);
  const help=button('Objekte zeigen',()=>{stage.classList.toggle('show-hotspots');help.setAttribute('aria-pressed',stage.classList.contains('show-hotspots'));},nav);
  help.setAttribute('aria-pressed','false');
  for(const spot of scene.spots){
@@ -26,10 +27,12 @@ export function renderScene(root,state,activate){
  let path=objectFiles[spot.art],fallback=objectArt(spot.art);
  if(spot.art==='bells')fallback='<div class="world-bells">'+BELLS.map(b=>bellArt(b)).join('')+'</div>';
  if(spot.art==='nut')path='assets/objects/haselnuss-'+(state.nuts[Number(spot.id.at(-1))-1]==='open'?'offen':'geschlossen')+'.png';
- if(spot.art==='figure')fallback=figureArt(['#486049','#b9a2ad','#e5dbc9'][state.chapter2.wardrobe.completed.at(-1)??0],false);
+ if(spot.art==='figure')fallback=outfit(state.chapter2.wardrobe.selected);
  if(spot.art==='guest'){const g=GUESTS.find(g=>'guest-'+g.id===spot.id);const revealed=g.id==='D'&&state.solved.includes('investigation');path=guestPath(g,revealed);fallback=figureArt(g.color,!revealed,g.slug);}
  b.innerHTML=path&&AVAILABLE_ASSETS.includes(path)?'<img alt="" src="'+path+'">':fallback;
- if(spot.id==='chest'&&AVAILABLE_ASSETS.includes(path))b.innerHTML='<div class="chest-art"><img alt="" src="'+path+'">'+[1,2,3].map(i=>'<span style="left:'+(i*25)+'%" class="seal-slot '+(state.seals.inserted.includes('seal'+i)?'filled':'')+'">'+i+'</span>').join('')+'</div>';
+ if(spot.id==='chest')b.innerHTML='<div class="chest-art">'+materialArt('christmas')+[1,2,3].map(i=>'<span style="left:'+(28+(i-1)*23)+'%" class="seal-slot '+(state.seals.inserted.includes('seal'+i)?'filled':'')+'">'+i+'</span>').join('')+'</div>';
+ if(spot.id==='safe')b.innerHTML=materialArt('safe',{open:state.solved.includes('safe')});
+ if(spot.id==='fairytale')b.innerHTML=materialArt('fairytale',{open:state.solved.includes('fairytale')});
  }
  const label=document.createElement('span');label.className='hotspot-label';label.textContent=spot.label;b.append(label);
  if(spot.id.startsWith('nut')){
@@ -40,6 +43,17 @@ export function renderScene(root,state,activate){
  }
  if((spot.id==='drawer'&&state.flags.includes('drawerOpen'))||(spot.id==='safe'&&state.solved.includes('safe')))b.classList.add('unlocked');
  }
+ for(const route of ROUTES[state.scene]||[]){
+  const b=button('',()=>activate(route.action),stage,'world-route');b.dataset.hotspot='route-'+route.action;
+  b.style.cssText='left:'+route.x+'%;top:'+route.y+'%';
+  b.innerHTML='<svg viewBox="0 0 48 32" aria-hidden="true"><path d="'+(route.back?'M44 16H5m13-12L5 16l13 12':'M4 16h39M30 4l13 12-13 12')+'"/></svg><span></span>';
+  b.querySelector('span').textContent=route.label;
+ }
+ const cue=guidance(state,selected);$('.scene-instruction',root).textContent=cue.text;
+ if(cue.spot)root.querySelector('[data-hotspot="'+cue.spot+'"]')?.classList.add('story-cue');
+ document.querySelectorAll('header .story-tool').forEach(b=>b.classList.toggle('story-cue',b.id===cue.tool));
+ for(const id of ['entrance','castleDoor'])root.querySelector('[data-hotspot="'+id+'"]')?.classList.add('world-door');
+ root.querySelector('[data-hotspot="case"]')?.classList.add('world-action');
  if(state.scene==='hall'&&!AVAILABLE_ASSETS.includes(objectFiles.chest))$('.world-layer',root).innerHTML='<div class="seal-slots">'+[1,2,3].map(i=>'<span class="seal-slot '+(state.seals.inserted.includes('seal'+i)?'filled':'')+'">'+i+'</span>').join('')+'</div>';
  if(state.scene==='machine'&&state.flags.includes('cooperationOpen'))$('.world-layer',root).innerHTML='<div class="control-lamps world-lamps"><i></i><i></i><i></i><i></i></div>';
 }

@@ -1,11 +1,11 @@
 # Entwicklungsstand und nächste Schritte
 
-Stand 13.12.2026 · Phase 3B.
+Stand 13.12.2026 · Phase 3B+ · Überarbeitung vorgezogen, Abnahme ausstehend.
 
 ## Verbindliche Priorität nach dem ersten praktischen Spieltest
 
-1. Zuerst Mensch-Maschine einschließlich Handbuch, drittem Siegel und anschließend Finale/Gutschein funktional fertigstellen.
-2. Danach die eigenständige **Überarbeitungsphase für Immersion, intuitive Spielführung und grafische Qualität** durchführen. Die Anforderungen und Asset-Verträge werden jetzt festgehalten; ihre Umsetzung zieht die funktionale Fertigstellung nicht nach hinten.
+1. Zuerst Phase **3B+** für sämtliche bisher spielbaren Kapitel überarbeiten: Immersion, intuitive Spielführung und grafische Qualität.
+2. **Phase 3C beginnt erst nach Abnahme dieser Überarbeitung.** Mensch-Maschine, Handbuch, drittes Siegel und Finale werden hier noch nicht implementiert.
 
 Gestaltungsziel: Zwei Erwachsene sollen auf dem iPad im Querformat ein liebevoll gestaltetes Weihnachtsmärchen erleben. Navigation, Gegenstände und Rätsel sollen zur Spielwelt gehören; technische Bedienoberflächen dürfen die Atmosphäre nicht bestimmen. GAME-DESIGN.md und die fachlichen Rätselregeln bleiben maßgeblich.
 
@@ -40,26 +40,26 @@ Gestaltungsziel: Zwei Erwachsene sollen auf dem iPad im Querformat ein liebevoll
 
 ## Noch vor dem Geschenkabend
 
-1. Mensch-Maschine und Finale funktional abschließen; anschließend die unten geplante Überarbeitungsphase einschließlich Prüfung/Integration der vorhandenen und noch fehlenden Materialillustrationen umsetzen. Bereits gelieferte Assets zuerst prüfen und wiederverwenden.
+1. Phase 3B+ praktisch abnehmen; fehlende Werkstattmaterialien nach Lieferung prüfen und integrieren. Erst danach Phase 3C und Finale funktional abschließen.
 2. GitHub Pages ist aktiv und der öffentliche Start geprüft. Nach jedem Release versionierte Importe/Manifest mit check:publish und anschließend tatsächlichen Pages-Deploymentstand sowie Spielstart kontrollieren.
 3. Echten iPad-Safari-Lauf durchführen: Finger-Drag, Scroll-/Pointer-Abbruch, Browserleisten, Audio nach Rückkehr und Speicherausfall.
 4. Probelauf mit zwei Erwachsenen und realen Umschlägen. Persönlichen Fotohinweis und Truhencode nur lokal auf dem Spielgerät konfigurieren.
 5. Zehn HymnKey-Aufnahmen tatsächlich hörprüfen, geeignete Einstiegspunkte und Klangbalance auf dem Spielgerät bestätigen. Bis dahin ausdrücklich der Fallback ab Dateianfang mit Vollwiedergabe; siehe docs/AUDIO-REVIEW.md.
 
-## Nächste Entwicklungsphase · funktionale Fertigstellung hat Vorrang
+## Phase 3C · erst nach Abnahme von Phase 3B+
 
 - Kapitel III Rest: Kooperationsmaschine mit vier Handbuchmodulen, Abschlussbestätigung und drittem Siegel.
 - Druckhandbuch aus derselben Regelspezifikation; vorhandene print/HANDBUCH-SPEZIFIKATION.md erhalten und vor Umsetzung lesen.
 - Finale mit drei eingesetzten Siegeln und dauerhaftem Gutschein.
 - Hörabnahme der gelieferten Originalaufnahmen, realer Safari-Lauf und vollständiger Spieleabend-Test.
 
-Der optionale PNG-Kartenexport bleibt nachrangig. Der Austausch funktionierender Grafikplatzhalter und der Umbau der Spielführung erfolgen in der separaten Phase unten, nachdem Mensch-Maschine und Finale spielbar sind.
+Der optionale PNG-Kartenexport bleibt nachrangig. Die folgende Überarbeitung ist auf Wunsch vorgezogen; die funktionale Erweiterung bleibt bis zur Abnahme zurückgestellt.
 
 <a id="ueberarbeitungsphase"></a>
 
 ## Eigenständige Überarbeitungsphase · Immersion, Spielführung und grafische Qualität
 
-**Status: geplant, noch nicht umgesetzt.** Auslöser sind die Beobachtungen des ersten praktischen Spieltests. Beginn nach funktionaler Fertigstellung von Mensch-Maschine und Finale. Keine neuen Pflichtspiele, keine Änderungen an Lösungen, Gewichten, Codes oder Freischaltbedingungen.
+**Status: Phase 3B+ umgesetzt im vorhandenen Spielumfang, technische Veröffentlichung/Abnahme siehe TESTPLAN.md.** Auslöser sind die Beobachtungen des ersten praktischen Spieltests. Diese Phase hat Vorrang vor Phase 3C. Keine neuen Pflichtspiele, keine Änderungen an Lösungen, Gewichten, Codes oder Freischaltbedingungen.
 
 ### 1. Räumliche Navigation innerhalb der Illustrationen
 
@@ -101,7 +101,7 @@ Der optionale PNG-Kartenexport bleibt nachrangig. Der Austausch funktionierender
 - Tap-Alternativen zu Drag, Fokusmarkierung, lesbare Schrift, Kontrast, reduzierte Bewegung und die bestehenden Abbruch-/Speicherregeln erhalten. Auffindbarkeit darf nicht ausschließlich von Farbe, Hover oder Animation abhängen.
 - Erneuter gemeinsamer Test mit zwei Erwachsenen: Prolog ohne mündliche Bedienungsanleitung bewältigen; nach dem ersten Gegenstand wissen, wie er eingesetzt wird; sämtliche Raumwechsel ohne obere Navigationsleiste finden.
 - Halle und anschließend jeden Raum bei Spielgröße visuell abnehmen. Waage in Gleichgewicht und beiden Neigungen prüfen; Münzen, Ketten und Schalen bleiben verbunden und bedienbar.
-- Bestehende fachliche Regressionstests, gespeicherte Spielstände und vollständigen Spielweg bis zum Finale erhalten. Auf GitHub Pages erneut tatsächlich veröffentlichte Dateien und Bedienbarkeit prüfen. Die Überarbeitungsphase gilt erst nach einem erneuten praktischen iPad-Spieltest als abgeschlossen.
+- Bestehende fachliche Regressionstests, gespeicherte Spielstände und vollständigen bisherigen Spielweg bis zur Kooperationsfreigabe erhalten. Auf GitHub Pages erneut tatsächlich veröffentlichte Dateien und Bedienbarkeit prüfen. Die Überarbeitungsphase gilt erst nach einem erneuten praktischen iPad-Spieltest als abgeschlossen.
 
 PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bilder und Planungsdateien werden vor jedem Commit gegen den aktuellen Branch abgeglichen. Keine Force-Pushes, keine Änderungen an den vier Quellrepositories.
 
@@ -110,3 +110,16 @@ PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bil
 - Fehlendes paper-rules.js ins Repository aufgenommen; dadurch lädt die vollständige Modulabhängigkeit auch auf GitHub Pages.
 - Importfreier Bootstrap mit sichtbarer Fehler-/Neuladeanzeige und HTML-Fallback statt leerem Bildschirm.
 - 44 Tests sowie Veröffentlichungskontrolle anhand tatsächlich versionierter Pfade. Öffentlicher Herrenhaus-/Prologstart erfolgreich geprüft; keine Spielmechanik oder Speicherstruktur geändert.
+
+
+## Phase 3B+ · umgesetzter Umfang und offene Abnahme
+
+- Warmes Pergament-/Walnusssystem in css/storybook.css; lokale Lora/Cormorant-Garamond-Webfonts samt OFL-Lizenzen. Tasche, Notizbuch und Laterne als vorhandene Illustrationen.
+- Bildproportionale Raumwege mit Zielnamen und Rückwegen in jeder bisherigen Szene; gemalte Eingangstüren bleiben antippbar. Die Ortsauswahl im Dorf ist nur eine zusätzliche Alternative.
+- Prologhinweise folgen dem gespeicherten Zustand; Tasche und Arbeitszimmerweg werden nach Schlüsselaufnahme/-auswahl gezielt hervorgehoben. Keine Rätsellösungen eingeblendet.
+- Hallentisch neu montiert: Brief, drei Nüsse und Kiste stehen innerhalb der Tischfläche, Kontaktschatten angepasst. Korpus/Deckel der Kiste, Tresor mit beweglicher Tür/Griff und Märchentruhe mit Deckel eingebunden.
+- Die sechs parallel gelieferten Waagenteile sind unverändert integriert, exakte Leinwände und Aufhängungsgeometrie geprüft. Aufrechte Schalen, beide Neigungen, Münznummern und achtzackiges Belohnungssymbol bleiben programmatisch.
+- Ankleidegrundfigur und alle neun Kostümlayer geprüft und aktiv; gemeinsame 1024×1536-Leinwand, drei vollständige Verwandlungen ohne neue Rasterbilder.
+- Winterdorf/Spielfigur, Modellzug, Werkstattwerkzeuge und Buch erhalten. Gelieferte Notenblätter, Orgel-Symbolleiste, Glockenkörper/Klöppel und Sequencer-Rahmen aktiv. Optionale Materialadapter für noch fehlende Werkstattschatulle/Wachs/Papierschlüssel vorbereitet.
+- 47 Tests bestehen (alle 44 bisherigen plus drei Geometrie-/Navigations-/Prologregressionen). Screenshots und Stationsprüfungen bei 1024×768; genaue Grenzen in TESTPLAN.md. Speicherformat, Rätselparameter und Freischaltbedingungen unverändert.
+- Offen: fehlende Rastermaterialien liefern und visuell abnehmen; tatsächlicher Fingerlauf auf iPad/Safari, Hörabnahme der Originalaufnahmen und persönlicher praktischer Spieltest. **Keine automatische Abnahme und kein Beginn von 3C.**

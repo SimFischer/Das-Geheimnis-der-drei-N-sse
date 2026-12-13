@@ -1,6 +1,6 @@
 # Das Geheimnis der drei Nüsse
 
-Phase 3B: spielbarer Prolog, Kapitel I–II und Kapitel III bis zur Freischaltung der Kooperationsmaschine. Mit Winterdorf, Papierwerkstatt, vollständiger Kirche und elektronischem Sequencer. HTML, CSS, SVG und Vanilla JavaScript; keine Laufzeitpakete, kein Backend und keine extern geladenen Assets.
+Phase 3B+: gestalterisch überarbeiteter, spielbarer Prolog, Kapitel I–II und Kapitel III bis zur Freischaltung der Kooperationsmaschine. Mit Winterdorf, Papierwerkstatt, vollständiger Kirche und elektronischem Sequencer. HTML, CSS, SVG und Vanilla JavaScript; keine Laufzeitpakete, kein Backend und keine extern geladenen Assets.
 
 ## Lokal starten
 
@@ -119,7 +119,7 @@ Die Waage, Pigpen-Bedienung und gemeinsame Pointer-Abbruchlogik sind gemäß REU
 
 ## Validierung
 
-44 automatisierte Tests bestanden. Alle bisherigen 40 bleiben erhalten; zusätzlich sind erfolgreicher Bootstrap, Fehler-/Timeoutanzeige, Wiederholung und Erkennung fehlender versionierter Module geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
+47 automatisierte Tests bestanden. Alle bisherigen 44 bleiben erhalten; zusätzlich sind erfolgreicher Bootstrap, Fehler-/Timeoutanzeige, Wiederholung und Erkennung fehlender versionierter Module geprüft. Der vollständige Zustandspfad reicht weiterhin bis zur Kooperationsfreigabe. Siehe TESTPLAN.md für genaue Grenzen.
 
 Im Browser bei 1024×768: Kirche vom Phase-3A-Spielstand bis zur Kooperationsfreigabe durchgespielt, einschließlich falschem Memory-Paar und Reload, allen fünf Paaren, Glocken-Checkpoint, Bearbeitung/Speicherung der Matrix, Solo/Referenz und Zurückweisen eines zusätzlichen Schalters. Audiodienst zusätzlich mit kontrollierter Uhr und simulierten Tab-/Fokuswechseln geprüft. Reale Safari-Hör-/Gerätetests bleiben erforderlich.
 
@@ -128,3 +128,14 @@ Im Browser wurden alle Kapitel-II-Stationen bis zum zweiten Siegel durchgespielt
 Noch auf dem echten iPad/Safari abzunehmen: Finger-Drag mit Capture-Abbruch, Browserleisten und Hochformat, Audio nach Sperren/Tabwechsel, lokale Speicherrestriktionen und reduzierte Bewegung. Chromium mit kleinerem Viewport ersetzt keinen Safari-Gerätetest. Die lokale Fotosuche und der vorbereitete Umschlag benötigen einen realen Gastgeber-Testlauf.
 
 Maßgeblich für Kapitel I ist PUZZLES.md (Version 0.3 zum Implementierungsstart, vor Commit mit Version 0.5 abgeglichen: Kapitel-I-Details unverändert). Die irrtümliche feste Buchstabenanzahl aus dessen Klammerhinweis wird nicht übernommen: die Glyphen werden aus dem tatsächlichen Text erzeugt. GAME-DESIGN.md und die parallel gepflegten Spezifikationen bleiben unverändert.
+
+
+## Phase 3B+ · Märchenhafte Überarbeitung
+
+Die Spielhülle verwendet warme Pergamentfarben, Walnussholz, Antikgold und dezentes Rot. Cormorant Garamond und Lora sind lokal mit SIL-OFL-Lizenzen eingebunden; Quellen unter assets/fonts/. Tasche, Notizbuch und Laterne nutzen die gelieferten Illustrationen.
+
+Raumwechsel liegen jetzt als gemalte Eingangstüren oder beschriftete goldene Wege in der Szene. Nach dem Brief leuchtet die erste Nuss; nach Schlüsselaufnahme führt ein kurzer Hinweis zur Tasche und nach Auswahl zum Arbeitszimmerweg. Gegenstände anwenden: Tasche öffnen → Gegenstand wählen → Ziel im Raum antippen.
+
+Hallentisch, Kisten-/Tresor-/Märchentruhenlayer und historische Rasterwaage sind überarbeitet. Waage weiterhin mit neun Münzen, unveränderten Gewichten und zwei gültigen Wägungen pro Versuch; die grafischen Schalen und die großen Ablagefelder akzeptieren dieselben Aktionen. Zahlen und Rätselsymbole bleiben Code. Die Ankleidefigur ist eingebunden; noch fehlende Werkstattmaterialien bleiben austauschbar. ASSETS.md enthält den tatsächlichen Lieferstand.
+
+Alle bisherigen Spielstände bleiben kompatibel (unverändertes Schema 4 / Inhaltskennung phase3b-1). Keine Änderung von Lösungen oder Freischaltbedingungen. 47 Tests bestanden; tatsächliche Screenshots bei 1024×768 und Prüfumfang siehe TESTPLAN.md. **Phase 3C und Finale beginnen erst nach persönlicher Abnahme von 3B+.** Reale Safari-/Hörabnahme und ausstehende Materiallieferungen bleiben offen.

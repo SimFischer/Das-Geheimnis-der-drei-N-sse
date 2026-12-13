@@ -15,6 +15,7 @@ import {mountVillage} from './ui/village.js';
 import {MUSIC_HINTS} from '../data/music.js';
 import {createMusicChapter} from './ui/music-chapter.js';
 import {bindAudioLifecycle} from './core/audio.js';
+import {materialArt,assetOr,decorateMaterials} from './ui/materials.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
 let selectedItem=null,context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[state.scene]||'prologue',hostUnlocked=false;
@@ -36,7 +37,7 @@ function dispatch(action){
  if(!result.ok){notify(result.message);return result;}
  state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
-function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate);if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;}
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
 function scene(id){villageInstance?.pause();services.stop();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
@@ -44,6 +45,7 @@ function mechanic(title,mount,extra={}){
  openDialog(title,root=>{
   const controller=new AbortController();
   const instance=mount({root,getState:()=>state,dispatch,services,signal:controller.signal,...extra});
+  decorateMaterials(root);
   return ()=>{controller.abort();instance?.destroy();services.stop();};
  });
 }
@@ -95,11 +97,11 @@ function showSafe(){
 }
 function rewardSafe(animate){
  openDialog('Das erste goldene Siegel',root=>{
-  root.innerHTML='<div class="safe-reveal"><div class="safe-light"></div><div class="safe-door">I</div><div class="safe-seal">'+symbol('seal')+'</div></div>';
+  root.innerHTML='<div class="safe-reveal illustrated-safe">'+materialArt('safe',{open:!animate})+'</div>';
+  $('.material',root).insertAdjacentHTML('beforeend','<div class="safe-seal">'+symbol('seal')+'</div>');
   paragraph(root,'Der Griff dreht sich. Die Bolzen ziehen sich zurück. Im warmen Licht wartet das erste Siegel.');
   button('Siegel aufnehmen und zur Halle',()=>scene('hall'),root,'primary');
-  const c=new AbortController();if(animate){services.tone(523);const door=$('.safe-door',root);services.animate(door,[{transform:'perspective(600px) rotateY(0)'},{transform:'perspective(600px) rotateY(-100deg)'}],{duration:1500,signal:c.signal}).then(()=>{if(!c.signal.aborted)door.style.display='none';});}
-  else $('.safe-door',root).style.display='none';
+  const c=new AbortController();if(animate){services.tone(523);const door=$('.material-lid',root);services.animate(door,[{transform:'perspective(600px) rotateY(0)'},{transform:'perspective(600px) rotateY(-105deg)'}],{duration:1500,signal:c.signal}).then(()=>{if(!c.signal.aborted)door.style.transform='perspective(600px) rotateY(-105deg)';});}
   return ()=>c.abort();
  });
 }
@@ -146,8 +148,8 @@ function inventory(){
  openDialog('Eure Tasche',root=>{
   paragraph(root,'Wählt einen Gegenstand. Tippt anschließend auf das Objekt im Raum, an dem ihr ihn benutzen möchtet.');
   if(!state.inventory.length)paragraph(root,'Die Tasche ist noch leer.');
-  for(const id of state.inventory)button(ITEMS[id],()=>{selectedItem=id;closeDialog();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');
-  if(selectedItem)button('Auswahl aufheben',()=>{selectedItem=null;closeDialog();notify('Auswahl aufgehoben.');},root);
+  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=symbol('seal');else if(id==='starCoin')b.innerHTML=symbol('star');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
+  if(selectedItem)button('Auswahl aufheben',()=>{selectedItem=null;closeDialog();render();notify('Auswahl aufgehoben.');},root);
  });
 }
 function journal(){
@@ -182,7 +184,7 @@ function settings(){
   $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#reduce',root).checked=state.settings.reducedMotion;
   const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
-  paragraph(root,'Phase 3B · Spielbar bis zur Freischaltung der Kooperationsmaschine.');
+  paragraph(root,'Phase 3B+ · Spielbar bis zur Freischaltung der Kooperationsmaschine.');
   button('Quellen und Mitwirkende',()=>openDialog('Quellen und Mitwirkende',music.credit),root);
  });
  let taps=0;$('#dialog-title').onclick=()=>{if(++taps===5){$('#dialog-title').onclick=null;host();}};

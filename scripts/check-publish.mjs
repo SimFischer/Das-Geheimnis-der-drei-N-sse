@@ -10,7 +10,9 @@ export function checkPublishedFiles(files,{read=path=>readFileSync(resolve(root,
  if(!requireFile('index.html','Einstieg'))return {errors,modules:[]};
  const html=read('index.html');const starts=[...html.matchAll(/(?:src|href)=["'](\.\/[^"']+\.(?:js|css))["']/g)].map(m=>posix.normalize(m[1]));
  const visit=file=>{
-  if(seen.has(file)||!requireFile(file,'Veröffentlichung'))return;seen.add(file);if(!file.endsWith('.js'))return;
+  if(seen.has(file)||!requireFile(file,'Veröffentlichung'))return;seen.add(file);
+  if(file.endsWith('.css')){for(const m of read(file).matchAll(/url\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)){if(m[1].startsWith('data:')||m[1].startsWith('#'))continue;if(/^(https?:)?\/\//.test(m[1])){errors.push(file+' → externes Asset: '+m[1]);continue;}requireFile(posix.normalize(posix.join(posix.dirname(file),m[1])),file);}return;}
+  if(!file.endsWith('.js'))return;
   for(const spec of imports(read(file))){if(!spec.startsWith('.')){errors.push(file+' → nicht relativer Import: '+spec);continue;}const target=posix.normalize(posix.join(posix.dirname(file),spec));if(requireFile(target,file))visit(target);}
  };
  for(const path of starts)visit(path);

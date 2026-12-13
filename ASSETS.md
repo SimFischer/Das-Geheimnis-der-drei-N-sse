@@ -2,7 +2,7 @@
 
 Stand 13.12.2026. Abgeleitet aus den tatsächlichen Szenenkoordinaten und Mechaniken. Die ursprünglichen Layerverträge bleiben erhalten; aktuelle Phase-3A/3B-Ergänzungen und bereits gelieferte Objekte stehen weiter unten. Vorhandene Bild-/Audiodateien bleiben unverändert.
 
-Ergänzung nach dem ersten praktischen Spieltest: Die [eigene Überarbeitungsphase](ROADMAP.md#ueberarbeitungsphase) folgt erst nach der funktionalen Fertigstellung von Mensch-Maschine und Finale. Die folgenden bisherigen Szenenkoordinaten dokumentieren den technischen Iststand; insbesondere die Tischobjekte in der Halle sind noch nicht gestalterisch abgenommen. Neue verbindliche Waagen-Geometrie und Materialprüfung stehen am Ende. Jetzt werden Anforderungen dokumentiert, keine Assets generiert oder Spielmechaniken geändert.
+Phase 3B+ ist vorgezogen und wird vor Phase 3C abgenommen. Die historischen Tabellen bleiben Herkunfts-/Austauschvertrag; der aktuelle Integrationsstand steht am Ende. Die Hallenkoordinaten wurden neu montiert, die sechs gelieferten Waagenbilder integriert. Originaldateien bleiben unverändert.
 
 ## Vorhandene Illustrationen und Integration
 
@@ -79,7 +79,7 @@ Alle Kleidungsdateien sind ein geplanter Austauschvertrag; derzeit rendert wardr
 
 ## Programmatische Elemente und heutige Platzhalter
 
-Logische Symbole und variable Zustände müssen exakt, skalierbar und mit den Spieldaten verbunden bleiben. Die heutige SVG-/CSS-Darstellung von Waage und Münzkörpern ist dagegen ein funktionaler Platzhalter und wird in der geplanten Überarbeitungsphase durch die unten spezifizierten Rasterebenen aufgewertet.
+Logische Symbole und variable Zustände müssen exakt, skalierbar und mit den Spieldaten verbunden bleiben. Die Körper von Waage und Münzen sind in Phase 3B+ auf das unten spezifizierte Rasterset umgestellt; Symbole, Zahlen und variable Zustände bleiben Code.
 
 | Geplanter exakter Exportpfad, falls separate Datei gewünscht | Format / Empfehlung | Alpha / Perspektive | Bewegliche Bestandteile / Varianten | Aktueller Einsatz und Vertrag |
 |---|---|---|---|---|
@@ -107,9 +107,9 @@ Die genannten SVG-Pfade sind optionale Exporte der heutigen Inline-Definitionen,
 
 ## Phase 3A · tatsächlicher Bestand und neue Verträge (13.12.2026)
 
-Parallel eingetroffen und unverändert erhalten: Weihnachtskiste (Gesamtbild, Korpus, Deckel), beide Nusszustände und Tresor (Gesamtbild, Korpus, Tür, Griff). Die vier Gesamt-/Nussbilder wurden einzeln visuell geprüft und im Manifest aktiviert. Der Szenenrenderer nutzt sie direkt; Kisten-Siegel liegen proportional in den drei Bildvertiefungen. Einzelne Kisten-/Tresorlayer sind erhalten, aber noch nicht animiert verdrahtet und benötigen eine eigene Ausrichtungsprüfung. Die früheren Tabellenzeilen bleiben als Layervertrag bestehen; diese Dateien sind jetzt keine fehlenden Generierungsaufträge mehr.
+Parallel eingetroffen und unverändert erhalten: Weihnachtskiste (Gesamtbild, Korpus, Deckel), beide Nusszustände und Tresor (Gesamtbild, Korpus, Tür, Griff). Die vier Gesamt-/Nussbilder wurden einzeln visuell geprüft und im Manifest aktiviert. Der Szenenrenderer nutzt sie direkt; Kisten-Siegel liegen proportional in den drei Bildvertiefungen. Historischer Stand vor 3B+: damals noch nicht verdrahtet. In 3B+ sind die vorhandenen Layer ausgerichtet und animiert; siehe aktuellen Status unten. Die früheren Tabellenzeilen bleiben als Layervertrag bestehen; diese Dateien sind jetzt keine fehlenden Generierungsaufträge mehr.
 
-Im weiteren parallelen Upload kamen ankleidefigur.png, alle neun unter assets/costumes/ genannten Kleidungslayer und maerchentruhe.png samt Korpus/Deckel hinzu. Diese Dateien sind ebenfalls bereits geliefert und werden erhalten. Ihre gemeinsame Leinwand-/Ankerprüfung und die Umstellung des Layer-Renderers bleiben für die nächste Asset-Integration offen; dafür keine erneute Generierung beauftragen. AUDIO-SOURCES.md bleibt als Herkunfts-/Genehmigungsdokument unverändert erhalten; alle zehn dort genannten Audiodateien sind seit Phase 3B eingebunden.
+Geliefert und im vollständigen Git-Baum geprüft: ankleidefigur.png, alle neun Dateien unter assets/costumes/ sowie maerchentruhe.png samt Korpus/Deckel. Grundfigur und Kleidung sind in Phase 3B+ unverändert auf gemeinsamer Leinwand montiert. AUDIO-SOURCES.md bleibt als Herkunfts-/Genehmigungsdokument unverändert erhalten; alle zehn dort genannten Audiodateien sind seit Phase 3B eingebunden.
 
 Holzstempel, geöffnetes Stempelkissen und offenes Notizbuch werden unverändert als Werkzeugillustrationen im Musterbuch verwendet. Sie sind Dekoration zu den beschrifteten Touchwerkzeugen; logische Abdrücke sind ausschließlich SVG.
 
@@ -170,7 +170,7 @@ Für die Funktionsfähigkeit von Phase 3B wird keine weitere Rasterdatei benöti
 
 ## Überarbeitungsphase · gemeinsame räumliche und grafische Abnahme
 
-**Planungsstand nach dem ersten praktischen Spieltest, 13.12.2026.** Umsetzung erst nach Mensch-Maschine und Finale. Materialkörper dürfen malerische Rasterillustrationen erhalten; Symbole, Zahlen, Rätselgeometrie und variable Zustände bleiben programmatisch. Vorhandene Dateien zuerst ausrichten und integrieren, bevor neue Varianten beauftragt werden.
+**Planungsstand nach dem ersten praktischen Spieltest, 13.12.2026.** Umsetzung für den bisherigen Spielumfang in Phase 3B+ vor Mensch-Maschine und Finale. Materialkörper dürfen malerische Rasterillustrationen erhalten; Symbole, Zahlen, Rätselgeometrie und variable Zustände bleiben programmatisch. Vorhandene Dateien zuerst ausrichten und integrieren, bevor neue Varianten beauftragt werden.
 
 ### Objektplatzierung, besonders auf dem Hallentisch
 
@@ -205,7 +205,7 @@ Die handgemalte Waage ersetzt in der späteren Überarbeitungsphase die sterile 
 
 ### Dateipfade, Leinwände und Montagepunkte
 
-Alle folgenden Dateien sind **neu zu liefern, noch nicht implementiert**. Unterschiedliche Leinwandgrößen sparen unnötig große transparente Bitmaps; die angegebenen lokalen Anker dürfen deshalb nicht durch pauschales Zentrieren ersetzt werden.
+Alle sechs folgenden Dateien sind **am 13.12.2026 geliefert und in Phase 3B+ implementiert**. Unterschiedliche Leinwandgrößen sparen unnötig große transparente Bitmaps; die angegebenen lokalen Anker dürfen deshalb nicht durch pauschales Zentrieren ersetzt werden.
 
 | Exakter Dateipfad | Exakte Leinwand | Bildinhalt / lokale Anker | Montage auf 1600×1000 / Zustände |
 |---|---|---|---|
@@ -279,3 +279,30 @@ Dies ist die Prüfliste für die spätere Überarbeitungsphase, keine Behauptung
 
 Bei einer Neubearbeitung immer Dateipfad, Format, Leinwand, Alpha, Perspektive, Anker, Ebenen, bewegliche Teile und Varianten vor dem Generierungsauftrag festhalten. Die drei vorhandenen Stilreferenzen bleiben verbindlich. Körper und Materialien vermitteln das Weihnachtsmärchen; die variablen Rätselinformationen bleiben scharf, lesbar und programmatisch korrekt.
 
+
+
+## Phase 3B+ · aktueller Integrationsstand (13.12.2026)
+
+Maßgeblich ist dieser Status gegenüber den historischen Zeilen oben. Keine Originalillustration zugeschnitten, umgefärbt oder überschrieben.
+
+| Bereich | Aktive Dateien / Montage | Offene Lieferung oder Abnahme |
+|---|---|---|
+| Menü | inventar-tasche.png, notizbuch-geschlossen.png, laterne.png; beschriftete Taster mindestens 48×48 CSS px | praktischer Fingerlauf |
+| Halle | weihnachtskiste-korpus/-deckel.png auf gemeinsamer 1200×800-Leinwand, Verhältnis 3:2; x65%, y48%, w22%, h20%. Material steht am unteren Rand der Touchfläche. Nüsse x40/48/56%, y61/60/59%, w6%, h8%; Brief x23%, y59%, w16%, h11%, flach/leicht gedreht. Schatten separat in CSS. | persönliche visuelle Abnahme am iPad; Finale bleibt gesperrt |
+| Tresor | Korpus/Tür 800×1000, Griff 256×256; Türscharnier bei 20%/50% des unveränderten Gesamtcanvas, Griff bei 40%/51%, w24%, h8%. Tür öffnet 105°; Siegel liegt zwischen Korpus und Tür. | Geräteanimation prüfen |
+| Märchentruhe | Gesamtbild/Korpus/Deckel 900×650; Ballsaal x79%, y75%, w18%, h16%; Öffnung mit angehobenem Deckel. | persönliche visuelle Abnahme |
+| Ankleide | Grundfigur plus alle neun PNGs mit exakt 1024×1536 aktiv. Keine Einzelteile beschnitten; Kopf zuletzt, Schuhe bei langen Kleidern hinter dem Saum. | persönliche visuelle Abnahme, keine 27 Ganzfiguren bestellen |
+| Waage | alle sechs assets/objects/waage/*.png mit exakt den Vertragsmaßen aktiv. Montage 1600×1000, P=(800,260), H=(240,24), d=520; unabhängig aufrechte Schalen. Geprüfte Geometrie −8°…+8°. | realer Finger-Drag/Safari |
+| Dorf/Zug | winterdorf.webp 1600×1200 und dorf-figur.png 384×512 aktiv; Fußanker und Weggeometrie erhalten. modellzug.png weiterhin aktive dekorative Belohnung. | tatsächliche iPad-Leistung |
+| Werkstattmaterial | Werkzeuge und Buch vorhanden; eigene Materialadapter für Schatulle, Wachssiegel und Papierschlüssel vorbereitet. | Schatullen-Korpus/-Deckel, wachssiegel.png und papierschluessel.png aus obigem Vertrag fehlen; SVG/CSS bleiben funktional |
+| Musikmaterial | Alle fünf Rasterdateien aus Commit 103ada0 mit Vertragsmaßen geprüft und aktiv. Symbole in den fünf Vertiefungen der Orgelleiste ausgerichtet, Matrix im 2:1-Retrogehäuse. | reale Geräteabnahme; keine Lösung/Titel/Ziffer/Schalter im Raster |
+
+**Waagenlaufzeit:** Der Publikationscheck und Geometrie-/PNG-Test sichern das vollständige Sechser-Set ab; die alte schematische Waage ist vollständig entfernt. Originalbilder bleiben in ihren Canvasmaßen. Ständer → Balken → hintere Schalen → Münzen/Nummern → vordere Lippen → Lagerkappe. Die HTML-Münzen mit 52×52 CSS px dienen zugleich als Tap-/Drag-Alternative, grafische Schalen akzeptieren dieselben Ablageaktionen. Die Ergebnisanimation nutzt den bereits gespeicherten unveränderlichen Wägungsdatensatz und kehrt danach zur tatsächlichen leeren Neutralstellung zurück. Neue Eingabe, Dialogabbruch oder Reload dürfen die gespeicherte Gewichtslogik nicht verändern. Keine dauerhafte Schieflage leerer Schalen.
+
+**Materialadapter:** js/ui/materials.js und ui/music-art.js. Fehlende Dateien erst nach Leinwand-/Alpha-/Ankerprüfung ins Manifest aufnehmen. Die Kirchendateien sind seit Lieferung 103ada0 aktiv; die noch fehlenden Werkstattdateien werden nicht angefordert. Keine 404 als normale Lieferprüfung. Kistenlayer werden gemeinsam contain-skaliert, niemals einzeln auf ihre sichtbaren Pixel beschnitten.
+
+**Schriften:** assets/fonts/CormorantGaramond-latin.woff2 und Lora-latin.woff2, je etwa 38 KB; Lora-OFL.txt und CormorantGaramond-OFL.txt sowie Quellen in assets/fonts/README.md. Lokal geladen, deutsche Zeichen enthalten, keine CDN-Abhängigkeit.
+
+Die Schalenmünzen werden mittig in perspektivisch flachen Reihen auf der Innenfläche angeordnet (128×82 Montagepixel), mit separatem Kontaktschatten und lesbarer, unverzerrter Nummer. Vorne liegende Lippen überdecken die Münzränder. Die Nahansicht verwendet die vorhandene Arbeitszimmerillustration als reine CSS-Hintergrundvergrößerung; keine Datei wird geändert. Nach der Ergebnispose fahren die bereits entleerten Schalen sanft in die Neutralstellung zurück. Die Sternmünze zeigt nach bestätigter Auswahl ein programmatisches Polygon mit genau acht äußeren und acht inneren Eckpunkten.
+
+Nachgeliefert in Commit 103ada0 und integriert: notenblatt-leer.png (600×800), orgelleiste-leer.png (1400×280), kirchenglocke.png und kirchenglocke-kloeppel.png (je 512×640), sequencer-rahmen.png (1800×900). Unveränderte Originale, keine eingebrannten Lösungszeichen. Klöppel hinter dem Glockenkörper, dynamisches Symbol davor. Orgelsymbole liegen in den fünf Vertiefungen bei etwa 18/34/50/66/82 Prozent; Sequencer-Fläche bleibt im proportionalen 2:1-Rahmen mit mindestens 48 px Schaltern.
