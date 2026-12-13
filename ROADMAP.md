@@ -123,3 +123,5 @@ PUZZLES.md bleibt die maßgebliche Detailbeschreibung. Parallel hochgeladene Bil
 - Winterdorf/Spielfigur, Modellzug, Werkstattwerkzeuge und Buch erhalten. Gelieferte Notenblätter, Orgel-Symbolleiste, Glockenkörper/Klöppel und Sequencer-Rahmen aktiv. Optionale Materialadapter für noch fehlende Werkstattschatulle/Wachs/Papierschlüssel vorbereitet.
 - 47 Tests bestehen (alle 44 bisherigen plus drei Geometrie-/Navigations-/Prologregressionen). Screenshots und Stationsprüfungen bei 1024×768; genaue Grenzen in TESTPLAN.md. Speicherformat, Rätselparameter und Freischaltbedingungen unverändert.
 - Offen: fehlende Rastermaterialien liefern und visuell abnehmen; tatsächlicher Fingerlauf auf iPad/Safari, Hörabnahme der Originalaufnahmen und persönlicher praktischer Spieltest. **Keine automatische Abnahme und kein Beginn von 3C.**
+
+Öffentlich geprüft: Deployment 7b3adab erfolgreich; 113 HTTP-Prüfungen ohne Fehler, 41 Moduldateien passend zum Release. Öffentlicher Start mit erhaltenem Spielstand, Navigation/Inventar, Rasterwägung und Wiederaufnahme sowie alle Menüwerkzeuge bestätigt. Details und verbleibende Grenzen in TESTPLAN.md.

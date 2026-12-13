@@ -216,3 +216,11 @@ Reales iPad/Safari mit Finger-Drag, Pointer-Abbruch, Browserleisten und Audio-Un
 Öffentliche Prüfung des neuen Stands wird nach dem Deployment unten protokolliert.
 
 Nachlieferung 103ada0: alle fünf Musikmaterialien mit exakten Vertragsmaßen geprüft und eingebunden. Neue Browserbilder der Papierseiten, Glocken und vollständigen 2:1-Sequencerfront erstellt; alle 32 Schalter weiterhin mindestens 48×48. Orgel-Symbolleiste zusätzlich in einer isolierten Ansicht des tatsächlichen Orgel-/Schlossmoduls bei 1024×768 geprüft (test-results/organ-preview.html, ohne Speicherzugriff und nicht veröffentlicht): fünf Symbole mittig in den fünf Vertiefungen. Klöppel hinter dem Glockenkörper, dynamische Zeichen davor.
+
+
+### Öffentliche Abnahmeprüfung nach Veröffentlichung
+
+- GitHub-Pages-Deployment für 7b3adabc3eb91fb6a9b54fc222ab0c9c27b9a579 erfolgreich. 113 tatsächliche öffentliche HTTP-Adressen geprüft: alle 200, einschließlich 41 JavaScript-Modulen, sechs Stylesheets, Manifestbildern, Original-MP3s und beiden lokalen Webfonts (font/woff2). Alle 48 geprüften Textdateien stimmen per Git-Blob-SHA mit dem veröffentlichten Baum überein; keine fehlenden Module, keine falschen JavaScript-MIME-Typen.
+- Direkt auf https://simfischer.github.io/Das-Geheimnis-der-drei-N-sse/ bei 1024×768 gestartet: vorhandener Spielstand wurde im Arbeitszimmer wieder aufgenommen. Keine öffentlichen Spielstände gelöscht. Den echten Erststart im Herrenhaus separat mit frischer lokaler Herkunft geprüft; kein öffentlicher Erststart durch Zurücksetzen vorgetäuscht.
+- Öffentliche Bedienung: Rückweg innerhalb der Szene zur Halle, Brief, Tasche/Schlüsselauswahl, Arbeitszimmerweg, Rasterwaage mit Münze 1 gegen 8 und normalem Ergebnis. Reload erhielt Wägung 1/2 samt Protokoll. Notizbuch, Laterne und Einstellungen geöffnet/geschlossen. Abschließend wieder in der Halle; data-startup=ready, Schriften geladen, keine Browser-JavaScript-Fehler.
+- Temporäre Viewport-/Touch-Testeinstellungen zurückgenommen. Screenshots 3bplus-public-hall.jpg und 3bplus-public-scale.jpg lokal unter test-results/. Reale Safari-/Hörabnahme und persönliche gestalterische Abnahme bleiben offen.
