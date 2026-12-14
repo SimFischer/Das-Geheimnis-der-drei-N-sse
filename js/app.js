@@ -1,3 +1,4 @@
+import {sealArt} from './ui/seal.js';
 import {LETTER,MESSAGE,ITEMS,HINTS,CARDS,CLUES,SAFE} from '../data/game.js';
 import {transition} from './core/state.js';
 import {createPersistence} from './core/save.js';
@@ -103,7 +104,7 @@ function showSafe(){
 function rewardSafe(animate){
  openDialog('Das erste goldene Siegel',root=>{
   root.innerHTML='<div class="safe-reveal illustrated-safe">'+materialArt('safe',{open:!animate})+'</div>';
-  $('.material',root).insertAdjacentHTML('beforeend','<div class="safe-seal">'+symbol('seal')+'</div>');
+  $('.material',root).insertAdjacentHTML('beforeend','<div class="safe-seal">'+sealArt(0)+'</div>');
   paragraph(root,'Der Griff dreht sich. Die Bolzen ziehen sich zurück. Im warmen Licht wartet das erste Siegel.');
   button('Siegel aufnehmen und zur Halle',()=>scene('hall'),root,'primary');
   const c=new AbortController();if(animate){services.tone(523);const door=$('.material-lid',root);services.animate(door,[{transform:'perspective(600px) rotateY(0)'},{transform:'perspective(600px) rotateY(-105deg)'}],{duration:1500,signal:c.signal}).then(()=>{if(!c.signal.aborted)door.style.transform='perspective(600px) rotateY(-105deg)';});}
@@ -154,7 +155,7 @@ function inventory(){
  openDialog('Eure Tasche',root=>{
   paragraph(root,'Wählt einen Gegenstand. Tippt anschließend auf das Objekt im Raum, an dem ihr ihn benutzen möchtet.');
   if(!state.inventory.length)paragraph(root,'Die Tasche ist noch leer.');
-  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=symbol('seal');else if(id==='starCoin')b.innerHTML=symbol('star');else if(id==='paperKey')b.innerHTML=assetOr('assets/objects/papierschluessel.png',assetOr('assets/objects/schluessel.png',symbol('key')));else if(id==='invitation')b.innerHTML=assetOr('assets/objects/brief-versiegelt.png',symbol('seal'));else if(id==='crossbowToken')b.innerHTML=symbol('crossbow');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
+  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=sealArt(Number(id.at(-1))-1);else if(id==='starCoin')b.innerHTML=symbol('star');else if(id==='paperKey')b.innerHTML=assetOr('assets/objects/papierschluessel.png',assetOr('assets/objects/schluessel.png',symbol('key')));else if(id==='invitation')b.innerHTML=assetOr('assets/objects/brief-versiegelt.png',symbol('seal'));else if(id==='crossbowToken')b.innerHTML=symbol('crossbow');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
   if(selectedItem)button('Auswahl aufheben',()=>{selectedItem=null;closeDialog();render();notify('Auswahl aufgehoben.');},root);
  });
 }

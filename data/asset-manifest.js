@@ -1,4 +1,13 @@
 export const AVAILABLE_ASSETS = [
+  "assets/finale/bilderrahmen-links.png",
+  "assets/finale/bilderrahmen-mitte.png",
+  "assets/finale/bilderrahmen-rechts.png",
+  "assets/finale/stoff-links.png",
+  "assets/finale/stoff-mitte.png",
+  "assets/finale/stoff-rechts.png",
+  "assets/finale/geschenk-hintergrund.webp",
+  "assets/finale/gutschein-pergament.png",
+  "assets/finale/siegel-basis.png",
   "assets/objects/zielscheibe-holz.png",
   "assets/objects/notenblatt-leer.png",
   "assets/objects/orgelleiste-leer.png",

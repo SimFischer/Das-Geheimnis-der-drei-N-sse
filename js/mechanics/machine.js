@@ -1,3 +1,4 @@
+import {sealArt} from '../ui/seal.js';
 import {RULE_VERSION,MACHINE_INTRO,MODULES,STATUS,CABLE_COLORS,SIGNS,SHAPES,MEMORY_KEYS,START,stampSvg} from '../../data/machine.js';
 import {TRACKS,TARGET_MATRIX} from '../../data/music.js';
 import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
@@ -136,7 +137,7 @@ export function mount({root,getState,dispatch,services,signal,setContext,onHall}
   const train=AVAILABLE_ASSETS.includes('assets/objects/modellzug.png')?'<img class="mm-train" alt="" src="assets/objects/modellzug.png">':'';
   const con=root.querySelector('.mm-console');
   const o=document.createElement('div');o.className='mm-overlay mm-finale';
-  o.innerHTML='<div class="mm-awake-lamps">'+MODULES.map(()=>'<span class="mm-lamp on big"><i></i></span>').join('')+'</div><svg class="mm-gold" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30Q50-10 96 30"/><path d="M4 30Q50 6 96 30"/></svg><div class="mm-compartment"><div class="mm-niche"><span class="mm-seal">'+symbol('seal')+'</span></div><div class="mm-drawer"><span>MM · 03</span></div></div><div class="mm-track"><i class="mm-rail"></i>'+train+'</div><p class="mm-finale-text" aria-live="polite"></p><div class="mm-finale-actions"></div>';
+  o.innerHTML='<div class="mm-awake-lamps">'+MODULES.map(()=>'<span class="mm-lamp on big"><i></i></span>').join('')+'</div><svg class="mm-gold" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30Q50-10 96 30"/><path d="M4 30Q50 6 96 30"/></svg><div class="mm-compartment"><div class="mm-niche"><span class="mm-seal">'+sealArt(2)+'</span></div><div class="mm-drawer"><span>MM · 03</span></div></div><div class="mm-track"><i class="mm-rail"></i>'+train+'</div><p class="mm-finale-text" aria-live="polite"></p><div class="mm-finale-actions"></div>';
   hands?.remove();con.append(o);con.classList.add('awake');
   const text=o.querySelector('.mm-finale-text'),actions=o.querySelector('.mm-finale-actions'),gold=[...o.querySelectorAll('.mm-gold path')],drawer=o.querySelector('.mm-drawer'),seal=o.querySelector('.mm-seal'),trainEl=o.querySelector('.mm-train');
   const wait=ms=>new Promise(r=>{const t=setTimeout(r,reduced()?Math.min(ms,150):ms);c.signal.addEventListener('abort',()=>{clearTimeout(t);r();},{once:true});});

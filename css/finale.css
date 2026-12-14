@@ -154,6 +154,52 @@ dialog .fv-card{width:100%;aspect-ratio:1.75;box-shadow:inset 0 0 70px rgb(120 8
 dialog .fin-actions{margin-top:14px}
 dialog .fin-btn{background:#3b2a16;color:#f6e3b6}
 
+/* Delivered packages 10A–C. Original canvases, no baked text or image edits. */
+.gold-seal{position:relative;display:inline-grid;place-items:center;width:100%;height:100%;aspect-ratio:1;container-type:inline-size;vertical-align:middle}
+.gold-seal>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;pointer-events:none}
+.gold-seal>b,.fs-seal .gold-seal>b{position:relative;inset:auto;font:700 37cqw/1 'Cormorant Garamond',Georgia,serif;color:#68400e;text-shadow:0 1px 0 #ffe6a1,0 -1px 1px #75451466}
+.fs-seal{background:none;box-shadow:none;border-radius:0}
+.fc-socket .fs-seal{inset:5.45%}
+.ft-seal .fs-seal,.ft-seal[aria-pressed=true] .fs-seal{box-shadow:none}
+.ft-seal[aria-pressed=true] .gold-seal{filter:drop-shadow(0 0 9px #ffe2a5)}
+.fc-socket.lit .fs-seal{box-shadow:none;filter:brightness(1.13) drop-shadow(0 0 9px #ffda8b)}
+.item>.gold-seal{width:64px;height:64px;flex-shrink:0}
+.safe-seal>.gold-seal{width:100px;height:100px}
+.mm-seal>.gold-seal{width:100%;height:100%}
+.chest-mount{position:relative;display:block;width:100%;aspect-ratio:3/2}
+.chest-mount>.material{position:absolute;inset:0;width:100%;height:100%}
+.chest-art .chest-mount .seal-slot{position:absolute;transform:translate(-50%,-50%);width:16.2133%;height:auto;min-width:0;aspect-ratio:1;padding:0;border:0;background:none;box-shadow:none;z-index:2}
+.chest-art .chest-mount .seal-slot.filled{background:none;box-shadow:none}
+.fin-world{z-index:1}
+.fin[data-mode=cinema] .fin-world{background:transparent!important}
+.fin-backdrop{inset:auto;z-index:0;object-fit:contain;pointer-events:none}
+.fin:has(.fin-box.lit)>.fin-backdrop{opacity:1}
+.fin:has(.fin-box.lit)>.fin-vig{opacity:.55}
+.fin[data-mode=cinema] .fin-world>:not(.fc){opacity:0!important;transition:opacity 3s ease}
+.ff-frame-img{object-fit:contain}
+/* Frame occupies x50..1050/y50..1300 within the 1100x1375 cloth canvas. */
+.ff-veil{inset:-4% -5% -6%}
+.ff-cloth.raster img{object-fit:contain}
+.ff-cloth.raster{filter:drop-shadow(0 4px 5px #14090688)}
+.ff.unveiled .ff-cloth.raster{animation-timing-function:cubic-bezier(.36,.02,.67,.45)}
+.ff-0.unveiled .ff-cloth{animation-name:clothDownAlt}
+.ff-1.unveiled .ff-cloth{animation-name:clothDown}
+.ff-2.unveiled .ff-cloth{animation-name:clothDownAlt}
+.parch.raster{background-color:transparent;border-radius:0;box-shadow:none;filter:drop-shadow(0 16px 30px #0008)}
+.fl-sheet.raster{width:min(1000px,96vw,calc((100svh - 104px)*1.5));aspect-ratio:3/2;max-height:none;padding:clamp(30px,6vh,52px) 15%;font-size:clamp(18px,min(1.9vw,2.6vh),23px);line-height:1.22;overflow:visible}
+.fl-sheet.raster>.orn-divider{display:none}
+.fl-sheet.raster p{line-height:1.22;margin-bottom:.28em}
+.fl-sheet.raster .fl-close{margin-top:.4em!important}
+.fl-sheet.raster .fl-sign{font-size:1.3em}
+.fin-letter .fin-sheetwrap{gap:12px;max-height:none}
+.fl-actions{position:static}
+.fv-triptych>span{position:relative;flex:1;aspect-ratio:4/5}
+.fv-triptych>span:nth-child(2){flex:1.22}
+.fv-triptych>span>i{position:absolute;inset:8%;background:linear-gradient(150deg,#fff1ce,#d9ba80)}
+.fv-triptych>span>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fin-btn,.fin-corner .fin-btn{min-height:48px}
+@media(max-height:620px){.fl-sheet.raster{width:min(1000px,94vw);aspect-ratio:auto;max-height:calc(100svh - 90px);overflow:auto;padding:30px 9%;background-size:100% 100%}.fl-sheet.raster p{font-size:18px}}
+
 /* Instant states and reduced motion */
 .fin.instant,.fin.instant *{transition:none!important}
 .fin.calm *,.fin.calm{animation:none!important}
@@ -177,8 +223,8 @@ body[data-reduced=true] .hall-fx *{animation:none!important}body[data-reduced=tr
 @keyframes beckon{0%,100%{filter:drop-shadow(0 10px 18px rgb(0 0 0/.55))}50%{filter:drop-shadow(0 10px 18px rgb(0 0 0/.55)) drop-shadow(0 0 14px rgb(255 210 120/.55))}}
 @keyframes surfaceGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}
 @keyframes sheen{0%{background-position:110% 0,0 0,0 0,0 0}100%{background-position:-10% 0,0 0,0 0,0 0}}
-@keyframes clothDown{0%{transform:none;opacity:1}14%{transform:translateY(-2.5%) scaleY(1.015);opacity:1}38%{transform:translateY(9%) rotateX(-7deg) skewX(1deg) scaleY(.98);opacity:1}100%{transform:translateY(118%) rotateX(-26deg) skewX(3deg) scaleY(.84);opacity:0}}
-@keyframes clothDownAlt{0%{transform:none;opacity:1}14%{transform:translateY(-2.5%) scaleY(1.015);opacity:1}38%{transform:translateY(9%) rotateX(-7deg) skewX(-1deg) scaleY(.98);opacity:1}100%{transform:translateY(118%) rotateX(-26deg) skewX(-3deg) scaleY(.84);opacity:0}}
+@keyframes clothDown{0%{transform:none;opacity:1}14%{transform:translateY(-2.5%) scaleY(1.015);opacity:1}38%{transform:translateY(9%) rotateX(-7deg) skewX(1deg) scaleY(.98);opacity:1}65%{transform:translateY(48%) rotateX(-15deg) rotate(1deg) scaleY(.9);opacity:1}84%{transform:translateY(89%) rotateX(-25deg) skewX(2deg) scaleY(.68);opacity:.85}100%{transform:translateY(125%) rotateX(-30deg) skewX(3deg) scaleY(.4);opacity:0}}
+@keyframes clothDownAlt{0%{transform:none;opacity:1}14%{transform:translateY(-2.5%) scaleY(1.015);opacity:1}38%{transform:translateY(9%) rotateX(-7deg) skewX(-1deg) scaleY(.98);opacity:1}65%{transform:translateY(48%) rotateX(-15deg) rotate(-1deg) scaleY(.9);opacity:1}84%{transform:translateY(89%) rotateX(-25deg) skewX(-2deg) scaleY(.68);opacity:.85}100%{transform:translateY(125%) rotateX(-30deg) skewX(-3deg) scaleY(.4);opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
 @media print{

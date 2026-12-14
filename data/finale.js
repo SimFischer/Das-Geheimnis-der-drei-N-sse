@@ -23,8 +23,9 @@ export const FINALE_TEXT={
  },
  voucher:{title:'Ein Geschenk für euer Zuhause',main:'Ein dreiteiliges Wandbild nach eurer Wahl',sub:'Gemeinsam ausgesucht. Von Herzen geschenkt.'}
 };
-// Final illustrations replace the programmatic placeholders as soon as they are listed in data/asset-manifest.js.
+// Original finale illustrations; full canvases are registered without cropping.
 export const FINALE_ASSETS={
+ seal:'assets/finale/siegel-basis.png',
  chestBase:'assets/objects/weihnachtskiste-korpus.png',
  chestLid:'assets/objects/weihnachtskiste-deckel.png',
  frames:['assets/finale/bilderrahmen-links.png','assets/finale/bilderrahmen-mitte.png','assets/finale/bilderrahmen-rechts.png'],

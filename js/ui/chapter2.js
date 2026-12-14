@@ -1,3 +1,4 @@
+import {sealArt} from './seal.js';
 import {GUESTS,INTRO,REVEAL,EVIDENCE,PROMPTS,C2_HINTS} from '../../data/chapter2.js';
 import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
 import {mount as wardrobe} from '../mechanics/wardrobe.js';
@@ -69,13 +70,13 @@ export function createChapter2(api){
  function chest(){
   setContext('fairytale');
   if(!getState().solved.includes('investigation'))return notify('Die Hüterin weiß, wie ihr die Truhe öffnen könnt.');
-  if(getState().solved.includes('fairytale'))return reward('Siegel II ist gefunden','Die dritte Nuss wartet in der Halle.',materialArt('fairytale',{open:true}),()=>scene('hall'),symbol('seal'));
+  if(getState().solved.includes('fairytale'))return reward('Siegel II ist gefunden','Die dritte Nuss wartet in der Halle.',materialArt('fairytale',{open:true}),()=>scene('hall'),sealArt(1));
   if(getState().chapter2.creativity.values.some(v=>v===null))return creative();
   const digits=Array.from({length:10},(_,i)=>({id:String(i),label:String(i),icon:false}));
   mechanic('Die Märchentruhe',lock,{
    definition:{options:Array.from({length:4},()=>digits),submitLabel:'Märchentruhe öffnen'},
    getValues:()=>getState().chapter2.chest,onChange:(index,delta)=>dispatch({type:'c2.chestWheel',index,delta}),
-   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',materialArt('fairytale'),()=>scene('hall'),symbol('seal'));}
+   onTry:()=>{if(dispatch({type:'c2.chestCheck'}).ok)reward('Das zweite goldene Siegel','Die Märchentruhe öffnet sich im warmen Licht. Nehmt Siegel II mit zurück zur Weihnachtshalle.',materialArt('fairytale'),()=>scene('hall'),sealArt(1));}
   });
   button('Gewürfelte Vorgaben ansehen',creative,document.querySelector('#dialog-body'));
  }
