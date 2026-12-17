@@ -408,7 +408,7 @@ Alle Räume tatsächlich bei 1024×768 im Browser gesichtet; Ballsaal maskiert/e
 
 **Web-Kopien:** Das Spiel lädt die verkleinerten WebP-Dateien aus assets/finale/web/ (Pfade in data/finale.js). Wird ein Original in assets/finale/ ersetzt, muss auch die gleichnamige Web-Kopie neu erzeugt werden.
 
-**Laufendes Paar im Winterdorf:** assets/characters/dorf-mann.png und dorf-frau.png, je 1024×1024 mit Alpha, Raster 4×4 (Zeilen: nach unten, links, rechts, oben; je vier Laufphasen; Füße bei 92 % der Zellhöhe). Aktiv, sobald beide in data/asset-manifest.js stehen; bis dahin läuft dorf-figur.png.
+**Laufendes Paar im Winterdorf:** assets/characters/dorf-mann.webp und dorf-frau.webp, je 1024×1024 mit Alpha, Raster 4×4 (Zeilen: nach unten, links, rechts, oben; je vier Laufphasen; Füße bei 92 % der Zellhöhe). Aktiv, sobald beide in data/asset-manifest.js stehen; bis dahin läuft dorf-figur.png.
 
 Pakete 10A–C sind integriert: drei Rahmen und Tücher, Präsentationshintergrund, Gutscheinpergament und siegel-basis.png (512×512, sichtbarer Kreis 16–496). Das gemeinsame Raster-Siegel trägt römische HTML-Ziffern in Belohnungen, Inventar, Kiste und Finale; Positionen, Zeiten und Texte stehen getrennt in data/finale.js, Animation und Interaktion in js/ui/finale.js und css/finale.css. Vorhandene Kistenebenen (weihnachtskiste-korpus.png, weihnachtskiste-deckel.png, gemeinsame 1200×800-Leinwand) bleiben unverändert.
 

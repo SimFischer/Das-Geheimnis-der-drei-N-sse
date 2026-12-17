@@ -47,7 +47,7 @@ export const AVAILABLE_ASSETS = [
   "assets/objects/maerchentruhe.png",
   "assets/objects/maerchentruhe-korpus.png",
   "assets/objects/maerchentruhe-deckel.png",
-  "assets/characters/dorf-figur.png",
+  "assets/characters/dorf-figur.png","assets/characters/dorf-mann.webp","assets/characters/dorf-frau.webp",
   "assets/characters/gast-eule-enttarnt.png",
   "assets/characters/gast-eule.png",
   "assets/characters/gast-fuchs.png",

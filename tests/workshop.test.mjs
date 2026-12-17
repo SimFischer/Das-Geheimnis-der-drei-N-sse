@@ -5,7 +5,7 @@ import {valid,createPersistence,KEY} from '../js/core/save.js';
 import {CONTENT_VERSION} from '../data/game.js';
 import {WREATH,blankDocument,STENCILS,STENCIL_SOLUTION} from '../data/workshop.js';
 import {wreathMatch,layersCorrect,overlap} from '../js/mechanics/paper-rules.js';
-import {VILLAGE,DESTINATIONS} from '../data/village.js';
+import {VILLAGE,DESTINATIONS} from '../data/village.js';import {stroll} from '../js/core/navigation.js';
 import {route,free,lineFree} from '../js/core/navigation.js';
 import {maskPath} from '../js/ui/paper-art.js';
 import {CAROLS,shuffleCards,ORGAN_CODE,BELL_SEQUENCES,TRACKS} from '../data/music.js';
@@ -63,7 +63,8 @@ test('migration of phase-II progress preserves seals, clues, position schema; co
 });
 test('village destinations reachable in every direction; no segments cross inflated colliders',()=>{
  const starts=[VILLAGE.start,...DESTINATIONS.map(d=>d.entrance)];
- for(const start of starts)for(const d of DESTINATIONS){const path=route(start,d.entrance);assert.ok(path.length,d.id);let previous=start;for(const p of path){assert.ok(free(p));assert.ok(lineFree(previous,p));previous=p;}assert.deepEqual(path.at(-1),d.entrance);}
+ for(const start of starts)for(const d of DESTINATIONS){const path=route(start,d.entrance);assert.ok(path.length,d.id);let previous=start;for(const p of path){assert.ok(free(p));assert.ok(lineFree(previous,p));previous=p;}assert.deepEqual(path.at(-1),d.entrance);
+  const walk=stroll(start,d.entrance);previous=start;for(const p of walk){assert.ok(free(p));assert.ok(lineFree(previous,p));previous=p;}assert.deepEqual(walk.at(-1),d.entrance);if(start!==d.entrance)assert.ok(walk.length>4,'follows the street to '+d.id);}
  assert.equal(free({x:200,y:300}),false);assert.deepEqual(route({x:200,y:300},VILLAGE.start),[]);assert.ok(route(VILLAGE.start,{x:200,y:300}).every(free));
 });
 test('locked access, out of order tasks, invalid position and premature collection rejected',()=>{
