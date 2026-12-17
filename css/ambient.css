@@ -1,0 +1,24 @@
+/* Living light above the painted scenes (js/ui/ambient.js). Only transform and opacity animate, to stay light on an iPad. */
+.ambient{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;container-type:inline-size}
+.ambient i{display:block;position:absolute}
+.amb-candle{width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;border-radius:50%;background:radial-gradient(closest-side,rgb(255 240 190/.6),rgb(255 196 92/.26) 34%,rgb(255 160 60/.08) 62%,transparent);animation:ambFlicker var(--d,2.4s) ease-in-out var(--o,0s) infinite}
+.amb-lamp{width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;background:radial-gradient(closest-side,rgb(255 220 150/.26),rgb(255 186 90/.14) 45%,transparent);animation-name:ambGlow;animation-duration:calc(var(--d,2.4s)*1.8)}
+.amb-fire{position:absolute}
+.amb-heat{inset:-90% -110%;background:radial-gradient(closest-side,rgb(255 176 74/.4),rgb(255 130 40/.14) 52%,transparent);animation:ambGlow 1.9s ease-in-out infinite}
+.amb-flame{inset:0;transform-origin:50% 92%;-webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 54%,#000 45%,transparent);mask-image:radial-gradient(ellipse 48% 50% at 50% 54%,#000 45%,transparent);animation:ambFlame 1.15s ease-in-out infinite alternate}
+.amb-flame.two{opacity:.55;animation:ambFlameTwo .83s ease-in-out -.3s infinite alternate}
+.amb-ember{bottom:22%;width:.34cqw;height:.34cqw;border-radius:50%;background:#ffd88a;box-shadow:0 0 .5cqw #ff9d3c;opacity:0;animation:ambEmber var(--d,3s) ease-out var(--o,0s) infinite}
+.amb-window{position:absolute;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 56% 56% at 50% 46%,#000 62%,transparent);mask-image:radial-gradient(ellipse 56% 56% at 50% 46%,#000 62%,transparent)}
+.amb-window>i,.amb-snow>i{left:0;right:0;top:-160px;bottom:0;background-image:radial-gradient(circle at 20% 30%,#fffe 1.3px,transparent 2.2px),radial-gradient(circle at 70% 75%,#fffa 1.2px,transparent 2px),radial-gradient(circle at 48% 8%,#fff8 .8px,transparent 1.6px);background-size:53px 80px,71px 160px,37px 40px;animation:ambSnow 13s linear infinite}
+.amb-snow{position:absolute;inset:0}
+.amb-snow>i{top:-240px;background-image:radial-gradient(circle at 22% 30%,#ffffffd9 1.5px,transparent 2.6px),radial-gradient(circle at 74% 70%,#ffffffa6 1.1px,transparent 2px);background-size:131px 240px,89px 120px;animation:ambSnowWide 17s linear infinite}
+.amb-snow>i+i{background-position:40px 60px,15px 30px;background-size:197px 240px,151px 240px;opacity:.75;animation-duration:26s}
+@keyframes ambFlicker{0%,100%{opacity:.72;transform:scale(.96)}22%{opacity:1;transform:scale(1.07,1.12)}41%{opacity:.62;transform:scale(.93)}63%{opacity:.95;transform:scale(1.03,1.08)}80%{opacity:.78;transform:scale(1)}}
+@keyframes ambGlow{0%,100%{opacity:.6}35%{opacity:1}60%{opacity:.74}80%{opacity:.95}}
+@keyframes ambFlame{0%{transform:scale(1,.97) skewX(-2deg)}45%{transform:scale(.96,1.1) skewX(3deg)}100%{transform:scale(1.04,1.03) skewX(-4deg)}}
+@keyframes ambFlameTwo{0%{transform:scale(.9,1.14) skewX(5deg)}100%{transform:scale(1.05,.95) skewX(-6deg)}}
+@keyframes ambEmber{0%{opacity:0;transform:none}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translate(var(--sx,6px),-7cqw)}}
+@keyframes ambSnow{to{transform:translate3d(0,160px,0)}}
+@keyframes ambSnowWide{to{transform:translate3d(0,240px,0)}}
+@media(prefers-reduced-motion:reduce){.ambient *{animation:none!important}.amb-ember,.amb-snow{display:none}}
+body[data-reduced=true] :is(.amb-ember,.amb-snow){display:none}

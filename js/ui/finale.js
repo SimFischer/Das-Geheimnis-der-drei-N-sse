@@ -5,9 +5,13 @@ import {FINALE_TEXT as T,FINALE_ASSETS as A,FINALE_MUSIC,CHEST_LAYOUT as CL,FRAM
 import {sealArt as goldSeal} from './seal.js';
 import {AVAILABLE_ASSETS} from '../../data/asset-manifest.js';
 import {esc,openDialog,button} from './dom.js';
+import {dropCloth} from './cloth.js';
 
 const SEALS=['seal1','seal2','seal3'],ROMAN=['I','II','III'],SIDES=['links','in der Mitte','rechts'];
 const has=p=>AVAILABLE_ASSETS.includes(p);
+// Decode every finale illustration ahead of time, so nothing pops in during the sequence.
+let warm=null;
+const preload=()=>warm||=Promise.all([A.backdrop,A.parchment,A.seal,A.chestBase,A.chestLid,...A.frames,...A.cloths].filter(has).map(p=>{const i=new Image();i.src=p;return i.decode().then(()=>i,()=>null);}));
 const img=(p,cls)=>'<img class="'+cls+'" alt="" src="'+p+'" draggable="false">';
 const sealArt=i=>'<span class="fs-seal">'+goldSeal(i)+'</span>';
 const ORN='<defs><linearGradient id="fin-gold" x1="0" x2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#ffcf63"/><stop offset="1" stop-color="#fff0b8"/></linearGradient><filter id="fin-glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#fin-glow)" fill="none" stroke="url(#fin-gold)" stroke-linecap="round"><path class="fo-frame" pathLength="1" d="M122 392H1078Q1090 392 1090 404V686Q1090 698 1078 698H122Q110 698 110 686V404Q110 392 122 392Z"/><path class="fo-rim" pathLength="1" d="M72 346H1128"/><path class="fo-vine" pathLength="1" d="M146 668C176 590 128 520 168 470S250 440 236 482"/><path class="fo-vine" pathLength="1" d="M1054 668C1024 590 1072 520 1032 470S950 440 964 482"/><path class="fo-vine" pathLength="1" d="M372 654Q600 596 828 654"/><path class="fo-link" pathLength="1" d="M312 520Q455 450 598 520"/><path class="fo-link" pathLength="1" d="M598 520Q742 450 885 520"/></g>';
@@ -61,6 +65,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
  // Hall transformation once all three seals are earned.
  function decorate(root){
   if(cur&&!cur.restage())cur.close();
+  if(st().seals.earned.length>1)preload();
   const s=st(),stage=root.querySelector('.stage');if(!stage||s.scene!=='hall'||!awake(s))return;
   const c=stage.querySelector('[data-hotspot="chest"]');
   stage.classList.add('hall-awake');stage.classList.toggle('hall-gifted',s.finale.completed);
@@ -81,7 +86,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   openDialog(T.voucher.title,root=>{root.insertAdjacentHTML('beforeend',voucherHTML());const a=document.createElement('div');a.className='fin-actions';root.append(a);button('Drucken',()=>printCard(root.querySelector('.fv-card')),a,'fin-btn');});
  }
  function open({inserted=null}={}){
-  if(cur)return;
+  if(cur)return;preload();
   let stage=document.querySelector('#main .stage'),hot=stage?.querySelector('[data-hotspot="chest"]');
   const mat=hot?.querySelector('.material')||hot;if(!stage||!mat)return;
   const s=st(),calm=reduced(),sr0=stage.getBoundingClientRect(),mr=mat.getBoundingClientRect();
@@ -94,7 +99,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   for(const n of world.children){n.inert=true;n.setAttribute('aria-hidden','true');}
   const layered=has(A.chestBase)&&has(A.chestLid);
   world.insertAdjacentHTML('beforeend','<div class="fin-dim"></div><div class="fc" style="--energy:'+s.seals.inserted.length/3+'"><div class="fc-aura"></div>'+img(layered?A.chestBase:'assets/objects/weihnachtskiste.png','fc-base')+'<div class="fc-inner"></div><svg class="fc-orn" viewBox="0 0 1200 800" aria-hidden="true">'+ORN+'</svg>'+CL.sockets.map((p,i)=>'<button type="button" class="fc-socket'+(s.seals.inserted.includes(SEALS[i])?' filled':'')+'" style="left:'+p.x+'%;top:'+p.y+'%;width:'+(CL.socketSize+3)+'%" aria-label="Vertiefung '+ROMAN[i]+'"><i class="fc-mark">'+ROMAN[i]+'</i>'+sealArt(i)+'<i class="fc-pulse"></i></button>').join('')+'<div class="fc-seam"></div>'+(layered?img(A.chestLid,'fc-lid'):'')+'</div>');
-  if(has(A.backdrop))el.append(Object.assign(document.createElement('img'),{src:A.backdrop,className:'fin-backdrop',alt:''}));
+  if(has(A.backdrop))el.append(Object.assign(document.createElement('img'),{src:A.backdrop,className:'fin-backfill',alt:''}),Object.assign(document.createElement('img'),{src:A.backdrop,className:'fin-backdrop',alt:''}));
   el.append(world);
   const frameArt=i=>(has(A.frames[i])?img(A.frames[i],'ff-frame-img'):'<span class="ff-frame"></span>');
   const clothArt=i=>has(A.cloths[i])?'<span class="ff-cloth raster">'+img(A.cloths[i],'')+'</span>':'<span class="ff-cloth"></span>';
@@ -102,7 +107,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   el.insertAdjacentHTML('beforeend','<div class="fin-vig"></div><div class="fin-box">'+'<div class="fin-halo"></div><div class="fin-rays"></div>'
    +FRAME_LAYOUT.map((f,i)=>'<button type="button" class="ff ff-'+i+'" style="left:'+f.x+'%;top:'+f.y+'%;width:'+f.w+'%;--tilt:'+f.tilt+'deg;--delay:'+delays[i]*TM.riseStagger+'s" aria-label="Verhülltes Bild '+SIDES[i]+'"><span class="ff-rise"><span class="ff-body"><span class="ff-surface"></span>'+frameArt(i)+'<span class="ff-veil">'+clothArt(i)+'</span></span></span></button>').join('')
    +'<ol class="fin-lines">'+T.lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol></div><canvas class="fin-motes" aria-hidden="true"></canvas>'
-   +'<div class="fin-ui"><p class="fin-prompt">'+esc(T.prompt)+'</p><div class="fin-corner"><button type="button" class="fin-btn fin-skip">Überspringen</button><button type="button" class="fin-btn fin-close">Zur Halle</button></div><p class="fin-say" aria-live="polite"></p><div class="fin-tray" role="group" aria-label="Eure Siegel"></div><button type="button" class="fin-btn fin-go gold" hidden>Kiste öffnen</button><div class="fin-done"></div></div>'
+   +'<div class="fin-ui"><p class="fin-prompt">'+esc(T.prompt)+'</p><div class="fin-corner"><button type="button" class="fin-btn fin-skip">Überspringen</button><button type="button" class="fin-btn fin-close">Zur Halle</button></div><p class="fin-say" aria-live="polite"></p><div class="fin-tray" role="group" aria-label="Eure Siegel"></div><button type="button" class="fin-btn fin-sound" hidden>Musik einschalten</button><button type="button" class="fin-btn fin-go gold" hidden>Kiste öffnen</button><div class="fin-done"></div></div>'
    +'<section class="fin-letter" aria-label="Ein Brief von Sven und Simon"><div class="fin-sheetwrap"><article class="fl-sheet parch'+parchStyle()+'">'+letterHTML()+'</article><div class="fin-actions fl-actions"></div></div></section>'
    +'<section class="fin-voucher" aria-label="'+esc(T.voucher.title)+'"><div class="fin-sheetwrap">'+voucherHTML()+'<div class="fin-actions fv-actions"></div></div></section>');
   document.body.append(el);
@@ -146,7 +151,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   }
   function resetVisual(){
    chest.classList.remove('awake','linked','seams','open','flash');sockets.forEach(x=>x.classList.remove('lit','pulse'));box.classList.remove('lit','risen');
-   frames.forEach((f,i)=>{f.classList.remove('unveiled','bare');f.setAttribute('aria-label','Verhülltes Bild '+SIDES[i]);});lines.forEach(l=>l.classList.remove('on'));motes.drop('dust');motes.drop('seam');
+   frames.forEach((f,i)=>{f.classList.remove('unveiled','bare','falling');f.querySelector('.ff-fall')?.remove();f.setAttribute('aria-label','Verhülltes Bild '+SIDES[i]);});lines.forEach(l=>l.classList.remove('on'));motes.drop('dust');motes.drop('seam');
   }
   // ---- Insert the seals (drag or tap) ----
   function tray(){
@@ -157,7 +162,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
     b.setAttribute('aria-label',earned?'Goldenes Siegel '+ROMAN[i]:'Siegel '+ROMAN[i]+' – noch nicht gefunden');b.setAttribute('aria-pressed','false');b.innerHTML=sealArt(i);t.append(b);if(earned)bindSeal(b,i);
    });
    t.hidden=!t.children.length;
-   if(SEALS.every(id=>s.seals.inserted.includes(id))){t.hidden=true;say('');q('.fin-prompt').classList.add('on');later(.9,()=>{const g=q('.fin-go');g.hidden=false;g.focus({preventScroll:true});});}
+   if(SEALS.every(id=>s.seals.inserted.includes(id))){t.hidden=true;say('');q('.fin-prompt').classList.add('on');later(.9,()=>{const g=q('.fin-go');g.hidden=false;q('.fin-sound').hidden=!st().settings.muted;g.focus({preventScroll:true});});}
    else say(SEALS.some(id=>s.seals.earned.includes(id)&&!s.seals.inserted.includes(id))?'Zieht jedes Siegel in seine Vertiefung – oder tippt erst auf ein Siegel und dann auf seinen Platz.':'Die übrigen Siegel verbergen sich noch im Herrenhaus.');
   }
   function choose(i){
@@ -214,7 +219,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
    try{
     await wait(TM.camera*.8,sig);chest.classList.add('awake');
     for(let i=0;i<3;i++){sockets[i].classList.add('lit');motes.burst(vrect(sockets[i]),10,{speed:34,life:2.6,size:5});await wait(TM.sealStep,sig);}
-    chest.classList.add('linked');await wait(TM.lines,sig);
+    chest.classList.add('linked');await wait(TM.lines,sig);await Promise.race([preload(),wait(8,sig)]);
     chest.classList.add('seams');ramp(ML.open,TM.seams+TM.lid);motes.drop('hall');motes.set('seam',{rect:seamRect,rate:12,speed:22,life:3.2,size:4,drift:18});await wait(TM.seams,sig);
     chest.classList.add('open');box.classList.add('lit');motes.drop('seam');motes.set('dust',{rect:openRect,rate:24,speed:52,life:4.5,size:5,drift:34});await wait(TM.lid,sig);
     box.classList.add('risen');ramp(ML.reveal,TM.rise);await wait(TM.rise+TM.riseStagger*2,sig);
@@ -225,6 +230,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   function reveal(i){
    const f=frames[i];if(el.dataset.stage!=='reveal'||f.classList.contains('unveiled'))return;
    if(!replaying&&!st().finale.revealed.includes(i)&&!dispatch({type:'finale.reveal',index:i}).ok)return;
+   if(!calm){const c=f.querySelector('.ff-cloth.raster img');if(c&&dropCloth(f.querySelector('.ff-veil'),c,{side:i-1,seconds:TM.cloth}))f.classList.add('falling');}
    f.classList.add('unveiled');f.setAttribute('aria-label','Bild '+SIDES[i]+' – enthüllt');say('');
    const r=f.getBoundingClientRect();motes.burst({x:r.left+r.width*.1,y:r.top+r.height*.55,w:r.width*.8,h:r.height*.4},28,{speed:46,life:3.2,size:4.5,drift:26});
    const shown=frames.filter(x=>x.classList.contains('unveiled')).length;lines[shown-1]?.classList.add('on');
@@ -233,7 +239,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   frames.forEach((f,i)=>f.addEventListener('click',()=>reveal(i)));
   function begin(){
    if(!st().finale.started&&!dispatch({type:'finale.start'}).ok)return;
-   q('.fin-prompt').classList.remove('on');q('.fin-go').hidden=true;music();ramp(ML.awaken,4);setMode('cinema',TM.camera);play();
+   q('.fin-prompt').classList.remove('on');q('.fin-go').hidden=q('.fin-sound').hidden=true;music();ramp(ML.awaken,4);setMode('cinema',TM.camera);play();
   }
   function skip(){
    if(mode!=='cinema'||!['play','reveal','lines'].includes(el.dataset.stage))return;
@@ -255,6 +261,7 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
   button('Drucken',()=>printCard(q('.fin-voucher .fv-card')),va,'fin-btn');button('Brief erneut lesen',showLetter,va,'fin-btn');button(T.replay,replay,va,'fin-btn');button('Zur Halle',close,va,'fin-btn gold');
   const dn=q('.fin-done');button(T.voucherButton,showVoucher,dn,'fin-btn gold');button('Brief lesen',showLetter,dn,'fin-btn');button(T.replay,replay,dn,'fin-btn');
   q('.fin-close').onclick=close;q('.fin-skip').onclick=skip;q('.fin-go').onclick=begin;
+  q('.fin-sound').onclick=()=>{const s=st().settings;if(!dispatch({type:'settings',value:{...s,muted:false}}).ok)return;services.tone(523);q('.fin-sound').hidden=true;q('.fin-go').focus({preventScroll:true});};
   addEventListener('resize',()=>layout(0),{signal:life.signal});
   el.addEventListener('scroll',()=>{el.scrollTop=el.scrollLeft=0;},{signal:life.signal});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;e.preventDefault();if(mode==='cinema'&&['play','reveal','lines'].includes(el.dataset.stage))skip();else close();},{signal:life.signal});

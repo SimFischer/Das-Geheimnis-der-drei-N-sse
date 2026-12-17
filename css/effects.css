@@ -1,5 +1,1 @@
-/* Functional snow layer, independent from replaceable scene images. */
-.stage[data-scene="exterior"]::after{content:"";position:absolute;inset:-40% 0 0;pointer-events:none;background-image:radial-gradient(circle,#fff9 1.5px,transparent 2.5px),radial-gradient(circle,#fff6 1px,transparent 2px);background-size:95px 115px,140px 160px;animation:snowfall 15s linear infinite;z-index:3}
-@keyframes snowfall{to{transform:translateY(25%)}}
 body[data-reduced="true"] *,body[data-reduced="true"] *::after{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.stage::after{animation:none!important}}

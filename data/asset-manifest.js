@@ -4,7 +4,7 @@ export const AVAILABLE_ASSETS = [
   "assets/finale/bilderrahmen-rechts.png",
   "assets/finale/stoff-links.png",
   "assets/finale/stoff-mitte.png",
-  "assets/finale/stoff-rechts.png",
+  "assets/finale/stoff-rechts.png","assets/finale/web/bilderrahmen-links.webp","assets/finale/web/bilderrahmen-mitte.webp","assets/finale/web/bilderrahmen-rechts.webp","assets/finale/web/gutschein-pergament.webp","assets/finale/web/siegel-basis.webp","assets/finale/web/stoff-links.webp","assets/finale/web/stoff-mitte.webp","assets/finale/web/stoff-rechts.webp",
   "assets/finale/geschenk-hintergrund.webp",
   "assets/finale/gutschein-pergament.png",
   "assets/finale/siegel-basis.png",

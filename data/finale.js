@@ -23,15 +23,15 @@ export const FINALE_TEXT={
  },
  voucher:{title:'Ein Geschenk für euer Zuhause',main:'Ein dreiteiliges Wandbild nach eurer Wahl',sub:'Gemeinsam ausgesucht. Von Herzen geschenkt.'}
 };
-// Original finale illustrations; full canvases are registered without cropping.
+// Web copies (assets/finale/web) of the original finale illustrations in assets/finale; full canvases are registered without cropping.
 export const FINALE_ASSETS={
- seal:'assets/finale/siegel-basis.png',
+ seal:'assets/finale/web/siegel-basis.webp',
  chestBase:'assets/objects/weihnachtskiste-korpus.png',
  chestLid:'assets/objects/weihnachtskiste-deckel.png',
- frames:['assets/finale/bilderrahmen-links.png','assets/finale/bilderrahmen-mitte.png','assets/finale/bilderrahmen-rechts.png'],
- cloths:['assets/finale/stoff-links.png','assets/finale/stoff-mitte.png','assets/finale/stoff-rechts.png'],
+ frames:['assets/finale/web/bilderrahmen-links.webp','assets/finale/web/bilderrahmen-mitte.webp','assets/finale/web/bilderrahmen-rechts.webp'],
+ cloths:['assets/finale/web/stoff-links.webp','assets/finale/web/stoff-mitte.webp','assets/finale/web/stoff-rechts.webp'],
  backdrop:'assets/finale/geschenk-hintergrund.webp',
- parchment:'assets/finale/gutschein-pergament.png',
+ parchment:'assets/finale/web/gutschein-pergament.webp',
  hall:'assets/scenes/weihnachtshalle.webp'
 };
 export const FINALE_MUSIC={path:'assets/audio/christmas/stille-nacht.mp3',preview:{start:0,seconds:0,reviewed:false}};
@@ -46,6 +46,6 @@ export const CHEST_LAYOUT={
 export const FRAME_LAYOUT=[{x:22,y:37,w:22,tilt:-1.2},{x:50,y:34,w:26,tilt:0},{x:78,y:37,w:22,tilt:1.2}];
 export const FRAME_RATIO=4/5;
 // Seconds; reduced motion collapses them to short cross-fades.
-export const FINALE_TIMING={camera:3.2,sealStep:.9,lines:1.8,seams:2.6,lid:3.6,rise:3.2,riseStagger:.5,cloth:2.2,letterDelay:2.2};
+export const FINALE_TIMING={camera:3.2,sealStep:.9,lines:1.8,seams:2.6,lid:3.6,rise:3.2,riseStagger:.5,cloth:2.6,letterDelay:2.2};
 // Music level (factor of the user's volume) per phase.
 export const MUSIC_LEVELS={awaken:.35,open:.7,reveal:.85,letter:.5};

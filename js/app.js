@@ -21,6 +21,7 @@ import {createMusicChapter} from './ui/music-chapter.js';
 import {bindAudioLifecycle} from './core/audio.js';
 import {materialArt,assetOr,decorateMaterials} from './ui/materials.js';
 import {createFinale} from './ui/finale.js';
+import {decorateAmbient} from './ui/ambient.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
 let selectedItem=null,context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[state.scene]||'prologue',hostUnlocked=false;
@@ -43,7 +44,7 @@ function dispatch(action){
  if(!result.ok){notify(result.message);return result;}
  state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
-function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);finale.decorate($('#main'));if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);decorateAmbient($('#main'),state.scene);finale.decorate($('#main'));if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
 function scene(id){villageInstance?.pause();services.stop();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
@@ -111,11 +112,23 @@ function rewardSafe(animate){
   return ()=>c.abort();
  });
 }
+// Asked once per device, before the first step inside: browsers only allow sound after a tap.
+const soundKey='drei-nuesse.soundAsked';let soundAsked=false;
+try{soundAsked=localStorage.getItem(soundKey)==='1';}catch{}
+function askSound(){
+ openDialog('Mit Klang spielen?',root=>{
+  paragraph(root,'In diesem Abenteuer warten Weihnachtslieder, Glocken und am Ende ein ganz besonderer Moment auf euch. Mit Klang ist es am schönsten.');
+  const actions=document.createElement('div');actions.className='actions';root.append(actions);
+  const go=muted=>{soundAsked=true;try{localStorage.setItem(soundKey,'1');}catch{}dispatch({type:'settings',value:{...state.settings,muted}});scene('hall');if(!muted)services.tone(523);};
+  button('Mit Klang eintreten',()=>go(false),actions,'primary');button('Ohne Klang',()=>go(true),actions);
+  const p=paragraph(root,'Ihr könnt das jederzeit in den Einstellungen ändern.');p.classList.add('muted');
+ });
+}
 function activate(id){
  if(music.activate(id))return;
  if(c3.activate(id))return;
  if(c2.activate(id))return;
- if(id==='entrance')return scene('hall');
+ if(id==='entrance')return state.settings.muted&&!soundAsked?askSound():scene('hall');
  if(id==='hall')return scene('hall');
  if(id==='letter')return letter();
  if(id==='nut1'){
@@ -192,7 +205,6 @@ function settings(){
   $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#reduce',root).checked=state.settings.reducedMotion;
   const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
-  paragraph(root,'Phase 3B+ · Spielbar bis zur Freischaltung der Kooperationsmaschine.');
   const reset=document.createElement('section');reset.className='restart-setting';root.append(reset);
   const title=document.createElement('h3');title.textContent='Noch einmal verzaubern lassen';reset.append(title);
   paragraph(reset,'Ein neuer Anfang am Herrenhaus. Eure Lautstärke, Bewegungseinstellung und persönlichen Gastgeberangaben bleiben erhalten.');
