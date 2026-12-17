@@ -161,7 +161,8 @@ export function createFinale({getState,dispatch,services,render,clearSelection=(
     const b=document.createElement('button');b.type='button';b.className='ft-seal'+(earned?'':' missing');b.disabled=!earned;b.dataset.i=i;
     b.setAttribute('aria-label',earned?'Goldenes Siegel '+ROMAN[i]:'Siegel '+ROMAN[i]+' – noch nicht gefunden');b.setAttribute('aria-pressed','false');b.innerHTML=sealArt(i);t.append(b);if(earned)bindSeal(b,i);
    });
-   t.hidden=!t.children.length;
+   // Only offer the tray while a found seal is still waiting for its place.
+   t.hidden=!SEALS.some(id=>s.seals.earned.includes(id)&&!s.seals.inserted.includes(id));
    if(SEALS.every(id=>s.seals.inserted.includes(id))){t.hidden=true;say('');q('.fin-prompt').classList.add('on');later(.9,()=>{const g=q('.fin-go');g.hidden=false;q('.fin-sound').hidden=!st().settings.muted;g.focus({preventScroll:true});});}
    else say(SEALS.some(id=>s.seals.earned.includes(id)&&!s.seals.inserted.includes(id))?'Zieht jedes Siegel in seine Vertiefung – oder tippt erst auf ein Siegel und dann auf seinen Platz.':'Die übrigen Siegel verbergen sich noch im Herrenhaus.');
   }

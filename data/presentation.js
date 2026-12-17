@@ -21,6 +21,10 @@ export function guidance(state,selected=null){
   if(!state.flags.includes('studyOpen'))return {text:'Der Arbeitszimmerschlüssel liegt in eurer Tasche. Nehmt ihn heraus.',tool:'bag'};
   if(state.nuts[1]==='available')return {text:'Die zweite Haselnuss ist erwacht.',spot:'nut2'};
   if(state.nuts[2]==='available')return {text:'Die dritte Haselnuss ist erwacht.',spot:'nut3'};
+  if(state.finale?.completed)return {text:'Euer Geschenk wartet in der Weihnachtskiste und im Notizbuch auf euch.'};
+  if(state.seals.earned.includes('seal3'))return {text:'Drei goldene Siegel gehören euch. Die Weihnachtskiste wartet.',spot:'chest'};
+  if(state.nuts[2]==='open')return {text:'Durch die dritte Haselnuss gelangt ihr ins Winterdorf.',spot:'nut3'};
+  if(state.nuts[1]==='open')return {text:'Durch die zweite Haselnuss gelangt ihr zum Schloss.',spot:'nut2'};
  }
  return {text:'Nehmt euch Zeit. Die Laterne hilft, wenn ihr sie braucht.'};
 }

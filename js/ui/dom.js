@@ -14,14 +14,14 @@ export function openDialog(title,build){
  $('#close-dialog').focus();
 }
 export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{if(d.open)return;cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}
-let toastTimer;
+let toastTimer,noticeTimer;
 export function clearNotifications(){clearTimeout(toastTimer);const t=$('#toast');t.textContent='';t.classList.remove('show');}
 export function notify(msg){
  const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4500);
  if($('#dialog').open){
   let notice=$('.dialog-notice');
   if(!notice){notice=document.createElement('p');notice.className='dialog-notice';notice.setAttribute('role','status');$('#dialog-body').append(notice);}
-  notice.textContent=msg;
+  notice.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.remove(),8000);
  }
 }
 export function symbol(id){

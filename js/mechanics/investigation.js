@@ -12,8 +12,12 @@ export function mount({root,getState,dispatch,onSolved}){
   const l=document.createElement('label');l.textContent='Passende Zeugenaussage · '+legend.textContent;
   const select=document.createElement('select');select.setAttribute('aria-label',l.textContent);select.add(new Option('Bitte wählen',''));
   for(const g of GUESTS.filter(g=>current.heard.includes(g.id+'.'+topic)))select.add(new Option(g.name+': „'+g[topic]+'“',g.id));
-  select.value=current.evidence[topic];select.onchange=()=>dispatch({type:'c2.evidence',topic,guest:select.value});
-  l.append(select);field.append(l);root.append(field);
+  select.value=current.evidence[topic];
+  // Closed selects cut long statements off; show the chosen one in full.
+  const quote=document.createElement('p');quote.className='evidence-quote';
+  const show=()=>{const g=GUESTS.find(g=>g.id===select.value);quote.textContent=g?g.name+': „'+g[topic]+'“':'';};show();
+  select.onchange=()=>{dispatch({type:'c2.evidence',topic,guest:select.value});show();};
+  l.append(select);field.append(l,quote);root.append(field);
  }
  button('Vermutung vortragen',()=>{if(dispatch({type:'c2.prove'}).ok)onSolved();},root,'primary');
  return {destroy(){}};
