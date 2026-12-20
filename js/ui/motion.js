@@ -12,7 +12,7 @@ globalThis.document?.addEventListener('pointerdown',e=>{
  if(calm()||e.pointerType==='mouse'&&e.button!==0)return;
  for(let i=0;i<6;i++){
   const a=i/6*Math.PI*2+Math.random()*.8,r=18+Math.random()*22,s=.5+Math.random()*.6;
-  play(fx('fx-spark','left:'+e.clientX+'px;top:'+e.clientY+'px'),[
+  play(fx(i%3?'fx-spark':'fx-spark fx-star','left:'+e.clientX+'px;top:'+e.clientY+'px'),[
    {transform:'translate(-50%,-50%) scale('+s+') rotate(0)',opacity:1},
    {transform:'translate(calc(-50% + '+Math.cos(a)*r+'px),calc(-50% + '+(Math.sin(a)*r-8)+'px)) scale(0) rotate(140deg)',opacity:0}
   ],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.7,.3,1)'});
@@ -31,6 +31,7 @@ export function sceneChange(main,from,to,renderNew){
  document.body.append(ghost);
  const travel=NUT_TRAVEL.has(from+'>'+to),stage=main.querySelector('.stage');
  play(ghost,[{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:'scale('+(travel?1.12:1.04)+')',filter:'blur(6px) brightness('+(travel?1.8:1)+')'}],{duration:travel?1300:800,easing:'ease-in'});
+ stage?.classList.add('entering');setTimeout(()=>stage?.classList.remove('entering'),2000);
  stage?.animate([{opacity:0,transform:'scale(1.05)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'none'}],{duration:travel?1600:1000,easing:'cubic-bezier(.2,.7,.2,1)'});
  if(travel)play(fx('fx-travel'),[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:1700,easing:'ease-in-out'});
 }
@@ -38,9 +39,9 @@ export function sceneChange(main,from,to,renderNew){
 // Chapter title cards, once per device and game (reset with the save).
 const TITLES={
  exterior:['Ein Weihnachtsabenteuer für zwei','Das Geheimnis der drei Nüsse'],
- study:['Kapitel I','Das Geheimnis des Schatzmeisters'],
- castle:['Kapitel II','Das Märchenschloss'],
- village:['Kapitel III','Die Nacht der Geheimnisse']
+ study:['Kapitel I','Das Geheimnis des Schatzmeisters','kapitel-1'],
+ castle:['Kapitel II','Das Märchenschloss','kapitel-2'],
+ village:['Kapitel III','Die Nacht der Geheimnisse','kapitel-3']
 };
 const seenKey='drei-nuesse.titles';
 const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey)||'[]');}catch{return [];}};
@@ -50,11 +51,11 @@ export function chapterTitle(scene,{tone}={}){
  try{localStorage.setItem(seenKey,JSON.stringify([...list,scene]));}catch{}
  if(calm())return;
  const card=document.createElement('div');card.className='chapter-card';card.setAttribute('role','status');
- card.innerHTML='<span class="amb-snow" aria-hidden="true"><i></i><i></i></span><div class="cc-inner"><span class="cc-orn" aria-hidden="true">❦</span><small></small><h2></h2><span class="cc-line" aria-hidden="true"></span></div>';
+ card.innerHTML='<span class="amb-snow" aria-hidden="true"><i></i><i></i></span><div class="cc-inner">'+(t[2]?'<img class="cc-art" alt="" src="assets/layers/'+t[2]+'.png">':'')+'<span class="cc-orn" aria-hidden="true">❦</span><small></small><h2></h2><span class="cc-line" aria-hidden="true"></span></div>';
  card.querySelector('small').textContent=t[0];card.querySelector('h2').textContent=t[1];
  document.body.append(card);tone?.();
  const close=()=>{card.onclick=null;card.classList.add('leaving');setTimeout(()=>card.remove(),900);};
- card.onclick=close;setTimeout(close,3400);
+ card.onclick=close;setTimeout(close,t[2]?4600:3400);
 }
 
 // A found item flies from the last touch into the bag.

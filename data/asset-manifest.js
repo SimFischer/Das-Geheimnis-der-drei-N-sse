@@ -1,4 +1,11 @@
 export const AVAILABLE_ASSETS = [
+  "assets/layers/funke.png",
+  "assets/layers/kapitel-1.png",
+  "assets/layers/kapitel-2.png",
+  "assets/layers/kapitel-3.png",
+  "assets/layers/vordergrund-girlande.png",
+  "assets/layers/vordergrund-kirche.png",
+  "assets/layers/vordergrund-tannen.png",
   "assets/finale/bilderrahmen-links.png",
   "assets/finale/bilderrahmen-mitte.png",
   "assets/finale/bilderrahmen-rechts.png",
