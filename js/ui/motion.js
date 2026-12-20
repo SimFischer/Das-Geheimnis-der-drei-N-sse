@@ -15,7 +15,7 @@ globalThis.document?.addEventListener('pointerdown',e=>{
   play(fx(i%3?'fx-spark':'fx-spark fx-star','left:'+e.clientX+'px;top:'+e.clientY+'px'),[
    {transform:'translate(-50%,-50%) scale('+s+') rotate(0)',opacity:1},
    {transform:'translate(calc(-50% + '+Math.cos(a)*r+'px),calc(-50% + '+(Math.sin(a)*r-8)+'px)) scale(0) rotate(140deg)',opacity:0}
-  ],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.7,.3,1)'});
+  ],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'});
  }
 },{capture:true,passive:true});
 
@@ -30,10 +30,10 @@ export function sceneChange(main,from,to,renderNew){
  renderNew();
  document.body.append(ghost);
  const travel=NUT_TRAVEL.has(from+'>'+to),stage=main.querySelector('.stage');
- play(ghost,[{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:'scale('+(travel?1.12:1.04)+')',filter:'blur(6px) brightness('+(travel?1.8:1)+')'}],{duration:travel?1300:800,easing:'ease-in'});
+ play(ghost,[{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:'scale('+(travel?1.12:1.04)+')',filter:'blur(6px) brightness('+(travel?1.8:1)+')'}],{duration:travel?2000:1300,easing:'ease-in-out'});
  stage?.classList.add('entering');setTimeout(()=>stage?.classList.remove('entering'),2000);
- stage?.animate([{opacity:0,transform:'scale(1.05)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'none'}],{duration:travel?1600:1000,easing:'cubic-bezier(.2,.7,.2,1)'});
- if(travel)play(fx('fx-travel'),[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:1700,easing:'ease-in-out'});
+ stage?.animate([{opacity:0,transform:'scale(1.05)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'none'}],{duration:travel?2400:1600,easing:'cubic-bezier(.25,.6,.2,1)'});
+ if(travel)play(fx('fx-travel'),[{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:2600,easing:'ease-in-out'});
 }
 
 // Chapter title cards, once per device and game (reset with the save).
@@ -55,7 +55,7 @@ export function chapterTitle(scene,{tone}={}){
  card.querySelector('small').textContent=t[0];card.querySelector('h2').textContent=t[1];
  document.body.append(card);tone?.();
  const close=()=>{card.onclick=null;card.classList.add('leaving');setTimeout(()=>card.remove(),900);};
- card.onclick=close;setTimeout(close,t[2]?4600:3400);
+ card.onclick=close;setTimeout(close,t[2]?6000:4600);
 }
 
 // A found item flies from the last touch into the bag.
@@ -66,10 +66,11 @@ export function itemFound(icon){
  if(calm())return;
  const b=bag.getBoundingClientRect(),from=pointer||{x:innerWidth/2,y:innerHeight/2},to={x:b.left+b.width/2,y:b.top+b.height/2};
  const el=fx('fx-item','left:0;top:0');el.innerHTML=icon;
- const mid={x:(from.x+to.x)/2,y:Math.min(from.y,to.y)-120};
+ const mid={x:(from.x+to.x)/2,y:Math.min(from.y-70,to.y)-80};
  const at=(p,s)=>'translate('+p.x+'px,'+p.y+'px) translate(-50%,-50%) scale('+s+')';
  const inDialog=layer()!==document.body;
- play(el,[{transform:at(from,.4),opacity:0},{transform:at(from,1.25),opacity:1,offset:.22},{transform:at(mid,1),opacity:1,offset:.6},{transform:at(to,.3),opacity:.2}],{duration:1150,easing:'ease-in-out'})
+ const lift={x:from.x,y:from.y-70};
+ play(el,[{transform:at(from,.3),opacity:0},{transform:at(lift,1.3),opacity:1,offset:.22,easing:'ease-in-out'},{transform:at({x:lift.x,y:lift.y-10},1.35),opacity:1,offset:.42,easing:'ease-in-out'},{transform:at(mid,1),opacity:1,offset:.75,easing:'ease-in-out'},{transform:at(to,.35),opacity:.15}],{duration:3200,easing:'linear'})
   .then(()=>{if(inDialog&&document.getElementById('dialog')?.open)wobbleLater=true;else wobble();});
  document.getElementById('dialog')?.addEventListener('close',()=>{if(wobbleLater){wobbleLater=false;setTimeout(wobble,150);}},{once:true});
 }
@@ -79,16 +80,16 @@ export function celebrate(big=false){
  if(calm())return;
  const host=layer(),box=host===document.body?(document.querySelector('.stage')||document.body).getBoundingClientRect():host.getBoundingClientRect();
  const cx=box.left+box.width/2,cy=box.top+box.height*.42,n=big?42:24;
- play(fx('fx-glow','left:'+cx+'px;top:'+cy+'px'),[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.9,offset:.25},{transform:'translate(-50%,-50%) scale(1.5)',opacity:0}],{duration:big?1800:1200,easing:'ease-out'});
+ play(fx('fx-glow','left:'+cx+'px;top:'+cy+'px'),[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.9,offset:.25},{transform:'translate(-50%,-50%) scale(1.5)',opacity:0}],{duration:big?3200:2400,easing:'ease-out'});
  for(let i=0;i<n;i++){
-  const a=Math.random()*Math.PI*2,r=(big?160:110)+Math.random()*(big?220:140),s=.9+Math.random()*(big?1.5:1),d=1200+Math.random()*(big?1300:800);
+  const a=Math.random()*Math.PI*2,r=(big?160:110)+Math.random()*(big?220:140),s=.9+Math.random()*(big?1.5:1),d=2400+Math.random()*(big?1800:1200);
   play(fx(i%3?'fx-spark':'fx-spark fx-star','left:'+cx+'px;top:'+cy+'px'),[
    {transform:'translate(-50%,-50%) scale(0)',opacity:1},
    {transform:'translate(calc(-50% + '+Math.cos(a)*r*.7+'px),calc(-50% + '+Math.sin(a)*r*.7+'px)) scale('+s+') rotate(90deg)',opacity:1,offset:.35},
    {transform:'translate(calc(-50% + '+Math.cos(a)*r+'px),calc(-50% + '+(Math.sin(a)*r+70)+'px)) scale(0) rotate(220deg)',opacity:0}
-  ],{duration:d,delay:Math.random()*(big?260:120),easing:'cubic-bezier(.15,.75,.35,1)'});
+  ],{duration:d,delay:Math.random()*(big?700:400),easing:'cubic-bezier(.15,.75,.35,1)'});
  }
 }
 
 // Content changing inside an already open dialog turns like a page.
-export function pageTurn(body){if(!calm())body.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});}
+export function pageTurn(body){if(!calm())body.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});}
