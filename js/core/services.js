@@ -1,9 +1,12 @@
 import {createAudio} from './audio.js';
+import {createMusicBox,motifFor} from './musicbox.js';
 export function createServices(getSettings){
  const audio=createAudio(getSettings);
+ // Music pauses while riddle audio or the finale recording runs.
+ const box=createMusicBox(getSettings,{busy:audio.busy,quiet:()=>!!globalThis.document?.querySelector('.fin')});
  const animations=new Set();
  return {
- audio,tone:freq=>audio.note(freq||660),stop:()=>audio.stop(),
+ audio,box,tone:freq=>{audio.stop();box.play(motifFor(freq));},play:name=>box.play(name),stop:()=>audio.stop(),
  stopAll(){audio.stop();for(const animation of animations)animation.cancel();animations.clear();},
  animate(el,frames,{duration=900,signal}={}){
   const reduced=getSettings().reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;

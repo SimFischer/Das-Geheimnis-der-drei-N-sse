@@ -85,7 +85,7 @@ export function createAudio(getSettings,env={}){
  // Finale fades: scale the running recording relative to the user's volume; position for a soft ending.
  function level(factor){if(media)media.volume=Math.max(0,Math.min(1,getSettings().volume*factor));}
  function position(){return media?{time:media.currentTime||0,duration:media.duration||0}:null;}
- return {stop,recording,pattern,note,level,position};
+ return {stop,recording,pattern,note,level,position,busy:()=>owner!==null};
 }
 export function bindAudioLifecycle(audio,doc=globalThis.document,win=globalThis.window){
  const c=new AbortController(),options={signal:c.signal};

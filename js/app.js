@@ -3,6 +3,7 @@ import {LETTER,MESSAGE,ITEMS,HINTS,CARDS,CLUES,SAFE} from '../data/game.js';
 import {transition} from './core/state.js';
 import {createPersistence} from './core/save.js';
 import {createServices} from './core/services.js';
+import {SCENE_SONG} from '../data/melodies.js';
 import {renderScene} from './core/scenes.js';
 import {$,button,esc,openDialog,closeDialog,initDialog,notify,clearNotifications,symbol} from './ui/dom.js';
 import {createFullscreen} from './core/fullscreen.js';
@@ -45,14 +46,16 @@ function dispatch(action){
  if(!result.ok){notify(result.message);return result;}
  const before=state;state=result.state;
  if(!String(action.type).startsWith('host')){
-  for(const id of state.inventory)if(!before.inventory.includes(id)&&!id.startsWith('seal'))itemFound(itemIcon(id));
+  let found=false;for(const id of state.inventory)if(!before.inventory.includes(id)&&!id.startsWith('seal')){itemFound(itemIcon(id));found=true;}
   const seal=state.seals.earned.length>before.seals.earned.length;
   if(seal||state.solved.length>before.solved.length)setTimeout(()=>celebrate(seal),120);
+  // Music-box motif after the call site's own tone: a seal wins over an item, an item over a step.
+  if(seal||found)setTimeout(()=>services.play(seal?'seal':'item'),160);
  }
 document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
 let shownScene=null;
-function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;const from=shownScene;shownScene=state.scene;sceneChange($('#main'),from,state.scene,()=>{renderScene($('#main'),state,activate,selectedItem);decorateAmbient($('#main'),state.scene);finale.decorate($('#main'));});if(from!==state.scene)chapterTitle(state.scene,{tone:()=>services.tone(392)});if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;const from=shownScene;shownScene=state.scene;sceneChange($('#main'),from,state.scene,()=>{renderScene($('#main'),state,activate,selectedItem);decorateAmbient($('#main'),state.scene);finale.decorate($('#main'));});if(from!==state.scene)chapterTitle(state.scene,{tone:()=>services.play('chapter')});services.box.setSong(SCENE_SONG[state.scene]);if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
 function scene(id){villageInstance?.pause();services.stop();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
@@ -210,9 +213,9 @@ function hints(){
 }
 function settings(){
  openDialog('Einstellungen',root=>{
-  root.innerHTML='<label><input id="muted" type="checkbox"> Klang ausschalten</label><label>Lautstärke <input id="volume" type="range" min="0" max="1" step=".05"></label><label><input id="reduce" type="checkbox"> Weniger Bewegung</label><p class="muted">Zum gemeinsamen Spielen das iPad am besten ins Querformat drehen.</p>';
-  $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#reduce',root).checked=state.settings.reducedMotion;
-  const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.stop();};
+  root.innerHTML='<label><input id="muted" type="checkbox"> Klang ausschalten</label><label>Lautstärke <input id="volume" type="range" min="0" max="1" step=".05"></label><label>Hintergrundmusik <input id="music" type="range" min="0" max="1" step=".05"></label><label><input id="reduce" type="checkbox"> Weniger Bewegung</label><p class="muted">Zum gemeinsamen Spielen das iPad am besten ins Querformat drehen.</p>';
+  $('#muted',root).checked=state.settings.muted;$('#volume',root).value=state.settings.volume;$('#music',root).value=services.box.level;$('#reduce',root).checked=state.settings.reducedMotion;
+  const update=()=>{dispatch({type:'settings',value:{muted:$('#muted',root).checked,volume:$('#volume',root).value,reducedMotion:$('#reduce',root).checked}});services.box.level=$('#music',root).value;services.stop();};
   root.querySelectorAll('input').forEach(el=>el.oninput=update);button('Klang ausprobieren',()=>services.tone(),root);
   const reset=document.createElement('section');reset.className='restart-setting';root.append(reset);
   const title=document.createElement('h3');title.textContent='Noch einmal verzaubern lassen';reset.append(title);
