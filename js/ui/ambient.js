@@ -10,6 +10,7 @@ export function decorateAmbient(root,id){
  el.innerHTML=(a.windows||[]).map(r=>'<span class="amb-window" style="'+box(r)+'"><i></i></span>').join('')
   +(a.fires||[]).map(r=>{const [x,y,w,h]=r,bg='background-image:url(\''+src+'\');background-size:'+10000/w+'% '+10000/h+'%;background-position:'+x/(100-w)*100+'% '+y/(100-h)*100+'%';
    return '<span class="amb-fire" style="'+box(r)+'"><i class="amb-heat"></i><i class="amb-flame" style="'+bg+'"></i><i class="amb-flame two" style="'+bg+'"></i>'+[18,36,52,66,80].map((s,i)=>'<i class="amb-ember" style="left:'+s+'%;--d:'+(2.6+i%3*.9)+'s;--o:-'+i*.8+'s;--sx:'+(i%2?9:-7)+'px"></i>').join('')+'</span>';}).join('')
+  +(a.snow?'':'<i class="amb-sweep"></i>'+Array.from({length:14},(_,i)=>'<i class="amb-dust" style="left:'+(7+i*37%86)+'%;top:'+(18+i*23%62)+'%;--d:'+(11+i%5*2.3).toFixed(1)+'s;--o:-'+(i*1.9).toFixed(1)+'s;--dx:'+(i%2?5:-4)+'cqw;--dy:'+(i%3?-7:5)+'cqw"></i>').join(''))
   +(a.candles||[]).map(light('amb-candle')).join('')+(a.lamps||[]).map(light('amb-candle amb-lamp')).join('')+(a.snow?'<span class="amb-snow"><i></i><i></i></span>':'');
  stage.querySelector('.scene-background').after(el);
 }

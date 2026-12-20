@@ -22,6 +22,7 @@ import {bindAudioLifecycle} from './core/audio.js';
 import {materialArt,assetOr,decorateMaterials} from './ui/materials.js';
 import {createFinale} from './ui/finale.js';
 import {decorateAmbient} from './ui/ambient.js';
+import {sceneChange,chapterTitle,resetTitles,itemFound,celebrate} from './ui/motion.js';
 
 const persistence=createPersistence();const loaded=persistence.load();let state=loaded.state;
 let selectedItem=null,context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[state.scene]||'prologue',hostUnlocked=false;
@@ -42,9 +43,16 @@ function save(){
 function dispatch(action){
  const result=transition(state,action,{chestCode});
  if(!result.ok){notify(result.message);return result;}
- state=result.state;document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
+ const before=state;state=result.state;
+ if(!String(action.type).startsWith('host')){
+  for(const id of state.inventory)if(!before.inventory.includes(id)&&!id.startsWith('seal'))itemFound(itemIcon(id));
+  const seal=state.seals.earned.length>before.seals.earned.length;
+  if(seal||state.solved.length>before.solved.length)setTimeout(()=>celebrate(seal),120);
+ }
+document.body.dataset.reduced=state.settings.reducedMotion;save();$('#bag-count').textContent=state.inventory.length;return result;
 }
-function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;renderScene($('#main'),state,activate,selectedItem);decorateAmbient($('#main'),state.scene);finale.decorate($('#main'));if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
+let shownScene=null;
+function render(){villageInstance?.destroy();villageInstance=null;document.body.dataset.reduced=state.settings.reducedMotion;const from=shownScene;shownScene=state.scene;sceneChange($('#main'),from,state.scene,()=>{renderScene($('#main'),state,activate,selectedItem);decorateAmbient($('#main'),state.scene);finale.decorate($('#main'));});if(from!==state.scene)chapterTitle(state.scene,{tone:()=>services.tone(392)});if(state.scene==='village')villageInstance=mountVillage({root:$('#main'),getState:()=>state,dispatch,onDestination:c3.destination});$('#bag-count').textContent=state.inventory.length;$('#bag').classList.toggle('has-selection',Boolean(selectedItem));}
 function scene(id){villageInstance?.pause();services.stop();if(dispatch({type:'scene',id}).ok){closeDialog();selectedItem=null;context=({study:'balance',wardrobe:'wardrobe',clearing:'aim',ballroom:'investigation',village:'village',workshop:state.workshop.task,church:'carols',machine:'sequencer'})[id]||'prologue';render();$('#main').focus();}}
 function paragraph(root,text){const p=document.createElement('p');p.className='prose';p.textContent=text;root.append(p);return p;}
 function mechanic(title,mount,extra={}){
@@ -112,23 +120,15 @@ function rewardSafe(animate){
   return ()=>c.abort();
  });
 }
-// Asked once per device, before the first step inside: browsers only allow sound after a tap.
+// Sound is switched on once per device at the door: browsers only allow sound after a tap.
 const soundKey='drei-nuesse.soundAsked';let soundAsked=false;
 try{soundAsked=localStorage.getItem(soundKey)==='1';}catch{}
-function askSound(){
- openDialog('Mit Klang spielen?',root=>{
-  paragraph(root,'In diesem Abenteuer warten Weihnachtslieder, Glocken und am Ende ein ganz besonderer Moment auf euch. Mit Klang ist es am schönsten.');
-  const actions=document.createElement('div');actions.className='actions';root.append(actions);
-  const go=muted=>{soundAsked=true;try{localStorage.setItem(soundKey,'1');}catch{}dispatch({type:'settings',value:{...state.settings,muted}});scene('hall');if(!muted)services.tone(523);};
-  button('Mit Klang eintreten',()=>go(false),actions,'primary');button('Ohne Klang',()=>go(true),actions);
-  const p=paragraph(root,'Ihr könnt das jederzeit in den Einstellungen ändern.');p.classList.add('muted');
- });
-}
 function activate(id){
  if(music.activate(id))return;
  if(c3.activate(id))return;
  if(c2.activate(id))return;
- if(id==='entrance')return state.settings.muted&&!soundAsked?askSound():scene('hall');
+ // Always with sound: the first tap on the door unlocks audio once; muting later in the settings is respected.
+ if(id==='entrance'){if(state.settings.muted&&!soundAsked){soundAsked=true;try{localStorage.setItem(soundKey,'1');}catch{}dispatch({type:'settings',value:{...state.settings,muted:false}});scene('hall');services.tone(523);return;}return scene('hall');}
  if(id==='hall')return scene('hall');
  if(id==='letter')return letter();
  if(id==='nut1'){
@@ -164,11 +164,20 @@ function activate(id){
   });
  }
 }
+function itemIcon(id){
+ if(id==='studyKey'||id==='machineKey')return assetOr('assets/objects/schluessel.png',symbol('key'));
+ if(id.startsWith('seal'))return sealArt(Number(id.at(-1))-1);
+ if(id==='starCoin')return symbol('star');
+ if(id==='paperKey')return assetOr('assets/objects/papierschluessel.png',assetOr('assets/objects/schluessel.png',symbol('key')));
+ if(id==='invitation')return assetOr('assets/objects/brief-versiegelt.png',symbol('seal'));
+ if(id==='crossbowToken')return symbol('crossbow');
+ return symbol('seal');
+}
 function inventory(){
  openDialog('Eure Tasche',root=>{
   paragraph(root,'Wählt einen Gegenstand. Tippt anschließend auf das Objekt im Raum, an dem ihr ihn benutzen möchtet.');
   if(!state.inventory.length)paragraph(root,'Die Tasche ist noch leer.');
-  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');if(id==='studyKey'||id==='machineKey')b.innerHTML=assetOr('assets/objects/schluessel.png',symbol('key'));else if(id.startsWith('seal'))b.innerHTML=sealArt(Number(id.at(-1))-1);else if(id==='starCoin')b.innerHTML=symbol('star');else if(id==='paperKey')b.innerHTML=assetOr('assets/objects/papierschluessel.png',assetOr('assets/objects/schluessel.png',symbol('key')));else if(id==='invitation')b.innerHTML=assetOr('assets/objects/brief-versiegelt.png',symbol('seal'));else if(id==='crossbowToken')b.innerHTML=symbol('crossbow');const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
+  for(const id of state.inventory){const b=button('',()=>{selectedItem=id;closeDialog();render();notify(ITEMS[id]+' ausgewählt. Jetzt das passende Objekt im Raum antippen.');},root,'item');b.innerHTML=itemIcon(id);const name=document.createElement('span');name.textContent=ITEMS[id];b.append(name);}
   if(selectedItem)button('Auswahl aufheben',()=>{selectedItem=null;closeDialog();render();notify('Auswahl aufgehoben.');},root);
  });
 }
@@ -221,7 +230,7 @@ function confirmRestart(){
 function restartGame(){
  closeDialog();villageInstance?.destroy();villageInstance=null;services.stopAll();
  document.getAnimations?.().forEach(animation=>animation.cancel());clearNotifications();
- state=restartedState(state);selectedItem=null;context='prologue';
+ state=restartedState(state);selectedItem=null;context='prologue';resetTitles();
  if(location.hash==='#gastgeber')history.replaceState(null,'',location.pathname+location.search);
  persistence.replace(state);render();save();$('#main').focus({preventScroll:true});window.scrollTo(0,0);
 }

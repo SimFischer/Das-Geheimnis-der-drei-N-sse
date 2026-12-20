@@ -1,3 +1,4 @@
+import {pageTurn} from './motion.js';
 export const $=(s,root=document)=>root.querySelector(s);
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function button(text,fn,root,cls=''){const b=document.createElement('button');b.textContent=text;b.className=cls;b.type='button';b.onclick=fn;root.append(b);return b;}
@@ -10,7 +11,7 @@ export function openDialog(title,build){
  if(!d.open)origin=document.activeElement;
  $('#dialog-title').onclick=null;$('#dialog-title').textContent=title;const body=$('#dialog-body');body.replaceChildren();
  const result=build(body);cleanup=typeof result==='function'?result:(()=>{});
- if(!d.open)d.showModal();
+ if(!d.open)d.showModal();else pageTurn(body);
  $('#close-dialog').focus();
 }
 export function initDialog(){const d=$('#dialog');$('#close-dialog').onclick=closeDialog;d.addEventListener('close',()=>{if(d.open)return;cleanup();cleanup=()=>{};if(origin?.isConnected)origin.focus();else $('#main').focus();});}

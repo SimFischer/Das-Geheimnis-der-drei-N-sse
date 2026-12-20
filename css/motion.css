@@ -1,0 +1,39 @@
+/* Decorative motion (js/ui/motion.js, js/ui/ambient.js). Only transform, opacity and clip-path animate. */
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:80;display:block}
+.fx-spark{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle,#fffdf0 0 20%,#ffcf55 42%,rgb(226 150 30/.75) 58%,transparent 72%);filter:drop-shadow(0 0 3px rgb(255 190 70/.9))}
+.fx-star{width:22px;height:22px;border-radius:0;background:radial-gradient(circle,#fffef4 0 12%,#ffcd4f 34%,#d99528 60%,transparent 70%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.fx-glow{width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 244 200/.85),rgb(255 205 110/.45) 40%,rgb(255 170 60/.12) 70%,transparent)}
+.fx-travel{inset:0;width:auto;height:auto;z-index:45;background:radial-gradient(ellipse 60% 55% at 50% 50%,#fff8df 0,#ffd98a 30%,rgb(214 150 60/.85) 62%,rgb(60 34 12/.9))}
+.fx-item{width:84px;height:84px;display:grid;place-items:center;z-index:85;filter:drop-shadow(0 0 12px #ffd77a) drop-shadow(0 4px 8px #0006);color:#f5d48a}
+.fx-item img,.fx-item svg{width:100%;height:100%;object-fit:contain}
+.fx-item span{display:none}
+
+/* Rätselfenster schlagen sich auf wie ein Buch. */
+dialog[open]{animation:dlgOpen .55s cubic-bezier(.2,.75,.25,1)}
+dialog[open]::backdrop{animation:dlgVeil .45s ease-out}
+@keyframes dlgOpen{from{opacity:0;clip-path:inset(0 49.5% 0 49.5% round 20px);translate:0 14px}to{opacity:1;clip-path:inset(0 0 0 0 round 20px);translate:0 0}}
+@keyframes dlgVeil{from{opacity:0}}
+
+/* Kapitel-Zwischentitel */
+.chapter-card{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#fbecc8;background:radial-gradient(ellipse at 50% 45%,rgb(70 42 20/.86),rgb(20 12 6/.95) 75%);animation:ccIn 1s ease-out both}
+.chapter-card.leaving{animation:ccOut .9s ease-in forwards}
+.chapter-card .cc-inner{position:relative;text-align:center;padding:0 24px;font-family:'Cormorant Garamond',Georgia,serif}
+.chapter-card small{display:block;font-size:clamp(16px,2.4vw,24px);letter-spacing:.32em;text-transform:uppercase;color:#e9c77d;animation:ccRise 1.3s .3s cubic-bezier(.2,.7,.2,1) both}
+.chapter-card h2{color:#fbecc8;margin:.25em 0 .35em;font-size:clamp(36px,6.4vw,76px);font-weight:500;line-height:1.05;text-shadow:0 0 28px rgb(255 200 110/.55);animation:ccRise 1.5s .55s cubic-bezier(.2,.7,.2,1) both}
+.chapter-card .cc-orn{display:block;font-size:clamp(28px,4vw,44px);color:#e2b968;animation:ccRise 1.2s .1s ease-out both}
+.chapter-card .cc-line{display:block;height:2px;width:min(380px,60vw);margin:auto;background:linear-gradient(90deg,transparent,#e9c77d,transparent);transform-origin:50%;animation:ccLine 1.6s .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ccIn{from{opacity:0}}
+@keyframes ccOut{to{opacity:0;transform:scale(1.04)}}
+@keyframes ccRise{from{opacity:0;transform:translateY(16px);letter-spacing:.5em}}
+@keyframes ccLine{from{transform:scaleX(0);opacity:0}}
+
+/* Lebendiges Licht in den Innenräumen: wandernder Lichtschein und Staub im Licht. */
+.amb-sweep{inset:-30%;background:radial-gradient(ellipse 28% 34% at 50% 40%,rgb(255 226 160/.16),transparent 70%);mix-blend-mode:screen;animation:ambSweep 26s ease-in-out infinite alternate}
+.amb-dust{width:.45cqw;height:.45cqw;min-width:3px;min-height:3px;border-radius:50%;background:#fff1c8;box-shadow:0 0 .6cqw #ffd98a;opacity:0;animation:ambDust var(--d,14s) ease-in-out var(--o,0s) infinite}
+@keyframes ambSweep{0%{transform:translate(-22%,-4%)}50%{transform:translate(4%,6%)}100%{transform:translate(24%,-2%)}}
+@keyframes ambDust{0%{opacity:0;transform:translate(0,0)}20%{opacity:.75}55%{opacity:.4}80%{opacity:.7}100%{opacity:0;transform:translate(var(--dx,4cqw),var(--dy,-6cqw))}}
+.stage-ghost{border-radius:8px;overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}.amb-sweep,.amb-dust{display:none}}
+body[data-reduced=true] :is(.amb-sweep,.amb-dust){display:none}
+body[data-reduced=true] dialog[open]::backdrop{animation:none}
