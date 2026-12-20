@@ -1,4 +1,4 @@
-// Synthesized music box: short motifs for game events and a quiet background carol per chapter.
+// Synthesized soft piano: short motifs for game events and a quiet background carol per chapter.
 // Own AudioContext, so riddle audio (core/audio.js) keeps its own stop semantics.
 import {SONGS,MOTIFS} from '../../data/melodies.js';
 const MUSIC_KEY='drei-nuesse.music';
@@ -15,25 +15,29 @@ export function createMusicBox(getSettings,{busy=()=>false,quiet=()=>false}={}){
   ctx=new AC();const out=ctx.createGain();out.connect(ctx.destination);
   try{reverb=ctx.createConvolver();const len=ctx.sampleRate*2.6,buf=ctx.createBuffer(2,len,ctx.sampleRate);
    for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3;}
-   reverb.buffer=buf;const wet=ctx.createGain();wet.gain.value=.32;reverb.connect(wet);wet.connect(out);}catch{reverb=null;}
+   reverb.buffer=buf;const wet=ctx.createGain();wet.gain.value=.24;reverb.connect(wet);wet.connect(out);}catch{reverb=null;}
   fxBus=ctx.createGain();musicBus=ctx.createGain();musicBus.gain.value=0;
   for(const bus of [fxBus,musicBus]){bus.connect(out);if(reverb)bus.connect(reverb);}
   return ctx;
  }
- // One music-box tine: sine body, soft octave, short metallic click.
- function tine(dest,freq,time,amp,list){
-  const parts=[[1,1,Math.min(2.6,1.9*(523/freq)**.35)],[2,.22,.7],[5.4,.06,.09]];
-  for(const [mul,a,decay] of parts){
-   const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq*mul;
-   g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(amp*a,time+.006);g.gain.exponentialRampToValueAtTime(.0001,time+decay);
-   o.connect(g);g.connect(dest);o.start(time);o.stop(time+decay+.05);o.onended=()=>{o.disconnect();g.disconnect();};list?.push(o);
+ // One soft piano note: warm partials through a closing low-pass, lifted damper after `len` seconds.
+ function tine(dest,freq,time,amp,list,len=4){
+  const ring=Math.max(1.4,Math.min(4.5,3.4*(262/freq)**.5)),end=Math.min(time+ring,time+len+.6);
+  const f=ctx.createBiquadFilter(),out=ctx.createGain();f.type='lowpass';f.Q.value=.3;
+  f.frequency.setValueAtTime(Math.min(freq*6,6000),time);f.frequency.exponentialRampToValueAtTime(Math.max(freq*1.6,220),time+1.1);
+  out.gain.setValueAtTime(.0001,time);out.gain.exponentialRampToValueAtTime(amp,time+.014);out.gain.exponentialRampToValueAtTime(amp*.35,time+.45);out.gain.exponentialRampToValueAtTime(.0001,end);
+  f.connect(out);out.connect(dest);
+  const parts=[[1,1],[1.0018,.35],[2,.38],[3,.14],[4,.07],[5,.03]];let left=parts.length;
+  for(const [mul,a] of parts){
+   const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq*mul;g.gain.value=a*.55;
+   o.connect(g);g.connect(f);o.start(time);o.stop(end+.05);o.onended=()=>{o.disconnect();g.disconnect();if(--left===0){f.disconnect();out.disconnect();}};list?.push(o);
   }
  }
  function play(name){
   const s=getSettings();if(s.muted||!MOTIFS[name])return;const c=context();if(!c)return;
   c.resume?.().catch(()=>{});for(const o of motifSources){try{o.stop();}catch{}}motifSources=[];
   fxBus.gain.value=Math.max(0,+s.volume||0);const t=c.currentTime+.03;
-  for(const [at,n] of MOTIFS[name])tine(fxBus,hz(n),t+at,.26,motifSources);
+  for(const [at,n] of MOTIFS[name])tine(fxBus,hz(n)/2,t+at,.3,motifSources);
   duckUntil=performance.now()+1800+MOTIFS[name].at(-1)[0]*1000;
  }
  function target(){
@@ -47,13 +51,13 @@ export function createMusicBox(getSettings,{busy=()=>false,quiet=()=>false}={}){
   const {notes,beat}=song;if(nextAt<now)nextAt=now+.1;
   while(nextAt<now+.5){
    const e=notes[cursor];
-   if(e.note)tine(musicBus,e.note,nextAt,.3);if(e.bass)tine(musicBus,e.bass,nextAt,.16);
+   const len=e.beats*beat;if(e.note)tine(musicBus,e.note/2,nextAt,.32,null,len);if(e.bass)tine(musicBus,e.bass/2,nextAt,.2,null,len*2);
    nextAt+=e.beats*beat;cursor++;if(cursor>=notes.length){cursor=0;nextAt+=5;}
   }
  }
  function setSong(id){
   const next=id&&SONGS[id]?id:null;if(song?.id===next)return;
-  song=next?{id:next,beat:SONGS[next].beat,notes:parseScore(SONGS[next].score)}:null;cursor=0;
+  song=next?{id:next,beat:SONGS[next].beat*1.12,notes:parseScore(SONGS[next].score)}:null;cursor=0;
   if(ctx)nextAt=ctx.currentTime+1.4;
  }
  // Audio may only start inside a user gesture (iPad): wake the context on each tap.
