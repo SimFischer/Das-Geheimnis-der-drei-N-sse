@@ -1,3 +1,5 @@
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond-italic-latin.woff2') format('woff2');font-style:italic;font-weight:400 600;font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url('../assets/fonts/PinyonScript-latin.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /* Märchenhafter Weihnachtsrahmen um die Szenen: Winternacht mit Sternen und Schnee, samtgrüne Kopfzeile mit Gold,
    goldgerahmte Bühne, Pergamentfenster mit Goldkante. Zuletzt geladen; die Rätselinhalte bleiben unverändert. */
 :root{--night:#0f1d22;--velvet:#173326;--velvet-2:#0e2219;--gold-1:#f3d48c;--gold-2:#c9993f;--gold-3:#8a6223;--berry:#8e2a26;--cream:#f6e6c2;background:none}
@@ -54,3 +56,14 @@ button.primary:hover{background:linear-gradient(#b4463c,#862923)}
 
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 body[data-reduced=true]::after{display:none}
+
+/* Geschwungene Schrift: Schreibschrift für Spieltitel und Kapitel, kursive Garamond für Überschriften. */
+header .brand strong{font-family:'Pinyon Script','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:36px;line-height:1.05;letter-spacing:0;padding:0 4px 2px 0}
+header .brand{font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px}
+.scene-heading h1,#dialog-title,dialog h3{font-style:italic}
+.scene-heading h1{font-size:27px;font-weight:600}
+#dialog-title{font-size:34px}
+.chapter-card h2{font-family:'Pinyon Script','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(48px,8vw,96px);line-height:1.15;animation-name:ccScript}
+.chapter-card small{font-style:italic;text-transform:none;letter-spacing:.12em;font-size:clamp(20px,2.8vw,30px)}
+@keyframes ccScript{from{opacity:0;transform:translateY(16px);filter:blur(4px)}}
+@media(max-width:750px){header .brand strong{font-size:26px}}
